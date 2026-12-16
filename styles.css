@@ -455,6 +455,7 @@ b,strong{font-weight:600}
   font-family:var(--serif);
   font-size:clamp(2rem,3vw,2.7rem);font-weight:300;line-height:1;letter-spacing:-0.01em;
   display:flex;align-items:baseline;gap:2px;
+  font-variant-numeric:lining-nums;
 }
 .ac-age span{font-family:var(--sans);font-size:.4em;font-weight:300;letter-spacing:0}
 .ac-pre{
@@ -650,6 +651,7 @@ b,strong{font-weight:600}
   font-size:clamp(1.7rem,2.4vw,2.3rem);
   font-weight:300;line-height:1;letter-spacing:-0.01em;
   color:var(--ivory);
+  font-variant-numeric:lining-nums;
 }
 .stage-age span{font-family:var(--sans);font-size:.44em;font-weight:300;margin-left:3px;letter-spacing:0}
 .stage-age .age-pre{
@@ -1399,7 +1401,7 @@ b,strong{font-weight:600}
   .m-cta{display:flex}
 
   .hero-grid{padding-top:64px}
-  .hero-copy{padding:76px var(--pad) 26px}
+  .hero-copy{padding:48px var(--pad) 26px}
   .kicker{font-size:.64rem;letter-spacing:.1em;gap:8px}
   .hero-title{margin-top:20px}
   .hero-title{font-size:clamp(2.1rem,8.6vw,3rem);line-height:1.24}
@@ -1427,7 +1429,7 @@ b,strong{font-weight:600}
   .age-entry-head{gap:10px;margin-bottom:22px}
   .age-entry-head p{font-size:.82rem}
   .age-grid{grid-template-columns:1fr 1fr}
-  .age-card a{padding:18px 14px 20px;min-height:150px}
+  .age-card a{padding:18px 14px 20px;min-height:138px}
   .ac-age{font-size:2rem}
   .ac-title{font-size:.86rem}
   .ac-meta{font-size:.72rem}
