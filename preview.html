@@ -25,7 +25,7 @@
   f.style.transform='scale('+scale+')'; f.style.transformOrigin='top left';
   document.querySelector('.stage').style.height=(h*scale)+'px';
   bar.textContent=w+' × '+h+' — '+location.hash;
-  function load(){ f.src='./index.html'+(location.hash||''); bar.textContent=w+' × '+h+' — '+(location.hash||'top'); }
+  function load(){ f.src='./index.html?p='+Date.now()+(location.hash||''); bar.textContent=w+' × '+h+' — '+(location.hash||'top'); }
   window.addEventListener('hashchange',load);
   load();
 })();
