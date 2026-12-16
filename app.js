@@ -583,7 +583,8 @@
     var cta = e.target.closest('[data-cta]');
     if (!cta) return;
     formSource = 'CTA · ' + cta.dataset.cta;
-    formProgram = '';
+    formProgram = cta.dataset.program || '';
+    if (formProgram) setProgram(formProgram);
     resetToForm(false);
   });
 

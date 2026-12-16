@@ -4,15 +4,58 @@
 - 방식: GitHub Pages (정적 사이트, `main` 브랜치 루트)
 - 백엔드 없음: 상담 신청 폼은 Google Forms `formResponse`로 전송되며, 응답은 운영자의 Google 계정에 저장됩니다.
 
-## 구성 (2026-12 전면 리디자인)
-원페이지 + 상단 내비게이션. 10개 섹션: HERO → WHY VON(철학·연구) → CREATIVE PROGRAM → CLASS EXPERIENCE →
-MATERIAL LAB → ART GALLERY → CREATIVE JOURNEY → TEACHER → FAQ → CONTACT.
+## 구성 (2026-12 · 2차 시각·UX 고도화)
+원페이지 + 상단 내비게이션. HERO → 한눈에 보기(5) → 연령별 입구 + 신뢰 지표 → WHY VON(철학·연구 아코디언)
+→ CREATIVE PROGRAM(성장 로드맵·4단계) → CLASS EXPERIENCE(5단계 스토리보드) → MATERIAL LAB(7종)
+→ ART GALLERY(작품 8점) → CREATIVE JOURNEY(창작 리포트 목업) → TEACHER → FAQ → CONTACT.
 
-- `index.html` — 10개 섹션 마크업, 갤러리 작품 데이터(메타데이터는 `data-*`), 상담 폼
+- `index.html` — 섹션 마크업, 갤러리 작품 데이터(메타데이터는 `data-*`), 상담 폼
 - `styles.css` — 디자인 시스템(Warm Ivory #F7F4ED · Charcoal #292B28 · Muted Sage #9DAA96 · Soft Terracotta #C98268)
 - `app.js` — 스크롤 리빌·패럴럭스, 섹션 내비, 모바일 메뉴, FAQ 아코디언, 갤러리 필터·라이트박스, 폼 검증·전송
-- `assets/` — `hero-atelier.jpg`(재료 기록), `material-*.jpg`(재료 7종), `artwork-01~08.jpg`(브랜드 스터디), `studio-desk.jpg`, `og-cover.jpg`
-  - 기존 `hero-atelier.png` · `materials-palette.png` · `process-gouache.png`는 초기 무드 이미지로 보존(현재 페이지에서는 사용하지 않음)
+- `assets/` — 아래 라이선스 표의 실사 사진 28장 + `og-cover.jpg`(SNS 공유용 1200×630)
+  - 사진은 모두 상업적 무료 라이선스(퍼블리시티권 문제 없는 스톡)이며, 실제 수강생·실제 수업 사진이 아닙니다.
+    페이지에도 갤러리·프로그램·재료·선생님 영역과 푸터에 `예시 이미지` 표기를 유지합니다.
+
+## 이미지 출처와 라이선스
+모든 사진은 아래 두 곳의 무료 라이선스 이미지입니다. 저작자 표기는 라이선스상 필수가 아니지만(둘 다 표기 불요),
+출처 추적을 위해 파일별로 기록합니다. 사이트에는 원본 파일을 가공(크롭·리사이즈·JPEG 품질 조정)해 사용했습니다.
+
+- **Pexels License** — 무료, 상업적 사용 허용, 표기 불요. https://www.pexels.com/license/
+- **Unsplash License** — 무료, 상업적 사용 허용, 표기 불요. https://unsplash.com/license
+
+| 파일 | 내용 | 출처 |
+| --- | --- | --- |
+| `hero-studio.jpg` | 수채로 나무를 그리는 손 | Pexels 35931373 · https://www.pexels.com/photo/35931373/ |
+| `prog-01.jpg` | 크레용·마커와 아이 손 | Pexels 3662630 · https://www.pexels.com/photo/3662630/ |
+| `prog-02.jpg` | 색종이를 오리는 아이 | Pexels 8613060 · https://www.pexels.com/photo/8613060/ |
+| `prog-03.jpg` | 캔버스에 꽃을 그리는 손 | Pexels 15032623 · https://www.pexels.com/photo/15032623/ |
+| `prog-04.jpg` | 상자 구조물에 색을 입히는 아이 | Pexels 8540371 · https://www.pexels.com/photo/8540371/ |
+| `cls-01.jpg` | 물감 팔레트와 붓(위에서) | Pexels 19196316 · https://www.pexels.com/photo/19196316/ |
+| `cls-02.jpg` | 식물을 보고 수채로 그리기 | Pexels 6925327 · https://www.pexels.com/photo/6925327/ |
+| `cls-03.jpg` | 종이에 새를 그리는 아이 | Pexels 8506328 · https://www.pexels.com/photo/8506328/ |
+| `cls-04.jpg` | 붓으로 채색하는 손과 팔레트 | Pexels 8466792 · https://www.pexels.com/photo/8466792/ |
+| `cls-05.jpg` | 완성한 그림을 들어 보이는 아이 | Pexels 8501621 · https://www.pexels.com/photo/8501621/ |
+| `mat-drawing.jpg` | 연필로 선을 긋는 손 | Pexels 38033506 · https://www.pexels.com/photo/38033506/ |
+| `mat-watercolor.jpg` | 수채 물감 팬과 붓 | Pexels 6925025 · https://www.pexels.com/photo/6925025/ |
+| `mat-collage.jpg` | 색종이를 오려 하트 만들기 | Pexels 4964510 · https://www.pexels.com/photo/4964510/ |
+| `mat-clay.jpg` | 점토를 만지는 두 손 | Pexels 37837623 · https://www.pexels.com/photo/37837623/ |
+| `mat-sculpture.jpg` | 종이 원통에 색 칠하기 | Pexels 13755609 · https://www.pexels.com/photo/13755609/ |
+| `mat-mixed.jpg` | 수채·색연필·스케치가 함께 있는 작업대 | Pexels 35303027 · https://www.pexels.com/photo/35303027/ |
+| `mat-craft.jpg` | 직접 만든 수채 꽃 카드 | Pexels 6925162 · https://www.pexels.com/photo/6925162/ |
+| `work-01.jpg` | 어린이 그림 모음(바다 친구들) | Pexels 998067 · https://www.pexels.com/photo/998067/ |
+| `work-02.jpg` | 말과 사람을 그린 어린이 그림 | Pexels 39593924 · https://www.pexels.com/photo/39593924/ |
+| `work-03.jpg` | 가족을 그린 어린이 그림 | Pexels 4966380 · https://www.pexels.com/photo/4966380/ |
+| `work-04.jpg` | 고양이 연필 소묘 | Pexels 16254138 · https://www.pexels.com/photo/16254138/ |
+| `work-05.jpg` | 손도장과 하트 | Unsplash `photo-1617080090911-91409e3496ad` |
+| `work-06.jpg` | 바닥 분필 그림 | Pexels 5274641 · https://www.pexels.com/photo/5274641/ |
+| `work-07.jpg` | 크레용으로 그리는 아이 | Pexels 10279422 · https://www.pexels.com/photo/10279422/ |
+| `work-08.jpg` | 아빠를 그린 어린이 그림 | Pexels 6595189 · https://www.pexels.com/photo/6595189/ |
+| `teacher-prep.jpg` | 수업 전 재료를 준비한 책상 | Pexels 14628036 · https://www.pexels.com/photo/14628036/ |
+| `report-work.jpg` | 창작 리포트 샘플 작품(우리 가족) | Pexels 8524997 · https://www.pexels.com/photo/8524997/ |
+| `og-cover.jpg` | SNS 공유 이미지(hero-studio 가공 + 브랜드 문구) | 위 `hero-studio.jpg` 가공 |
+
+> 사진 교체 시: 파일명을 유지하고 같은 비율(프로그램 4:5 · 수업 3:2 · 재료·작품은 파일별 비율)로 넣으면 레이아웃이 그대로 유지됩니다.
+> 실제 수강생 작품으로 교체할 때는 보호자 동의를 받은 뒤 `예시 이미지` 표기를 `보호자 동의 작품` 등으로 바꿔 주세요.
 
 ## 상담 접수 (Google Forms) — 변경 금지
 - 폼 이름: 아틀리에 본 홈페이지 체험수업·상담 문의 접수
