@@ -14,7 +14,7 @@
 </head>
 <body>
 <div class="bar" id="bar"></div>
-<iframe id="f" title="검수 화면"></iframe>
+<iframe id="f" title="검수 화면" aria-hidden="true" tabindex="-1"></iframe>
 <script>
   var mobile = /m=1/.test(location.search);
   var w = mobile ? 390 : 1440, h = mobile ? 844 : 900;
