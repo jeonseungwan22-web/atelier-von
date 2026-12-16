@@ -509,6 +509,10 @@ b,strong{font-weight:600}
   color:var(--ivory);
 }
 .stage-age span{font-family:var(--sans);font-size:.44em;font-weight:300;margin-left:3px;letter-spacing:0}
+.stage-age .age-pre{
+  font-family:var(--sans);font-size:.36em;font-weight:300;letter-spacing:.04em;
+  margin:0 .22em 0 0;vertical-align:.28em;color:rgba(247,244,237,.72);
+}
 .stage-min{
   margin-left:auto;
   font-size:.7rem;letter-spacing:.1em;color:rgba(247,244,237,.55);
