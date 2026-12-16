@@ -20,7 +20,7 @@
   var q=new URLSearchParams(location.search);
   var w=parseInt(q.get('w')||'390',10);
   var h=parseInt(q.get('h')||(w>800?'900':'844'),10);
-  var scale=w>800?0.62:1;
+  var scale=parseFloat(q.get('scale')||(w>1500?'0.62':'1'));
   f.style.width=w+'px'; f.style.height=h+'px';
   f.style.transform='scale('+scale+')'; f.style.transformOrigin='top left';
   document.querySelector('.stage').style.height=(h*scale)+'px';
