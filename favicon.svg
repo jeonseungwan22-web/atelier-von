@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#FAF7F2"/>
-  <circle cx="32" cy="26" r="12" fill="#B85D3B"/>
-  <path d="M14 50 C22 40 30 46 36 40 S48 40 52 46" fill="none" stroke="#3E594B" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="46" cy="20" r="4" fill="#C59B43"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="아틀리에 본">
+  <rect width="64" height="64" rx="13" fill="#F7F4ED"/>
+  <circle cx="46" cy="19" r="5" fill="#C98268"/>
+  <path d="M17 22 L32 45 L47 22" fill="none" stroke="#292B28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 54 C26 50 38 50 46 54" fill="none" stroke="#9DAA96" stroke-width="2.6" stroke-linecap="round"/>
 </svg>
