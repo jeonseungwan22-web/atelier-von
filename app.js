@@ -213,7 +213,7 @@
     if (lastFocus && typeof lastFocus.focus === 'function') {
       try { lastFocus.focus(); } catch (e) {}
     }
-    lbImg.src = '';
+    lbImg.removeAttribute('src');
   }
   grid.addEventListener('click', function (e) {
     var btn = e.target.closest('.art-btn');
