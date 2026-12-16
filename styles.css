@@ -281,13 +281,14 @@ b,strong{font-weight:600}
   width:100%;
   min-height:100svh;
   padding-top:80px;
+  align-items:stretch;
 }
 .hero-copy{
   display:flex;flex-direction:column;justify-content:center;
   padding-top:clamp(40px,6vh,86px);
   padding-bottom:clamp(48px,7vh,90px);
   padding-right:clamp(28px,3.4vw,54px);
-  padding-left:max(var(--pad), calc((100vw - var(--wrap)) / 2));
+  padding-left:max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
 }
 .kicker{
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;
@@ -343,10 +344,13 @@ b,strong{font-weight:600}
 .hero-media{
   position:relative;margin:0;overflow:hidden;
   background:var(--white);
+  min-height:0;
 }
 .hero-media img{
+  position:absolute;inset:0;
   width:100%;height:100%;
   object-fit:cover;
+  object-position:50% 46%;
   transform:scale(1.04);
   transition:transform 1.2s var(--ease);
 }
@@ -365,16 +369,14 @@ b,strong{font-weight:600}
   padding:6px 12px;border-radius:1px;
 }
 .hero-scroll{
-  position:absolute;right:calc(var(--pad) * .42);bottom:32px;z-index:3;
+  position:absolute;right:26px;bottom:26px;z-index:3;
   display:flex;flex-direction:column;align-items:center;gap:10px;
-  font-size:.6rem;letter-spacing:.3em;color:var(--ivory);
+  font-size:.58rem;letter-spacing:.3em;color:var(--ink-50);
   writing-mode:vertical-rl;
-  mix-blend-mode:normal;
-  text-shadow:0 1px 8px rgba(41,43,40,.35);
 }
-.hero-scroll i{display:block;width:1px;height:52px;background:currentColor;opacity:.6;position:relative;overflow:hidden}
+.hero-scroll i{display:block;width:1px;height:52px;background:currentColor;opacity:.45;position:relative;overflow:hidden}
 .hero-scroll i::after{
-  content:"";position:absolute;left:0;top:-52px;width:1px;height:52px;background:var(--ivory);
+  content:"";position:absolute;left:0;top:-52px;width:1px;height:52px;background:var(--ink);
   animation:scrollDot 2.4s var(--ease) infinite;
 }
 @keyframes scrollDot{0%{top:-52px}60%,100%{top:52px}}
@@ -596,13 +598,13 @@ b,strong{font-weight:600}
   align-items:start;
 }
 .lab{margin:0}
-.lab-a{grid-column:1/6}
-.lab-b{grid-column:7/12;margin-top:clamp(24px,4vw,64px)}
-.lab-c{grid-column:2/5}
-.lab-d{grid-column:6/9;margin-top:clamp(-40px,-2vw,0px)}
+.lab-a{grid-column:1/7}
+.lab-b{grid-column:8/13;margin-top:clamp(24px,4vw,64px)}
+.lab-c{grid-column:1/5}
+.lab-d{grid-column:5/9;margin-top:clamp(-30px,-1.6vw,0px)}
 .lab-e{grid-column:9/13;margin-top:clamp(20px,3vw,48px)}
-.lab-f{grid-column:1/4}
-.lab-g{grid-column:5/10;margin-top:clamp(0px,2vw,32px)}
+.lab-f{grid-column:1/4;margin-top:0}
+.lab-g{grid-column:4/13;margin-top:clamp(20px,3vw,44px)}
 
 .lab-img{overflow:hidden;background:var(--white);position:relative}
 .lab-img img{
@@ -610,12 +612,12 @@ b,strong{font-weight:600}
   transition:transform 1.1s var(--ease), filter 1.1s var(--ease);
 }
 .lab-a .lab-img img{aspect-ratio:4/5}
-.lab-b .lab-img img{aspect-ratio:3/4}
+.lab-b .lab-img img{aspect-ratio:1/1}
 .lab-c .lab-img img{aspect-ratio:1/1}
 .lab-d .lab-img img{aspect-ratio:4/5}
 .lab-e .lab-img img{aspect-ratio:5/6}
 .lab-f .lab-img img{aspect-ratio:3/4}
-.lab-g .lab-img img{aspect-ratio:16/10}
+.lab-g .lab-img img{aspect-ratio:16/9}
 .lab:hover .lab-img img{transform:scale(1.035)}
 .lab figcaption{padding-top:16px}
 .lab-en{
@@ -847,7 +849,8 @@ b,strong{font-weight:600}
   gap:clamp(30px,5vw,80px);
   align-items:start;
 }
-.contact-side{display:grid;gap:clamp(28px,3.4vw,42px)}
+.contact-side{display:grid;gap:clamp(28px,3.4vw,42px);align-content:start}
+@media (min-width:1101px){.contact-side{position:sticky;top:110px}}
 .side-block h3{
   font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-30);
   margin-bottom:18px;
@@ -915,7 +918,7 @@ b,strong{font-weight:600}
 .field-err{
   display:none;margin-top:6px;font-size:.74rem;color:var(--terra-deep);
 }
-.field.invalid .field-err{display:block}
+.field.invalid .field-err,.field-err:not(:empty){display:block}
 .field-hint{margin-top:6px;font-size:.72rem;color:var(--ink-30)}
 
 .consent-box{
@@ -1035,7 +1038,7 @@ b,strong{font-weight:600}
 
 /* ================================================================ LIGHTBOX */
 .lightbox{position:fixed;inset:0;z-index:150}
-.lb-back{position:absolute;inset:0;background:rgba(25,26,24,.93);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lb-back{position:absolute;inset:0;background:rgba(25,26,24,.965);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .lb-panel{
   position:relative;z-index:1;
   height:100%;

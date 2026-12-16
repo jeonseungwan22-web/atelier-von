@@ -132,6 +132,8 @@
   /* ------------------------------------------------------------ FAQ */
   $$('.faq-item').forEach(function (item) {
     var btn = $('.faq-q', item);
+    var panel = $('.faq-a', item);
+    panel.setAttribute('aria-hidden', 'true');
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       // single-open accordion
@@ -139,8 +141,10 @@
         if (other === item) return;
         other.classList.remove('is-open');
         $('.faq-q', other).setAttribute('aria-expanded', 'false');
+        $('.faq-a', other).setAttribute('aria-hidden', 'true');
       });
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.setAttribute('aria-hidden', open ? 'true' : 'false');
       item.classList.toggle('is-open', !open);
     });
   });
