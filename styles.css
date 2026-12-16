@@ -286,8 +286,8 @@ b,strong{font-weight:600}
 }
 .hero-copy{
   display:flex;flex-direction:column;justify-content:center;
-  padding-top:clamp(40px,6vh,86px);
-  padding-bottom:clamp(48px,7vh,90px);
+  padding-top:clamp(24px,4.2vh,60px);
+  padding-bottom:clamp(30px,4.6vh,64px);
   padding-right:clamp(28px,3.4vw,54px);
   padding-left:max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
 }
@@ -330,8 +330,8 @@ b,strong{font-weight:600}
 .hero-meta{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(14px,2vw,26px);
-  margin-top:clamp(40px,6vh,64px);
-  padding-top:26px;
+  margin-top:clamp(28px,4.4vh,48px);
+  padding-top:24px;
   border-top:1px solid var(--line-soft);
   max-width:640px;
 }
