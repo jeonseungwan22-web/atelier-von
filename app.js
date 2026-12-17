@@ -1,5 +1,5 @@
 /* =========================================================================
-   ATELIER VON — interactions (v3 · 2026-12-17)
+   THINK ART LAB (구 ATELIER VON) — interactions (v4 · 2026-12-17 리브랜딩)
    - header state, mobile CTA, back-to-top
    - hero film with poster-first fallback, mobile drawer (scroll lock / Esc / scrim / focus trap)
    - scroll reveal, FAQ, curriculum stage jump
@@ -356,7 +356,7 @@
     modalBody.innerHTML =
       '<h2 id="modalHeading">개인정보 처리방침</h2>' +
       '<span class="p-updated">초안 · 2026.12.17 기준 · 정식 오픈 전 법률 검토 및 확정본 게시 예정</span>' +
-      '<p>아틀리에 본(Atelier VON)은 아동을 대상으로 하는 교육 서비스입니다. 상담 신청을 통해 남겨 주신 정보와, 앞으로 수업 과정에서 다루게 될 아이의 기록을 소중하게 생각하며 다음과 같이 안내드립니다.</p>' +
+      '<p>생각미술연구소(THINK ART LAB)는 아동을 대상으로 하는 교육 서비스입니다. 상담 신청을 통해 남겨 주신 정보와, 앞으로 수업 과정에서 다루게 될 아이의 기록을 소중하게 생각하며 다음과 같이 안내드립니다.</p>' +
       '<h3>1. 상담 신청 시 수집하는 항목</h3>' +
       '<p>보호자 성함, 연락처, 자녀 연령, 거주 지역, 문의 내용(선택 입력), 그리고 문의가 들어온 페이지와 경로입니다. 관심 교육과정 구분은 입력하신 자녀 연령에 따라 자동으로 분류되어 함께 기록됩니다. 이 홈페이지는 별도의 분석 도구나 추적 쿠키를 사용하지 않습니다.</p>' +
       '<h3>2. 수집·이용 목적</h3>' +

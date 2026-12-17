@@ -1,4 +1,6 @@
-# 아틀리에 본 (Atelier VON) 공식 홈페이지
+# 생각미술연구소 (THINK ART LAB) 공식 홈페이지 — 구 아틀리에 본 (Atelier VON)
+
+> 2026-12-17 브랜드명 확정: **아틀리에 본 (Atelier VON) → 생각미술연구소 (THINK ART LAB)**. 아래 v1~v3 기록은 지우지 않고 그대로 두고, v4 리브랜딩 기록을 맨 아래에 누적했습니다.
 
 - 배포 주소: https://jeonseungwan22-web.github.io/atelier-von/
 - 방식: GitHub Pages (정적 사이트, `main` 브랜치 루트)

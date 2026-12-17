@@ -1,5 +1,5 @@
 /* =========================================================================
-   ATELIER VON — v3 (2026-12-17)
+   THINK ART LAB (구 ATELIER VON) — v4 (2026-12-17) · v3 2026-12-17
    Premium visual UX · Editorial layout · Warm Ivory / Charcoal / Sage / Terracotta
    ========================================================================= */
 
@@ -1550,4 +1550,151 @@ body.page-contact .display{font-size:clamp(1.9rem,3.8vw,3.1rem)}
   .page-head{padding-top:0}
   .record{box-shadow:none;border-color:#ccc;page-break-inside:avoid}
   .sec{padding:12px 0}
+}
+
+/* =========================================================================
+   v4 (2026-12-17) 생각미술연구소 THINK ART LAB — 리브랜딩
+   공식 로고(1안) 헤더·푸터·파비콘 반영 / 2안 수채 일러스트 키 비주얼 / 브랜드 카피
+   ※ v1~v3 규칙은 지우지 않고 아래에 v4 규칙을 덧붙여 누적합니다.
+   ========================================================================= */
+
+/* ---- 공식 로고 워드마크 ---- */
+.wordmark{flex-direction:row;align-items:center;gap:11px;padding:4px 0}
+.wm-mark{width:34px;height:34px;flex:0 0 auto;display:block;object-fit:contain}
+.wm-mark--ivory{display:none}
+.site-head:not(.is-scrolled) .wm-mark--dark{display:none}
+.site-head:not(.is-scrolled) .wm-mark--ivory{display:block}
+body.is-sub .site-head .wm-mark--dark{display:block}
+body.is-sub .site-head .wm-mark--ivory{display:none}
+.wm-txt{display:flex;flex-direction:column;line-height:1;min-width:0}
+.wordmark .wm-ko{
+  font-size:.9rem;font-weight:500;letter-spacing:.015em;margin-top:0;color:var(--ink);
+}
+.wordmark .wm-en{
+  font-family:var(--serif);font-size:.56rem;letter-spacing:.3em;font-weight:500;
+  margin-top:5px;color:var(--ink-50);
+}
+.site-head:not(.is-scrolled) .wordmark .wm-ko{color:#FBF9F4}
+.site-head:not(.is-scrolled) .wordmark .wm-en{color:rgba(252,251,248,.66)}
+body.is-sub .site-head .wordmark .wm-ko{color:var(--ink)}
+body.is-sub .site-head .wordmark .wm-en{color:var(--ink-50)}
+.wordmark.is-current .wm-en{letter-spacing:.3em}
+
+/* ---- 드로어 브랜드 ---- */
+.drawer-brand{display:flex;align-items:center;gap:9px}
+.drawer-brand img{width:26px;height:26px;display:block}
+.drawer-brand-t{
+  font-size:.92rem;font-weight:500;letter-spacing:.01em;color:var(--ink);line-height:1;
+}
+.drawer-brand-t small{
+  display:block;margin-top:5px;font-family:var(--serif);
+  font-size:.52rem;letter-spacing:.24em;font-weight:500;color:var(--ink-50);
+}
+
+/* ---- 푸터 브랜드 마크 ---- */
+.foot-brand{display:flex;align-items:center;gap:18px;min-width:0}
+.foot-mark{width:46px;height:46px;flex:0 0 auto;opacity:.92}
+.foot-brand-t{display:flex;flex-direction:column;min-width:0}
+.foot-wm-ko{
+  margin-top:10px;font-size:.76rem;letter-spacing:.26em;color:rgba(247,244,237,.58);
+}
+
+/* ---- 히어로 (v4 슬로건) ---- */
+.hero-title--v4{font-size:clamp(1.62rem,3.6vw,3.35rem);line-height:1.24;letter-spacing:-.05em}
+
+/* ---- 브랜드 소개 섹션 (로고 2안 일러스트) ---- */
+.sec-brand{background:var(--paper)}
+.brand-grid{
+  display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(26px,4.6vw,68px);align-items:center;
+}
+.brand-visual{margin:0;min-width:0}
+.brand-arch{
+  position:relative;overflow:hidden;border-radius:999px 999px 0 0;
+  background:#fff;box-shadow:0 40px 70px -50px rgba(41,43,40,.55);
+  max-width:min(100%,430px);margin:0 auto;
+}
+.brand-arch img{display:block;width:100%;height:auto}
+.brand-arch::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:16%;
+  background:linear-gradient(180deg,rgba(252,251,247,0),rgba(252,251,247,.92) 72%,var(--paper));
+  pointer-events:none;
+}
+.brand-visual figcaption{
+  margin-top:14px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-30);text-align:center;
+}
+.brand-copy{min-width:0}
+.brand-copy .display{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.34}
+.brand-lead{margin-top:18px;font-size:.96rem;line-height:1.95;color:var(--ink-70);max-width:560px}
+.brand-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-top:1px solid var(--ink)}
+.brand-pillars li{padding:14px 16px 0;border-right:1px solid var(--line-soft)}
+.brand-pillars li:first-child{padding-left:0}
+.brand-pillars li:last-child{border-right:0}
+.brand-pillars b{display:block;font-family:var(--serif);font-size:.76rem;letter-spacing:.2em;color:var(--terra-deep)}
+.brand-pillars span{display:block;margin-top:6px;font-size:.78rem;line-height:1.62;color:var(--ink-50)}
+.brand-sig{margin-top:24px;font-family:var(--serif);font-size:.84rem;letter-spacing:.14em;color:var(--ink-50)}
+.brand-acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+
+/* ---- 철학 4원칙 (THINK / IMAGINE / CREATE / GROW) ---- */
+.v4-values .v-body h2 small{
+  display:block;margin-bottom:8px;font-family:var(--serif);font-size:.72rem;
+  letter-spacing:.22em;font-weight:500;color:var(--terra-deep);
+}
+
+/* ---- 브랜드 이름에 담은 것 ---- */
+.ph-note{margin-top:16px;font-size:.76rem;line-height:1.85;color:var(--ink-50);max-width:580px}
+
+/* ---- BRAIN × ART × AI ---- */
+.sec-bai{background:var(--sage-pale)}
+.bai-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(20px,3vw,44px);margin-top:clamp(24px,3vw,36px);
+}
+.bai-grid > div{border-top:1px solid var(--sage-deep);padding-top:18px}
+.bai-grid b{font-family:var(--serif);font-size:.76rem;letter-spacing:.22em;color:var(--sage-deep)}
+.bai-grid h3{margin-top:10px;font-size:1.04rem;font-weight:500;letter-spacing:-.02em}
+.bai-grid p{margin-top:8px;font-size:.86rem;line-height:1.82;color:var(--ink-70)}
+.bai-close{
+  margin-top:clamp(26px,3vw,40px);padding-top:22px;border-top:1px solid var(--line);
+  font-size:.92rem;line-height:1.9;max-width:760px;
+}
+
+/* ---- 우리의 약속 ---- */
+.promise-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin-top:clamp(20px,2.8vw,32px);border-top:1px solid var(--ink);
+}
+.promise-grid li{display:flex;gap:14px;padding:18px 20px 18px 0;border-bottom:1px solid var(--line-soft)}
+.promise-grid span{font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--terra-deep);flex:0 0 auto}
+.promise-grid p{font-size:.9rem;line-height:1.7;color:var(--ink)}
+
+/* ---- 선생님 크레도 ---- */
+.teacher-credo{
+  margin-top:20px;padding-left:14px;border-left:2px solid var(--sage);
+  font-size:.9rem;line-height:1.88;color:var(--ink-70);
+}
+
+@media (max-width:860px){
+  .brand-grid{grid-template-columns:1fr}
+  .brand-arch{max-width:360px}
+  .bai-grid{grid-template-columns:1fr;gap:0}
+  .bai-grid > div{padding:16px 0 18px}
+  .bai-grid > div + div{border-top:1px solid var(--line)}
+  .promise-grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:760px){
+  .wordmark{gap:9px;padding:2px 0}
+  .wm-mark{width:28px;height:28px}
+  .wordmark .wm-ko{font-size:.82rem}
+  .wordmark .wm-en{font-size:.48rem;letter-spacing:.22em;margin-top:4px}
+  .brand-arch{max-width:300px;border-radius:170px 170px 0 0}
+  .brand-pillars{grid-template-columns:1fr;border-top-color:var(--ink)}
+  .brand-pillars li{border-right:0;border-bottom:1px solid var(--line-soft);padding:12px 0}
+  .brand-pillars li:last-child{border-bottom:0}
+  .promise-grid{grid-template-columns:1fr}
+  .foot-brand{gap:13px}
+  .foot-mark{width:36px;height:36px}
+  .foot-wm-ko{margin-top:8px;font-size:.68rem;letter-spacing:.22em}
 }
