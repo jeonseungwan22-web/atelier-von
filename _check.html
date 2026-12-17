@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>viewport check (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#8b8b86}
+  #frame{display:block;border:0;background:#F7F4ED}
+  #tag{position:fixed;right:10px;bottom:10px;z-index:9;
+    font:12px/1.4 -apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.55);
+    padding:6px 10px;border-radius:4px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<iframe id="frame" title="검수용 뷰포트"></iframe>
+<div id="tag">임시 검수 페이지 · 배포 후 삭제</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || 'index.html';
+  var w = parseInt(q.get('w') || '1440', 10);
+  var h = parseInt(q.get('h') || '900', 10);
+  var f = document.getElementById('frame');
+  f.src = p;
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.setAttribute('width', w);
+  f.setAttribute('height', h);
+  document.getElementById('tag').textContent = p + ' · ' + w + '×' + h;
+</script>
+</body>
+</html>
