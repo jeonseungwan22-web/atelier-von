@@ -40,7 +40,12 @@
   }
 
   /* ------------------------------------------------------------ hero parallax */
-  var heroImg = hero ? hero.querySelector('.hero-media img') : null;
+  var heroImg = hero ? hero.querySelector('.hero-media img, .hero-media video') : null;
+  var heroVideo = hero ? hero.querySelector('.hero-media video') : null;
+  if (heroVideo && reduceMotion && typeof heroVideo.pause === 'function') {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  }
   var pxTicking = false;
   function parallax(y) {
     if (!heroImg || reduceMotion) return;
@@ -404,7 +409,7 @@
 
     if (!fAge.value) errors.child_age = '아이 나이를 선택해 주세요.';
     var region = fRegion.value.trim();
-    if (region.length < 2) errors.region = '거주 지역을 입력해 주세요. 예: 천안 불당동';
+    if (region.length < 2) errors.region = '거주 지역을 입력해 주세요. 예: 천안 불당동, 아산 탕정';
     else if (region.length > 60) errors.region = '거주 지역은 60자 이내로 입력해 주세요.';
     if (!fProgram.value) errors.program = '관심 과정을 선택해 주세요.';
     if (!fPrivacy.checked) errors.privacy_consent = '개인정보 수집·이용 동의는 필수입니다.';
