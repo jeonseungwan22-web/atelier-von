@@ -109,28 +109,14 @@
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
-  /* ------------------------------------------------------------ section nav */
-  var navLinks = $$('.desk-nav a');
-  var sections = navLinks.map(function (a) {
-    return document.getElementById(a.getAttribute('href').slice(1));
-  }).filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length) {
-    var navObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var id = e.target.id;
-        navLinks.forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    sections.forEach(function (s) { navObs.observe(s); });
-  }
+  /* ------------------------------------------------------------ page nav
+     멀티페이지 구조: 현재 페이지 표시(is-active)는 각 HTML 파일에 직접 넣어 두었습니다.
+     같은 페이지 안에서 섹션을 오가던 스크롤 감시는 더 이상 쓰지 않습니다. */
 
   /* ------------------------------------------------------------ drawer */
   var drawer = $('#drawer'), scrim = $('#drawerScrim'), menuBtn = $('#menuBtn'), drawerClose = $('#drawerClose');
   function openDrawer() {
+    if (!drawer || !scrim || !menuBtn || !drawerClose) return;
     drawer.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
     scrim.hidden = false;
@@ -139,18 +125,20 @@
     drawerClose.focus();
   }
   function closeDrawer() {
-    if (!drawer.classList.contains('open')) return;
+    if (!drawer || !drawer.classList.contains('open')) return;
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
-    scrim.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false');
+    if (scrim) scrim.hidden = true;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
-  menuBtn.addEventListener('click', function () {
-    if (drawer.classList.contains('open')) closeDrawer(); else openDrawer();
-  });
-  drawerClose.addEventListener('click', closeDrawer);
-  scrim.addEventListener('click', closeDrawer);
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      if (drawer && drawer.classList.contains('open')) closeDrawer(); else openDrawer();
+    });
+  }
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (scrim) scrim.addEventListener('click', closeDrawer);
   $$('.drawer-nav a, .drawer-foot a').forEach(function (a) {
     a.addEventListener('click', closeDrawer);
   });
@@ -259,20 +247,22 @@
     }
     lbImg.removeAttribute('src');
   }
-  grid.addEventListener('click', function (e) {
+  grid && grid.addEventListener('click', function (e) {
     var btn = e.target.closest('.art-btn');
     if (!btn) return;
     var art = btn.closest('.art');
     if (art) openLightbox(art);
   });
-  $$('[data-lb-close]', lightbox).forEach(function (el) {
-    el.addEventListener('click', closeLightbox);
-  });
-  $('.lb-prev', lightbox).addEventListener('click', function () { renderLightbox(currentIndex - 1); });
-  $('.lb-next', lightbox).addEventListener('click', function () { renderLightbox(currentIndex + 1); });
+  if (lightbox) {
+    $$('[data-lb-close]', lightbox).forEach(function (el) {
+      el.addEventListener('click', closeLightbox);
+    });
+    $('.lb-prev', lightbox).addEventListener('click', function () { renderLightbox(currentIndex - 1); });
+    $('.lb-next', lightbox).addEventListener('click', function () { renderLightbox(currentIndex + 1); });
+  }
 
   document.addEventListener('keydown', function (e) {
-    if (!lightbox.hidden) {
+    if (lightbox && !lightbox.hidden) {
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); renderLightbox(currentIndex - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); renderLightbox(currentIndex + 1); }
@@ -283,17 +273,17 @@
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
-    } else if (e.key === 'Escape' && drawer.classList.contains('open')) {
+    } else if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
       closeDrawer();
     }
   });
 
   var touchX = null, touchY = null;
-  lightbox.addEventListener('touchstart', function (e) {
+  if (lightbox) lightbox.addEventListener('touchstart', function (e) {
     touchX = e.changedTouches[0].clientX;
     touchY = e.changedTouches[0].clientY;
   }, { passive: true });
-  lightbox.addEventListener('touchend', function (e) {
+  if (lightbox) lightbox.addEventListener('touchend', function (e) {
     if (touchX === null) return;
     var dx = e.changedTouches[0].clientX - touchX;
     var dy = e.changedTouches[0].clientY - touchY;
@@ -397,7 +387,7 @@
   var formProgram = '';
 
   function phoneDigits(v) { return String(v || '').replace(/\D/g, ''); }
-  fPhone.addEventListener('input', function () {
+  if (fPhone) fPhone.addEventListener('input', function () {
     var d = phoneDigits(fPhone.value);
     if (d.length > 11) d = d.slice(0, 11);
     var out = d;
@@ -488,6 +478,7 @@
   }
 
   function resetToForm(clearFields) {
+    if (!form || !receipt) return;
     receipt.hidden = true;
     form.hidden = false;
     if (clearFields) {
@@ -495,15 +486,17 @@
       clearErrors();
     }
   }
-  btnNew.addEventListener('click', function () {
+  if (btnNew) btnNew.addEventListener('click', function () {
     resetToForm(true);
     if (formProgram) { setProgram(formProgram); formProgram = ''; }
-    fName.focus();
+    if (fName) fName.focus();
   });
   function setProgram(p) {
-    if (!p) return;
-    var opt = $$('#f-program option').filter(function (o) { return o.value === p; })[0];
-    if (opt) fProgram.value = p;
+    if (!p || !fProgram) return false;
+    var opt = $$('#f-program option', fProgram).filter(function (o) { return o.value === p; })[0];
+    if (!opt) return false;
+    fProgram.value = p;
+    return true;
   }
 
   function getUtm() {
@@ -514,7 +507,7 @@
     return 'direct';
   }
 
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (submitting) return;
     clearErrors();
@@ -548,7 +541,7 @@
       marketing_consent: fMarketing.checked === true,
       preferred_time: preferred,
       source_page: formSource,
-      source_path: '#contact',
+      source_path: location.pathname,
       utm_source: getUtm()
     };
 
@@ -599,7 +592,7 @@
       });
   });
 
-  ['f-name', 'f-phone', 'f-age', 'f-region', 'f-program', 'f-message', 'f-privacy'].forEach(function (id) {
+  if (form) ['f-name', 'f-phone', 'f-age', 'f-region', 'f-program', 'f-message', 'f-privacy'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
     var ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
@@ -675,7 +668,10 @@
   /* ------------------------------------------------------------ CTA tracking */
   document.addEventListener('click', function (e) {
     var cta = e.target.closest('[data-cta]');
-    if (!cta) return;
+    if (!cta || !form) return;
+    var link = cta.closest('a');
+    // 다른 페이지로 이동하는 링크는 폼 상태를 건드리지 않습니다.
+    if (link && link.tagName === 'A' && (link.getAttribute('href') || '').charAt(0) !== '#') return;
     formSource = 'CTA · ' + cta.dataset.cta;
     formProgram = cta.dataset.program || '';
     if (formProgram) setProgram(formProgram);
@@ -697,7 +693,32 @@
   });
 
   /* ------------------------------------------------------------ init */
-  applyFilter('all');
+  if (grid) applyFilter('all');
+
+  /* ------------------------------------------------------------ contact page params
+     다른 페이지의 버튼에서 넘겨준 값(?program=·?focus=·?cta=)을 폼에 반영합니다. */
+  (function contactParams() {
+    if (!form) return;
+    var params = new URLSearchParams(location.search || '');
+    var program = params.get('program');
+    if (program) {
+      if (program === 'age4') program = '4세 (체험 후 입회 검토)';
+      if (setProgram(program)) formProgram = program;
+    }
+    var cta = params.get('cta');
+    if (cta) formSource = 'CTA · ' + cta;
+    if (params.get('focus') === 'tuition') {
+      var sideRows = $$('.side-list > div');
+      var tuitionRow = sideRows.filter(function (d) {
+        var dt = d.querySelector('dt');
+        return dt && dt.textContent.indexOf('수강료') > -1;
+      })[0];
+      if (tuitionRow) tuitionRow.classList.add('is-hit');
+      if (toastEl) {
+        setTimeout(function () { toast('상세 수강료와 방문 가능 일정은 상담으로 안내드립니다.'); }, 700);
+      }
+    }
+  })();
 
   // 이전 사이트의 해시 주소(#brand, #journal, #home)를 새 섹션으로 연결합니다.
   (function legacyHash() {
