@@ -19,6 +19,7 @@
   var id = q.get('id') || '';
   var y = parseInt(q.get('y') || '0', 10);
   var openFaq = q.get('faq') || '';
+  var sel = q.get('sel') || '';
   var f = document.getElementById('rf');
   f.width = w; f.height = h;
   f.style.width = w + 'px';
@@ -27,7 +28,10 @@
   f.addEventListener('load', function () {
     var win = f.contentWindow, doc = f.contentDocument;
     setTimeout(function () {
-      if (id) {
+      if (sel) {
+        var s = doc.querySelector(sel);
+        if (s) s.scrollIntoView({ block: 'start' });
+      } else if (id) {
         var el = doc.getElementById(id);
         if (el) el.scrollIntoView({ block: 'start' });
       } else {
