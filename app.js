@@ -740,13 +740,18 @@
     }
   })();
 
-  // 이전 사이트의 해시 주소(#brand, #journal, #home)를 새 섹션으로 연결합니다.
+  // 예전 원페이지 주소(#why #program #class …)로 들어온 링크를 새 페이지로 넘깁니다.
   (function legacyHash() {
-    var map = { '#home': '#hero', '#brand': '#why', '#journal': '#journey' };
+    var map = {
+      '#home': 'index.html', '#brand': 'philosophy.html', '#why': 'philosophy.html',
+      '#program': 'curriculum.html', '#class': 'class.html', '#materials': 'materials.html',
+      '#gallery': 'gallery.html', '#journey': 'notes.html', '#journal': 'notes.html',
+      '#teacher': 'teacher.html',
+      '#faq': 'faq.html', '#contact': 'contact.html'
+    };
+    var here = location.pathname.split('/').pop() || 'index.html';
     var target = map[location.hash];
-    if (!target) return;
-    try { history.replaceState(null, '', target); } catch (e) {}
-    var el = document.querySelector(target);
-    if (el) setTimeout(function () { el.scrollIntoView(); }, 80);
+    if (!target || target === here) return;
+    location.replace(target);
   })();
 })();
