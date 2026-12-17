@@ -201,15 +201,18 @@
     var btn = $('.faq-q', item);
     var panel = $('.faq-a', item);
     if (!btn || !panel) return;
+    panel.setAttribute('aria-hidden', 'true');
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       faqItems.forEach(function (other) {
         if (other === item) return;
-        var ob = $('.faq-q', other);
+        var ob = $('.faq-q', other), op = $('.faq-a', other);
         other.classList.remove('is-open');
         if (ob) ob.setAttribute('aria-expanded', 'false');
+        if (op) op.setAttribute('aria-hidden', 'true');
       });
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.setAttribute('aria-hidden', open ? 'true' : 'false');
       item.classList.toggle('is-open', !open);
     });
   });
