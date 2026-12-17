@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>선생님 — 아이의 속도를 아는 선생님 | 아틀리에 본</title>
-<meta name="description" content="잘 그리는 기술보다 자기 생각을 자기 손으로 표현하는 자신감을 먼저 봅니다. 아틀리에 본 대표 교사의 수업 원칙 네 가지를 소개합니다.">
+<meta name="description" content="잘 그리는 기술보다 자기 생각을 자기 손으로 표현하는 자신감을 먼저 봅니다. 아틀리에 본 대표 교사의 수업 원칙과 수업 준비 과정을 소개합니다.">
 <meta name="theme-color" content="#F7F4ED">
 <link rel="canonical" href="https://jeonseungwan22-web.github.io/atelier-von/teacher.html">
 <meta property="og:site_name" content="아틀리에 본 (Atelier VON)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="선생님 — 아이의 속도를 아는 선생님">
-<meta property="og:description" content="잘 그리는 기술보다 자기 생각을 자기 손으로 표현하는 자신감을 먼저 봅니다. 아틀리에 본 대표 교사의 수업 원칙 네 가지를 소개합니다.">
+<meta property="og:description" content="잘 그리는 기술보다 자기 생각을 자기 손으로 표현하는 자신감을 먼저 봅니다. 아틀리에 본 대표 교사의 수업 원칙과 수업 준비 과정을 소개합니다.">
 <meta property="og:url" content="https://jeonseungwan22-web.github.io/atelier-von/teacher.html">
 <meta property="og:image" content="https://jeonseungwan22-web.github.io/atelier-von/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-teacher" data-page="teacher">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,61 +75,99 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html" class="is-active" aria-current="page"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-teacher" id="teacher">
-  <div class="wrap teacher-grid">
-    <figure class="teacher-media reveal">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">선생님</span></nav>
+  <div class="ph-grid">
+    <div>
+      <span class="eyebrow"><span class="no">08</span> Teacher</span>
+      <h1 class="display reveal">아이의 속도를 아는<br>선생님</h1>
+    </div>
+    <p class="page-lead reveal">대형 학원이 아니라, 한 명의 선생님이 한 명의 아이에게 집중하는 프리미엄 방문미술입니다. 잘 그리는 기술보다 자기 생각을 자기 손으로 표현하는 자신감을 먼저 봅니다.</p>
+  </div>
+</header>
+
+<section class="sec sec-teacher" aria-labelledby="teacherHeading">
+  <div class="wrap tgrid">
+    <figure class="tmedia reveal">
       <img src="assets/teacher-prep.jpg" width="1000" height="1250" alt="붓을 꽂아 둔 유리컵과 수채 물감, 그린 그림이 놓인 나무 책상 — 예시 이미지" loading="lazy">
       <figcaption>수업 전, 그날의 재료를 준비하는 자리 · 예시 이미지</figcaption>
     </figure>
 
-    <div class="teacher-copy">
-      <span class="eyebrow"><span class="no">08</span> Teacher</span>
-      <h2 class="display reveal">아이의 속도를 아는<br>선생님</h2>
-      <p class="teacher-role reveal">대표 교사 <span>·</span> 아틀리에 본</p>
+    <div class="tcopy">
+      <span class="teacher-role reveal">대표 교사 <span aria-hidden="true">·</span> 아틀리에 본</span>
+      <h2 class="sr-only" id="teacherHeading">대표 교사 소개</h2>
 
       <blockquote class="reveal">
         “잘 그리는 기술보다, 자기 생각을 자기 손으로 표현하는 자신감을 먼저 봅니다. 아이가 고른 색과 방법을 끝까지 지켜봐 주는 것이 제 일입니다.”
       </blockquote>
 
       <dl class="teacher-facts reveal">
-        <div><dt>현장</dt><dd>방문미술 현장에서 다년간 유아·초등 아이들을 1:1로 지도해 왔습니다.</dd></div>
+        <div><dt>현장</dt><dd>방문미술 현장에서 유아·초등 아이들을 1:1로 지도해 왔습니다.</dd></div>
         <div><dt>수업</dt><dd>아이의 관심사에서 주제를 찾고, 손의 힘과 집중 시간에 맞춰 난이도를 조정합니다.</dd></div>
         <div><dt>소통</dt><dd>아이에게는 질문으로, 학부모님께는 관찰한 사실과 다음 제안으로 말합니다.</dd></div>
         <div><dt>원칙</dt><dd>1:1을 원칙으로 하며, 아이를 점수로 평가하지 않습니다.</dd></div>
       </dl>
+    </div>
+  </div>
 
-      <div class="teacher-principles reveal">
-        <div><span>01</span><p>예시를 그대로 따라 하게 하지 않습니다.</p></div>
-        <div><span>02</span><p>결과보다 시도한 과정을 먼저 봅니다.</p></div>
-        <div><span>03</span><p>수업 중에는 화면 없이, 손으로 합니다.</p></div>
-        <div><span>04</span><p>기록은 동의받은 범위 안에서만 남깁니다.</p></div>
-      </div>
+  <div class="wrap tsecond">
+    <div class="tprinciples reveal">
+      <span class="eyebrow"><span class="no">08.1</span> Principles</span>
+      <h2 class="display-s">수업 원칙 네 가지</h2>
+      <ol>
+        <li><span>01</span><p>예시를 그대로 따라 하게 하지 않습니다.</p></li>
+        <li><span>02</span><p>결과보다 시도한 과정을 먼저 봅니다.</p></li>
+        <li><span>03</span><p>수업 중에는 화면 없이, 손으로 합니다.</p></li>
+        <li><span>04</span><p>기록은 동의받은 범위 안에서만 남깁니다.</p></li>
+      </ol>
+    </div>
+
+    <div class="tprep reveal">
+      <span class="eyebrow"><span class="no">08.2</span> Before Class</span>
+      <h2 class="display-s">수업 전, 이렇게 준비합니다</h2>
+      <ol>
+        <li><span>01</span><div><b>그날의 재료</b><p>주제에 맞는 특수 재료와 도구를, 아이가 다시 시도할 수 있는 양으로 챙깁니다.</p></div></li>
+        <li><span>02</span><div><b>지난 기록</b><p>지난 시간에 고른 것과 다음 수업 제안을 먼저 확인하고 주제를 정합니다.</p></div></li>
+        <li><span>03</span><div><b>아이의 공간</b><p>집에서 수업하므로, 작업할 자리와 정리 범위를 먼저 여쭙고 시작합니다.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">선생님을 보셨다면, 학부모님이 자주 묻는 질문을 모아 두었습니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">선생님을 보셨다면, 학부모님이 자주 묻는 질문을 모아 두었습니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="faq.html"><span class="pf-dir">다음</span> 자주 묻는 질문 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="notes.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>기록</b>
+        <span class="pf-d">학부모님이 받는 창작 기록</span>
+      </a>
+      <a class="pf-step pf-step--next" href="faq.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>자주 묻는 질문</b>
+        <span class="pf-d">나이·지역·수강료·준비물 열 가지</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -137,6 +176,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -162,7 +202,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -175,6 +217,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

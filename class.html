@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-class" data-page="class">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html" class="is-active" aria-current="page">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html" class="is-active" aria-current="page"><small>04</small>수업</a>
@@ -74,83 +75,129 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-class" id="class">
-  <div class="wrap">
-    <header class="sec-head">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">수업</span></nav>
+  <div class="ph-grid">
+    <div>
       <span class="eyebrow"><span class="no">04</span> Class Experience</span>
-      <h2 class="display reveal">한 번의 수업은<br>이렇게 흐릅니다</h2>
-      <p class="sec-lead reveal">한 명의 아이, 한 명의 선생님. 수업은 아이를 가르치는 시간이 아니라, 아이가 자기 생각을 꺼내고 끝까지 해내는 시간입니다. 순서와 시간은 그날의 컨디션에 따라 조정됩니다.</p>
-    </header>
-
-    <div class="story">
-      <span class="story-line" aria-hidden="true"></span>
-      <ol class="story-track">
-        <li class="step reveal">
-          <div class="step-media">
-            <img src="assets/cls-01.jpg" width="1000" height="667" alt="물감 팔레트와 붓이 가지런히 놓인 작업대를 위에서 내려다본 모습 — 예시 이미지" loading="lazy">
-            <span class="step-no">01</span>
-          </div>
-          <span class="step-en">Discover</span>
-          <h3>재료 탐색</h3>
-          <p>오늘의 재료를 먼저 만져 보고, 무엇으로 표현할지 아이가 고릅니다.</p>
-          <p class="step-do"><b>아이가 하는 것</b>물감·종이·점토를 손으로 만져 봄</p>
-        </li>
-        <li class="step reveal" data-d="1">
-          <div class="step-media">
-            <img src="assets/cls-02.jpg" width="1000" height="668" alt="식물을 앞에 두고 수채로 잎을 그리는 손과 물감 상자 — 예시 이미지" loading="lazy">
-            <span class="step-no">02</span>
-          </div>
-          <span class="step-en">Observe</span>
-          <h3>관찰과 질문</h3>
-          <p>좋아하는 것과 궁금한 것을 함께 봅니다. 정답 대신 다음 생각을 여는 질문을 건넵니다.</p>
-          <p class="step-do"><b>아이가 하는 것</b>사물을 오래 들여다보고 말해 봄</p>
-        </li>
-        <li class="step reveal" data-d="2">
-          <div class="step-media">
-            <img src="assets/cls-03.jpg" width="1000" height="667" alt="큰 종이 위에 새를 그리고 있는 아이의 손과 색연필 — 예시 이미지" loading="lazy">
-            <span class="step-no">03</span>
-          </div>
-          <span class="step-en">Imagine</span>
-          <h3>상상과 아이디어</h3>
-          <p>머릿속 장면을 말로 펼치고, 종이 위에 스케치로 옮겨 봅니다.</p>
-          <p class="step-do"><b>아이가 하는 것</b>떠오른 장면을 먼저 말하고 그려 봄</p>
-        </li>
-        <li class="step reveal" data-d="3">
-          <div class="step-media">
-            <img src="assets/cls-04.jpg" width="1000" height="668" alt="붓으로 종이에 색을 칠하고, 옆에 물감 팔레트가 놓인 모습 — 예시 이미지" loading="lazy">
-            <span class="step-no">04</span>
-          </div>
-          <span class="step-en">Create</span>
-          <h3>직접 표현하기</h3>
-          <p>선생님은 필요한 만큼만 돕습니다. 방법이 막히면 다른 재료와 방법을 제안합니다.</p>
-          <p class="step-do"><b>아이가 하는 것</b>색을 섞고 끝까지 채색해 봄</p>
-        </li>
-        <li class="step reveal" data-d="4">
-          <div class="step-media">
-            <img src="assets/cls-05.jpg" width="1000" height="667" alt="아이가 완성한 코끼리 그림을 두 손으로 들어 보여 주는 모습 — 예시 이미지" loading="lazy">
-            <span class="step-no">05</span>
-          </div>
-          <span class="step-en">Share</span>
-          <h3>작품 이야기</h3>
-          <p>아이가 자기 작품을 소개합니다. 선생님은 오늘 아이가 고른 것과 시도한 것을 기록합니다.</p>
-          <p class="step-do"><b>아이가 하는 것</b>만든 것을 설명하고 이름을 붙여 봄</p>
-        </li>
-      </ol>
-      <p class="story-hint" aria-hidden="true">옆으로 넘겨 보세요 <span>→</span></p>
+      <h1 class="display reveal">한 번의 수업은<br>이렇게 흐릅니다</h1>
     </div>
+    <p class="page-lead reveal">한 명의 아이, 한 명의 선생님. 수업은 아이를 가르치는 시간이 아니라, 아이가 자기 생각을 꺼내고 끝까지 해내는 시간입니다. 순서와 시간은 그날의 컨디션에 따라 조정됩니다.</p>
+  </div>
+</header>
+
+<nav class="journey-bar wrap" aria-label="수업 단계 바로가기">
+  <a href="#step-1"><span>01</span> 재료 탐색</a>
+  <a href="#step-2"><span>02</span> 관찰과 질문</a>
+  <a href="#step-3"><span>03</span> 상상과 아이디어</a>
+  <a href="#step-4"><span>04</span> 직접 표현하기</a>
+  <a href="#step-5"><span>05</span> 작품 이야기</a>
+</nav>
+
+<section class="sec sec-class" aria-labelledby="journeyHeading">
+  <div class="wrap">
+    <h2 class="sr-only" id="journeyHeading">수업의 다섯 단계</h2>
+    <ol class="journey">
+      <li class="jstep reveal" id="step-1">
+        <div class="jstep-marker" aria-hidden="true"><span>01</span></div>
+        <figure class="jstep-media">
+          <img src="assets/cls-01.jpg" width="1000" height="667" alt="물감 팔레트와 붓이 가지런히 놓인 작업대를 위에서 내려다본 모습 — 예시 이미지" loading="lazy">
+          <figcaption>예시 이미지</figcaption>
+        </figure>
+        <div class="jstep-body">
+          <span class="jstep-en">Discover</span>
+          <h3>재료 탐색</h3>
+          <p class="jstep-lead">오늘의 재료를 먼저 만져 보고, 무엇으로 표현할지 아이가 고릅니다.</p>
+          <dl class="jstep-do">
+            <div><dt>아이가 하는 것</dt><dd>물감·종이·점토를 손으로 만져 보고, 마음에 드는 재료를 고릅니다.</dd></div>
+            <div><dt>선생님이 돕는 것</dt><dd>재료를 책상에 펼쳐 두고, 만져 보는 시간을 먼저 충분히 줍니다.</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="jstep reveal" id="step-2">
+        <div class="jstep-marker" aria-hidden="true"><span>02</span></div>
+        <figure class="jstep-media">
+          <img src="assets/cls-02.jpg" width="1000" height="668" alt="식물을 앞에 두고 수채로 잎을 그리는 손과 물감 상자 — 예시 이미지" loading="lazy">
+          <figcaption>예시 이미지</figcaption>
+        </figure>
+        <div class="jstep-body">
+          <span class="jstep-en">Observe</span>
+          <h3>관찰과 질문</h3>
+          <p class="jstep-lead">좋아하는 것과 궁금한 것을 함께 봅니다. 정답 대신 다음 생각을 여는 질문을 건넵니다.</p>
+          <dl class="jstep-do">
+            <div><dt>아이가 하는 것</dt><dd>사물을 오래 들여다보고, 본 것을 자기 말로 이야기합니다.</dd></div>
+            <div><dt>선생님이 돕는 것</dt><dd>“여기서 뭐가 제일 궁금해?”처럼 정답이 없는 질문으로 오래 보도록 돕습니다.</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="jstep reveal" id="step-3">
+        <div class="jstep-marker" aria-hidden="true"><span>03</span></div>
+        <figure class="jstep-media">
+          <img src="assets/cls-03.jpg" width="1000" height="667" alt="큰 종이 위에 새를 그리고 있는 아이의 손과 색연필 — 예시 이미지" loading="lazy">
+          <figcaption>예시 이미지</figcaption>
+        </figure>
+        <div class="jstep-body">
+          <span class="jstep-en">Imagine</span>
+          <h3>상상과 아이디어</h3>
+          <p class="jstep-lead">머릿속 장면을 말로 펼치고, 종이 위에 스케치로 옮겨 봅니다.</p>
+          <dl class="jstep-do">
+            <div><dt>아이가 하는 것</dt><dd>떠오른 장면을 먼저 말하고, 말한 것을 연필로 가볍게 그려 봅니다.</dd></div>
+            <div><dt>선생님이 돕는 것</dt><dd>이야기를 중간에 끊지 않고 끝까지 듣고, 말한 장면이 흐려지지 않게 메모합니다.</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="jstep reveal" id="step-4">
+        <div class="jstep-marker" aria-hidden="true"><span>04</span></div>
+        <figure class="jstep-media">
+          <img src="assets/cls-04.jpg" width="1000" height="668" alt="붓으로 종이에 색을 칠하고, 옆에 물감 팔레트가 놓인 모습 — 예시 이미지" loading="lazy">
+          <figcaption>예시 이미지</figcaption>
+        </figure>
+        <div class="jstep-body">
+          <span class="jstep-en">Create</span>
+          <h3>직접 표현하기</h3>
+          <p class="jstep-lead">선생님은 필요한 만큼만 돕습니다. 방법이 막히면 다른 재료와 방법을 제안합니다.</p>
+          <dl class="jstep-do">
+            <div><dt>아이가 하는 것</dt><dd>색을 섞고, 칠하고, 오려 붙이며 작품을 끝까지 완성합니다.</dd></div>
+            <div><dt>선생님이 돕는 것</dt><dd>손을 대신하지 않고, 막힌 지점에서 다른 방법을 골라 보도록 제안합니다.</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="jstep reveal" id="step-5">
+        <div class="jstep-marker" aria-hidden="true"><span>05</span></div>
+        <figure class="jstep-media">
+          <img src="assets/cls-05.jpg" width="1000" height="667" alt="아이가 완성한 코끼리 그림을 두 손으로 들어 보여 주는 모습 — 예시 이미지" loading="lazy">
+          <figcaption>예시 이미지</figcaption>
+        </figure>
+        <div class="jstep-body">
+          <span class="jstep-en">Share</span>
+          <h3>작품 이야기</h3>
+          <p class="jstep-lead">아이가 자기 작품을 소개합니다. 선생님은 오늘 아이가 고른 것과 시도한 것을 기록합니다.</p>
+          <dl class="jstep-do">
+            <div><dt>아이가 하는 것</dt><dd>만든 것을 설명하고, 작품에 이름을 붙여 봅니다.</dd></div>
+            <div><dt>선생님이 돕는 것</dt><dd>오늘 고른 것과 새롭게 시도한 것을 기록하고, 다음 수업 제안을 한 줄로 남깁니다.</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ol>
 
     <div class="compare">
       <header class="sub-head reveal">
-        <h3>따라 그리기 수업과 무엇이 다른가요</h3>
+        <span class="eyebrow"><span class="no">04.1</span> Difference</span>
+        <h2 class="display-s">따라 그리기 수업과 무엇이 다른가요</h2>
         <p>아이를 비교하지 않는다는 것이 무엇을 뜻하는지, 수업 방식으로 설명드립니다.</p>
       </header>
       <div class="compare-table" role="table" aria-label="따라 그리기 수업과 아틀리에 본 수업 비교">
@@ -180,18 +227,29 @@
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">수업의 흐름을 보셨다면, 다음은 아이가 만나는 재료입니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">수업의 흐름을 보셨다면, 다음은 아이가 만나는 재료입니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="materials.html"><span class="pf-dir">다음</span> 재료 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="curriculum.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>교육과정</b>
+        <span class="pf-d">나이에 따라 달라지는 네 단계</span>
+      </a>
+      <a class="pf-step pf-step--next" href="materials.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>재료</b>
+        <span class="pf-d">일곱 가지 재료가 넓히는 표현</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -200,6 +258,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -225,7 +284,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -238,6 +299,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

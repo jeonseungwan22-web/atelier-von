@@ -1,9 +1,10 @@
 /* =========================================================================
-   ATELIER VON — interactions
-   - sticky header, section nav, mobile drawer
-   - scroll reveal, hero parallax, reduced-motion aware
-   - FAQ accordion, gallery filter + lightbox (keyboard & swipe)
-   - inquiry form validation, duplicate guard, Google Forms submission
+   ATELIER VON — interactions (v3 · 2026-12-17)
+   - header state, mobile CTA, back-to-top
+   - hero film with poster-first fallback, mobile drawer (scroll lock / Esc / scrim / focus trap)
+   - scroll reveal, FAQ, curriculum stage jump
+   - gallery filter + lightbox (keyboard · swipe · focus trap)
+   - inquiry form: real-time validation + Google Forms submission (logic unchanged)
    ========================================================================= */
 (function () {
   'use strict';
@@ -18,200 +19,256 @@
     });
   }
 
-  /* ------------------------------------------------------------ header */
+  /* ------------------------------------------------------------ scroll lock */
+  var lockCount = 0;
+  function lockScroll() {
+    lockCount++;
+    document.body.style.overflow = 'hidden';
+  }
+  function unlockScroll() {
+    lockCount = Math.max(0, lockCount - 1);
+    if (!lockCount) document.body.style.overflow = '';
+  }
+
+  function trapTab(e, container) {
+    if (e.key !== 'Tab') return;
+    var f = $$('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])', container)
+      .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ------------------------------------------------------------ header / scroll UI */
   var head = $('#siteHead');
   var hero = $('#hero');
+  var heroBg = $('#heroBg');
   var mobileCta = $('#mobileCta');
-  var contactSec = $('#contact');
+  var toTop = $('#toTop');
 
   function onScroll() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
-    head.classList.toggle('is-scrolled', y > 24);
+    if (head) head.classList.toggle('is-scrolled', y > 24);
 
     if (mobileCta) {
-      var heroBottom = hero ? hero.offsetHeight - 120 : 600;
-      var contactTop = contactSec ? contactSec.getBoundingClientRect().top : 99999;
-      var show = y > heroBottom && contactTop > window.innerHeight * 0.55;
+      var start = hero ? hero.offsetHeight - 140 : 520;
+      var show = y > start;
       mobileCta.classList.toggle('is-on', show);
       mobileCta.classList.toggle('is-off', !show);
       mobileCta.setAttribute('aria-hidden', show ? 'false' : 'true');
     }
+    if (toTop) toTop.classList.toggle('is-on', y > 640);
+
     parallax(y);
     toggleHeroPlayback(y);
   }
 
-  /* ------------------------------------------------------------ hero film background */
-  var heroVideo = hero ? hero.querySelector('.hero-vd') : null;
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      onScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  /* ------------------------------------------------------------ hero film */
+  var heroVideo = $('#heroVideo');
   var heroSource = heroVideo ? heroVideo.querySelector('source') : null;
   var heroWide = window.matchMedia('(min-width: 900px)');
   var HERO_MEDIA = {
     wide: { src: 'assets/hero-wide-loop.mp4', poster: 'assets/hero-wide-poster.jpg' },
     tall: { src: 'assets/hero-mobile-loop.mp4', poster: 'assets/hero-studio.jpg' }
   };
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
 
   function heroPlay() {
     if (!heroVideo || reduceMotion) return;
     var p = heroVideo.play();
     if (p && typeof p.catch === 'function') p.catch(function () {});
   }
-
   function heroSetSource() {
     if (!heroVideo || !heroSource) return;
     var pick = heroWide.matches ? HERO_MEDIA.wide : HERO_MEDIA.tall;
-    if (heroSource.getAttribute('src') === pick.src) { heroPlay(); return; }
-    heroSource.setAttribute('src', pick.src);
-    heroVideo.setAttribute('poster', pick.poster);
-    heroVideo.load();
+    if (heroSource.getAttribute('src') !== pick.src) {
+      heroSource.setAttribute('src', pick.src);
+      heroVideo.setAttribute('poster', pick.poster);
+      heroVideo.load();
+    }
     heroPlay();
   }
-
   function toggleHeroPlayback(y) {
     if (!heroVideo || reduceMotion) return;
-    var away = y > window.innerHeight * 1.15;
+    var away = y > window.innerHeight * 1.2;
     if (away && !heroVideo.paused) heroVideo.pause();
     else if (!away && heroVideo.paused) heroPlay();
   }
-
   if (heroVideo) {
-    if (reduceMotion) {
-      heroVideo.removeAttribute('autoplay');
-      heroVideo.pause();
+    if (reduceMotion || saveData) {
+      /* 정적 대표 이미지(hero-still)만 남기고 영상은 재생하지 않습니다. */
+      heroVideo.parentNode.removeChild(heroVideo);
+      heroVideo = null;
     } else {
+      heroVideo.addEventListener('playing', function () {
+        if (heroBg) heroBg.classList.add('is-live');
+      });
+      heroVideo.addEventListener('stalled', function () { setTimeout(heroPlay, 700); });
       heroSetSource();
-      heroVideo.addEventListener('stalled', function () { setTimeout(heroPlay, 600); });
       var onBreak = function () { heroSetSource(); };
       if (heroWide.addEventListener) heroWide.addEventListener('change', onBreak);
       else if (heroWide.addListener) heroWide.addListener(onBreak);
     }
   }
-
   var pxTicking = false;
   function parallax(y) {
-    if (!hero || reduceMotion) return;
-    var shift = Math.min(y, window.innerHeight) * 0.06;
+    if (!heroBg || reduceMotion) return;
     if (pxTicking) return;
     pxTicking = true;
     window.requestAnimationFrame(function () {
-      hero.style.setProperty('--hero-shift', shift.toFixed(1) + 'px');
+      heroBg.style.setProperty('--hero-shift', (Math.min(y, window.innerHeight) * 0.06).toFixed(1) + 'px');
       pxTicking = false;
     });
   }
 
-  var scrollScheduled = false;
-  window.addEventListener('scroll', function () {
-    if (scrollScheduled) return;
-    scrollScheduled = true;
-    window.requestAnimationFrame(function () {
-      onScroll();
-      scrollScheduled = false;
-    });
-  }, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  onScroll();
-
-  /* ------------------------------------------------------------ page nav
-     멀티페이지 구조: 현재 페이지 표시(is-active)는 각 HTML 파일에 직접 넣어 두었습니다.
-     같은 페이지 안에서 섹션을 오가던 스크롤 감시는 더 이상 쓰지 않습니다. */
-
   /* ------------------------------------------------------------ drawer */
   var drawer = $('#drawer'), scrim = $('#drawerScrim'), menuBtn = $('#menuBtn'), drawerClose = $('#drawerClose');
+  var drawerLastFocus = null;
+
   function openDrawer() {
-    if (!drawer || !scrim || !menuBtn || !drawerClose) return;
+    if (!drawer || !scrim || !menuBtn) return;
+    drawerLastFocus = document.activeElement;
     drawer.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
+    drawer.removeAttribute('inert');
     scrim.hidden = false;
     menuBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-    drawerClose.focus();
+    menuBtn.setAttribute('aria-label', '메뉴 닫기');
+    lockScroll();
+    if (drawerClose) drawerClose.focus();
   }
   function closeDrawer() {
     if (!drawer || !drawer.classList.contains('open')) return;
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
+    drawer.setAttribute('inert', '');
     if (scrim) scrim.hidden = true;
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    if (menuBtn) {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', '메뉴 열기');
+    }
+    unlockScroll();
+    if (drawerLastFocus && typeof drawerLastFocus.focus === 'function') {
+      try { drawerLastFocus.focus(); } catch (e) {}
+    }
   }
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      if (drawer && drawer.classList.contains('open')) closeDrawer(); else openDrawer();
-    });
-  }
+  if (menuBtn) menuBtn.addEventListener('click', function () {
+    if (drawer && drawer.classList.contains('open')) closeDrawer(); else openDrawer();
+  });
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
   if (scrim) scrim.addEventListener('click', closeDrawer);
   $$('.drawer-nav a, .drawer-foot a').forEach(function (a) {
     a.addEventListener('click', closeDrawer);
   });
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) closeDrawer();
+    if (drawer && drawer.classList.contains('open')) trapTab(e, drawer);
+  });
+
   /* ------------------------------------------------------------ reveal */
-  var reveals = $$('.reveal');
+  var reveals = $$('.reveal, .art');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var revObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          revObs.unobserve(e.target);
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          revObs.unobserve(en.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
     reveals.forEach(function (el) { revObs.observe(el); });
-    $$('.art').forEach(function (el) { revObs.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
-    $$('.art').forEach(function (el) { el.classList.add('in'); });
   }
 
   /* ------------------------------------------------------------ FAQ */
-  $$('.faq-item').forEach(function (item) {
+  var faqItems = $$('.faq-item');
+  faqItems.forEach(function (item) {
     var btn = $('.faq-q', item);
     var panel = $('.faq-a', item);
-    panel.setAttribute('aria-hidden', 'true');
+    if (!btn || !panel) return;
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
-      // single-open accordion
-      $$('.faq-item').forEach(function (other) {
+      faqItems.forEach(function (other) {
         if (other === item) return;
+        var ob = $('.faq-q', other);
         other.classList.remove('is-open');
-        $('.faq-q', other).setAttribute('aria-expanded', 'false');
-        $('.faq-a', other).setAttribute('aria-hidden', 'true');
+        if (ob) ob.setAttribute('aria-expanded', 'false');
       });
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      panel.setAttribute('aria-hidden', open ? 'true' : 'false');
       item.classList.toggle('is-open', !open);
     });
   });
 
-  /* ------------------------------------------------------------ GALLERY */
-  var grid = $('#galleryGrid');
+  /* ------------------------------------------------------------ curriculum stage jump */
+  var stageRows = $$('.stage-row');
+  var sjChips = $$('.sj-chip');
+  if (stageRows.length && sjChips.length) {
+    var sjBox = $('.stage-jump-in');
+    var setChip = function (id) {
+      sjChips.forEach(function (c) {
+        var on = c.getAttribute('data-stage') === id;
+        c.classList.toggle('is-on', on);
+        if (on && sjBox) {
+          var left = c.offsetLeft - (sjBox.clientWidth - c.offsetWidth) / 2;
+          if (left > 0 && sjBox.scrollWidth > sjBox.clientWidth) {
+            sjBox.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var stageObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) setChip(en.target.getAttribute('data-stage-id'));
+        });
+      }, { rootMargin: '-42% 0px -50% 0px', threshold: 0 });
+      stageRows.forEach(function (r) { stageObs.observe(r); });
+    }
+  }
+
+  /* ------------------------------------------------------------ gallery */
+  var galleryWrap = $('#galleryGrid');
   var chips = $$('.fchip');
   var lightbox = $('#lightbox');
   var lbImg = $('#lbImg'), lbTitle = $('#lbTitle'), lbMeta = $('#lbMeta'),
       lbIntent = $('#lbIntent'), lbCount = $('#lbCount');
   var currentList = [];
   var currentIndex = 0;
-  var lastFocus = null;
+  var lbLastFocus = null;
 
-  function allArt() { return $$('.art', grid); }
+  function allArt() { return $$('.art', galleryWrap); }
+  function visibleArt() { return allArt().filter(function (a) { return !a.classList.contains('is-hidden'); }); }
 
   function applyFilter(cat) {
     allArt().forEach(function (art) {
-      var match = cat === 'all' || art.dataset.cat === cat;
+      var match = cat === 'all' || art.getAttribute('data-cat') === cat;
       art.classList.toggle('is-hidden', !match);
       if (match) art.classList.add('in');
     });
     chips.forEach(function (c) {
-      var on = c.dataset.cat === cat;
+      var on = c.getAttribute('data-cat') === cat;
       c.classList.toggle('is-on', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
   chips.forEach(function (c) {
-    c.addEventListener('click', function () { applyFilter(c.dataset.cat); });
+    c.addEventListener('click', function () { applyFilter(c.getAttribute('data-cat')); });
   });
-
-  function visibleArt() {
-    return allArt().filter(function (a) { return !a.classList.contains('is-hidden'); });
-  }
 
   function renderLightbox(i) {
     var list = currentList;
@@ -220,85 +277,79 @@
     var art = list[currentIndex];
     var img = $('img', art);
     var meta = $('.art-meta', art);
+    if (!img) return;
     lbImg.src = img.getAttribute('src');
     lbImg.alt = img.getAttribute('alt') || '';
-    lbTitle.textContent = art.dataset.title || '';
-    var metaText = (art.dataset.material || '') + ' · ' + (art.dataset.age || '');
-    if (meta) metaText = meta.textContent.trim().replace(/\s+/g, ' ');
-    lbMeta.textContent = metaText;
-    lbIntent.textContent = art.dataset.intent || '';
+    lbTitle.textContent = art.getAttribute('data-title') || '';
+    lbMeta.textContent = meta ? meta.textContent.trim().replace(/\s+/g, ' ') : '';
+    lbIntent.textContent = art.getAttribute('data-intent') || '';
     lbCount.textContent = ('0' + (currentIndex + 1)).slice(-2) + ' / ' + ('0' + list.length).slice(-2);
   }
-
   function openLightbox(art) {
+    if (!lightbox) return;
     currentList = visibleArt();
     var i = currentList.indexOf(art);
     renderLightbox(i < 0 ? 0 : i);
-    lastFocus = document.activeElement;
+    lbLastFocus = document.activeElement;
     lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    $('.lb-x', lightbox).focus();
+    lockScroll();
+    var x = $('.lb-x', lightbox);
+    if (x) x.focus();
   }
   function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && typeof lastFocus.focus === 'function') {
-      try { lastFocus.focus(); } catch (e) {}
+    unlockScroll();
+    if (lbLastFocus && typeof lbLastFocus.focus === 'function') {
+      try { lbLastFocus.focus(); } catch (e) {}
     }
-    lbImg.removeAttribute('src');
   }
-  grid && grid.addEventListener('click', function (e) {
-    var btn = e.target.closest('.art-btn');
-    if (!btn) return;
-    var art = btn.closest('.art');
-    if (art) openLightbox(art);
-  });
+  if (galleryWrap) {
+    galleryWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.art-btn');
+      if (!btn) return;
+      var art = btn.closest('.art');
+      if (art) openLightbox(art);
+    });
+  }
   if (lightbox) {
     $$('[data-lb-close]', lightbox).forEach(function (el) {
       el.addEventListener('click', closeLightbox);
     });
-    $('.lb-prev', lightbox).addEventListener('click', function () { renderLightbox(currentIndex - 1); });
-    $('.lb-next', lightbox).addEventListener('click', function () { renderLightbox(currentIndex + 1); });
-  }
+    var lbPrev = $('.lb-prev', lightbox), lbNext = $('.lb-next', lightbox);
+    if (lbPrev) lbPrev.addEventListener('click', function () { renderLightbox(currentIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { renderLightbox(currentIndex + 1); });
 
-  document.addEventListener('keydown', function (e) {
-    if (lightbox && !lightbox.hidden) {
+    document.addEventListener('keydown', function (e) {
+      if (lightbox.hidden) return;
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); renderLightbox(currentIndex - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); renderLightbox(currentIndex + 1); }
-      else if (e.key === 'Tab') {
-        var f = $$('button', lightbox);
-        if (!f.length) return;
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else trapTab(e, lightbox);
+    });
+
+    var touchX = null, touchY = null;
+    lightbox.addEventListener('touchstart', function (e) {
+      touchX = e.changedTouches[0].clientX;
+      touchY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      var dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        renderLightbox(currentIndex + (dx < 0 ? 1 : -1));
       }
-    } else if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
-      closeDrawer();
-    }
-  });
+      touchX = touchY = null;
+    }, { passive: true });
+  }
 
-  var touchX = null, touchY = null;
-  if (lightbox) lightbox.addEventListener('touchstart', function (e) {
-    touchX = e.changedTouches[0].clientX;
-    touchY = e.changedTouches[0].clientY;
-  }, { passive: true });
-  if (lightbox) lightbox.addEventListener('touchend', function (e) {
-    if (touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    var dy = e.changedTouches[0].clientY - touchY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-      renderLightbox(currentIndex + (dx < 0 ? 1 : -1));
-    }
-    touchX = touchY = null;
-  }, { passive: true });
-
-  /* ------------------------------------------------------------ POLICY MODAL */
+  /* ------------------------------------------------------------ policy modal */
   var modal = $('#modal'), modalBody = $('#modalBody');
   var modalFocus = null;
 
   function openPolicy(kind) {
-    if (kind !== 'privacy') return;
+    if (kind !== 'privacy' || !modal || !modalBody) return;
     modalBody.innerHTML =
       '<h2 id="modalHeading">개인정보 처리방침</h2>' +
       '<span class="p-updated">초안 · 2026.12.17 기준 · 정식 오픈 전 법률 검토 및 확정본 게시 예정</span>' +
@@ -326,40 +377,48 @@
       '<button type="button" class="btn btn-line" data-close-modal>닫기</button>';
     modalFocus = document.activeElement;
     modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    $('.modal-x', modal).focus();
+    lockScroll();
+    var x = $('.modal-x', modal);
+    if (x) x.focus();
   }
   function closeModal() {
-    if (modal.hidden) return;
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
     modalBody.innerHTML = '';
-    document.body.style.overflow = '';
+    unlockScroll();
     if (modalFocus && typeof modalFocus.focus === 'function') {
       try { modalFocus.focus(); } catch (e) {}
     }
   }
-
   document.addEventListener('click', function (e) {
     var closeEl = e.target.closest('[data-close-modal]');
     if (closeEl) { closeModal(); return; }
     var policyEl = e.target.closest('[data-policy]');
-    if (policyEl) { e.preventDefault(); openPolicy(policyEl.dataset.policy); return; }
+    if (policyEl) { e.preventDefault(); openPolicy(policyEl.getAttribute('data-policy')); }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    else trapTab(e, modal);
   });
 
-  /* ------------------------------------------------------------ TOAST */
+  /* ------------------------------------------------------------ toast */
   var toastEl = $('#toast');
   var toastTimer = null;
   function toast(msg) {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2800);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3200);
   }
 
-  /* ------------------------------------------------------------ FORM */
+  /* ------------------------------------------------------------ back to top */
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ------------------------------------------------------------ FORM (Google Forms) */
   var GF_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSfjPV3b0ZUkRvvbjwA1HMftuoecEobtOAwZZwhPlWG8Qt9ciA/formResponse';
   var GF_ENTRY = {
     ref: 'entry.553393059',
@@ -375,8 +434,6 @@
   };
   var GF_CONSENT_VALUE = '동의합니다';
 
-  /* 화면에서는 '관심 과정'을 묻지 않습니다. 아이 나이로 교육과정을 자동 분류해
-     Google Forms의 필수 문항(관심 교육과정)에 그대로 전송합니다. */
   var AGE_TO_PROGRAM = {
     '4세': '4세 (체험 후 입회 검토)',
     '5세': '5~7세 (40분)', '6세': '5~7세 (40분)', '7세': '5~7세 (40분)',
@@ -384,12 +441,7 @@
     '초3': '초3~4 (50분)', '초4': '초3~4 (50분)',
     '초5': '초5~6 (60분)', '초6': '초5~6 (60분)'
   };
-  /* ?program=·data-program= 으로 넘어오는 교육과정 이름을 아이 나이로 되돌립니다.
-     4세는 교육과정과 나이가 1:1이라 바로 선택할 수 있습니다. */
-  var PROGRAM_TO_AGE = {
-    'age4': '4세',
-    '4세 (체험 후 입회 검토)': '4세'
-  };
+  var PROGRAM_TO_AGE = { 'age4': '4세', '4세 (체험 후 입회 검토)': '4세' };
   function programForAge(age) { return AGE_TO_PROGRAM[age] || ''; }
 
   var form = $('#inquiryForm'), receipt = $('#receipt'), formAlert = $('#formAlert');
@@ -398,6 +450,7 @@
       fRegion = $('#f-region'), fMessage = $('#f-message'), fPrivacy = $('#f-privacy');
   var submitting = false;
   var formSource = 'CONTACT · 상담 신청 폼';
+  var touched = {};
 
   function phoneDigits(v) { return String(v || '').replace(/\D/g, ''); }
   if (fPhone) fPhone.addEventListener('input', function () {
@@ -414,48 +467,91 @@
     if (fPhone.value !== out) fPhone.value = out;
   });
 
-  function clearErrors() {
-    $$('.field', form).forEach(function (el) { el.classList.remove('invalid'); });
-    $$('.check', form).forEach(function (el) { el.classList.remove('invalid'); });
-    $$('.field-err', form).forEach(function (el) { el.textContent = ''; });
-    formAlert.hidden = true;
-    formAlert.className = 'form-alert';
-    formAlert.innerHTML = '';
-  }
-  function setError(field, msg) {
-    if (field === 'privacy_consent') {
-      var chk = $('.check[data-field="privacy_consent"]', form);
-      if (chk) chk.classList.add('invalid');
-    } else {
-      var wrap = $('.field[data-field="' + field + '"]', form);
-      if (wrap) wrap.classList.add('invalid');
+  var validators = {
+    guardian_name: function () {
+      var v = fName.value.trim();
+      if (!v) return '보호자 성함을 입력해 주세요.';
+      if (v.length < 2) return '보호자 성함을 두 글자 이상 입력해 주세요.';
+      if (v.length > 30) return '보호자 성함은 30자 이내로 입력해 주세요.';
+      return '';
+    },
+    phone: function () {
+      var d = phoneDigits(fPhone.value);
+      if (!d) return '연락처를 입력해 주세요.';
+      if (!/^01[016789]\d{7,8}$/.test(d)) return '휴대폰 번호 형식을 확인해 주세요. 예: 010-1234-5678';
+      return '';
+    },
+    child_age: function () {
+      return fAge.value ? '' : '아이 나이를 선택해 주세요.';
+    },
+    region: function () {
+      var v = fRegion.value.trim();
+      if (!v) return '거주 지역을 입력해 주세요. 예: 천안 불당동, 아산 탕정';
+      if (v.length < 2) return '거주 지역을 두 글자 이상 입력해 주세요.';
+      if (v.length > 60) return '거주 지역은 60자 이내로 입력해 주세요.';
+      return '';
+    },
+    privacy_consent: function () {
+      return fPrivacy.checked ? '' : '개인정보 수집·이용 동의는 필수입니다.';
     }
-    var errEl = $('[data-err="' + field + '"]', form);
+  };
+
+  function fieldWrap(key) {
+    return key === 'privacy_consent'
+      ? $('.check[data-field="privacy_consent"]', form)
+      : $('.field[data-field="' + key + '"]', form);
+  }
+  function inputFor(key) {
+    return key === 'privacy_consent' ? fPrivacy : $('.field[data-field="' + key + '"] :is(input,select,textarea)', form);
+  }
+  function setFieldState(key) {
+    var msg = validators[key] ? validators[key]() : '';
+    var wrap = fieldWrap(key);
+    var errEl = $('[data-err="' + key + '"]', form);
+    var input = inputFor(key);
+    if (wrap) wrap.classList.toggle('invalid', !!msg);
     if (errEl) errEl.textContent = msg;
+    if (input) {
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+    return msg;
+  }
+  function clearErrors() {
+    if (!form) return;
+    $$('.field, .check', form).forEach(function (el) { el.classList.remove('invalid'); });
+    $$('.field-err', form).forEach(function (el) { el.textContent = ''; });
+    $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    if (formAlert) {
+      formAlert.hidden = true;
+      formAlert.className = 'form-alert';
+      formAlert.innerHTML = '';
+    }
+    touched = {};
   }
   function showAlert(html, isErr) {
+    if (!formAlert) return;
     formAlert.innerHTML = html;
     formAlert.className = 'form-alert' + (isErr ? '' : ' ok');
     formAlert.hidden = false;
   }
-  function collectErrors() {
-    var errors = {};
-    var name = fName.value.trim();
-    if (!name) errors.guardian_name = '보호자 성함을 입력해 주세요.';
-    else if (name.length < 2) errors.guardian_name = '보호자 성함을 두 글자 이상 입력해 주세요.';
-    else if (name.length > 30) errors.guardian_name = '보호자 성함은 30자 이내로 입력해 주세요.';
 
-    var digits = phoneDigits(fPhone.value);
-    if (!digits) errors.phone = '연락처를 입력해 주세요.';
-    else if (!/^01[016789]\d{7,8}$/.test(digits)) errors.phone = '연락처 형식을 확인해 주세요. 예: 010-1234-5678';
-
-    if (!fAge.value) errors.child_age = '아이 나이를 선택해 주세요.';
-    var region = fRegion.value.trim();
-    if (region.length < 2) errors.region = '거주 지역을 입력해 주세요. 예: 천안 불당동, 아산 탕정';
-    else if (region.length > 60) errors.region = '거주 지역은 60자 이내로 입력해 주세요.';
-    if (!fPrivacy.checked) errors.privacy_consent = '개인정보 수집·이용 동의는 필수입니다.';
-    return errors;
-  }
+  var fieldKeys = ['guardian_name', 'phone', 'child_age', 'region', 'privacy_consent'];
+  fieldKeys.forEach(function (key) {
+    var el = inputFor(key);
+    if (!el) return;
+    var evBlur = key === 'child_age' ? 'change' : 'blur';
+    el.addEventListener(evBlur, function () {
+      touched[key] = true;
+      setFieldState(key);
+    });
+    el.addEventListener('input', function () {
+      if (touched[key] || (fieldWrap(key) && fieldWrap(key).classList.contains('invalid'))) setFieldState(key);
+    });
+    el.addEventListener('change', function () {
+      if (touched[key] || (fieldWrap(key) && fieldWrap(key).classList.contains('invalid'))) setFieldState(key);
+    });
+  });
 
   function makeRef() {
     var d = new Date();
@@ -485,6 +581,8 @@
     }).join('');
     form.hidden = true;
     receipt.hidden = false;
+    var h = $('h2', receipt);
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     receipt.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
   }
 
@@ -508,7 +606,6 @@
     fAge.value = age;
     return true;
   }
-
   function getUtm() {
     var params = new URLSearchParams(location.search || '');
     var u = params.get('utm_source') || params.get('utm_medium') || '';
@@ -520,12 +617,17 @@
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (submitting) return;
-    clearErrors();
-    var errors = collectErrors();
+    if (formAlert) { formAlert.hidden = true; formAlert.innerHTML = ''; }
+
+    var errors = {};
+    fieldKeys.forEach(function (key) {
+      touched[key] = true;
+      var msg = setFieldState(key);
+      if (msg) errors[key] = msg;
+    });
     var keys = Object.keys(errors);
     if (keys.length) {
-      keys.forEach(function (k) { setError(k, errors[k]); });
-      showAlert('입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 부분을 확인해 주세요.', true);
+      showAlert('입력하지 않았거나 형식이 맞지 않는 항목이 ' + keys.length + '개 있습니다. 표시된 부분을 확인해 주세요.', true);
       var firstInvalid = $('.invalid', form);
       if (firstInvalid) {
         var fieldEl = firstInvalid.querySelector('input,select,textarea');
@@ -571,13 +673,13 @@
     if (payload.program) params.set(GF_ENTRY.program, payload.program);
     if (payload.message) params.set(GF_ENTRY.message, payload.message);
     params.set(GF_ENTRY.privacy_consent, GF_CONSENT_VALUE);
-    // 마케팅 수신 동의는 폼에서 받지 않습니다(Google Forms에서도 선택 문항이라 비워 두어도 접수됩니다).
     params.set(GF_ENTRY.source, [payload.source_page, payload.source_path, payload.utm_source, location.href].join(' / ').slice(0, 500));
 
     submitting = true;
     btnSubmit.disabled = true;
-    var oldLabel = btnSubmit.innerHTML;
-    btnSubmit.textContent = '접수 중…';
+    btnSubmit.setAttribute('aria-busy', 'true');
+    var label = btnSubmit.querySelector('.btn-label');
+    if (label) label.textContent = '접수 중…';
 
     fetch(GF_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: params })
       .then(function () {
@@ -595,34 +697,12 @@
       .then(function () {
         submitting = false;
         btnSubmit.disabled = false;
-        btnSubmit.innerHTML = oldLabel;
+        btnSubmit.removeAttribute('aria-busy');
+        if (label) label.textContent = '상담 신청하기';
       });
   });
 
-  if (form) ['f-name', 'f-phone', 'f-age', 'f-region', 'f-message', 'f-privacy'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
-    el.addEventListener(ev, function () {
-      var map = {
-        'f-name': 'guardian_name', 'f-phone': 'phone', 'f-age': 'child_age',
-        'f-region': 'region', 'f-message': 'message',
-        'f-privacy': 'privacy_consent'
-      };
-      var field = map[id];
-      if (field === 'privacy_consent') {
-        var chk = $('.check[data-field="privacy_consent"]', form);
-        if (chk && el.checked) chk.classList.remove('invalid');
-      } else {
-        var wrap = $('.field[data-field="' + field + '"]', form);
-        if (wrap) wrap.classList.remove('invalid');
-      }
-      var errEl = $('[data-err="' + field + '"]', form);
-      if (errEl) errEl.textContent = '';
-    });
-  });
-
-  /* ------------------------------------------------------------ brand film player */
+  /* ------------------------------------------------------------ brand film */
   var brandFilm = $('#brandFilm');
   var filmSound = $('#filmSound');
 
@@ -631,15 +711,12 @@
     var p = brandFilm.play();
     if (p && typeof p.catch === 'function') p.catch(function () {});
   }
-
   function filmSetSound(on) {
     if (!brandFilm) return;
     brandFilm.muted = !on;
     if (filmSound) filmSound.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
-
   if (brandFilm) {
-    // 화면에 들어오면 소리 없이 먼저 재생되어 '영상이 살아 있음'을 바로 보여 줍니다.
     if (!reduceMotion && 'IntersectionObserver' in window) {
       var filmIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -649,7 +726,6 @@
       }, { threshold: 0.5 });
       filmIO.observe(brandFilm);
     }
-
     if (filmSound) {
       filmSound.addEventListener('click', function () {
         var turnOn = brandFilm.muted;
@@ -661,8 +737,6 @@
       });
     }
   }
-
-  // 첫 화면의 '20초 브랜드 필름 전체 보기' → 필름 섹션으로 이동하며 소리를 켜고 재생
   $$('[data-film-play]').forEach(function (a) {
     a.addEventListener('click', function () {
       if (!brandFilm) return;
@@ -672,36 +746,19 @@
     });
   });
 
-  /* ------------------------------------------------------------ CTA tracking */
+  /* ------------------------------------------------------------ CTA source tracking */
   document.addEventListener('click', function (e) {
     var cta = e.target.closest('[data-cta]');
     if (!cta || !form) return;
     var link = cta.closest('a');
-    // 다른 페이지로 이동하는 링크는 폼 상태를 건드리지 않습니다.
-    if (link && link.tagName === 'A' && (link.getAttribute('href') || '').charAt(0) !== '#') return;
-    formSource = 'CTA · ' + cta.dataset.cta;
+    if (link && (link.getAttribute('href') || '').charAt(0) !== '#') return;
+    formSource = 'CTA · ' + cta.getAttribute('data-cta');
     resetToForm(false);
-    var ctaAge = PROGRAM_TO_AGE[cta.dataset.program || ''];
+    var ctaAge = PROGRAM_TO_AGE[cta.getAttribute('data-program') || ''];
     if (ctaAge) setAge(ctaAge);
   });
 
-  /* ------------------------------------------------------------ program deep links */
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    if (!id) return;
-    var target = document.getElementById(id);
-    if (!target) return;
-    // keep focus in sync for keyboard users
-    setTimeout(function () {
-      if (document.activeElement === document.body) return;
-    }, 0);
-  });
-
-  /* ------------------------------------------------------------ same-page deep links
-     예: 교육과정 페이지에서 나이 카드(curriculum.html#stage-2)를 누를 때
-     같은 문서를 다시 불러오지 않고 부드럽게 이동합니다. */
+  /* ------------------------------------------------------------ same-page anchors */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
     if (!a) return;
@@ -720,10 +777,10 @@
   });
 
   /* ------------------------------------------------------------ init */
-  if (grid) applyFilter('all');
+  if (galleryWrap) applyFilter('all');
+  onScroll();
 
-  /* ------------------------------------------------------------ contact page params
-     다른 페이지의 버튼에서 넘겨준 값(?program=·?focus=·?cta=)을 폼에 반영합니다. */
+  /* ------------------------------------------------------------ contact page params */
   (function contactParams() {
     if (!form) return;
     var params = new URLSearchParams(location.search || '');
@@ -732,26 +789,22 @@
     var cta = params.get('cta');
     if (cta) formSource = 'CTA · ' + cta;
     if (params.get('focus') === 'tuition') {
-      var sideRows = $$('.side-list > div');
-      var tuitionRow = sideRows.filter(function (d) {
+      var tuitionRow = $$('.side-list > div').filter(function (d) {
         var dt = d.querySelector('dt');
         return dt && dt.textContent.indexOf('수강료') > -1;
       })[0];
       if (tuitionRow) tuitionRow.classList.add('is-hit');
-      if (toastEl) {
-        setTimeout(function () { toast('상세 수강료와 방문 가능 일정은 상담으로 안내드립니다.'); }, 700);
-      }
+      setTimeout(function () { toast('상세 수강료와 방문 가능 일정은 상담으로 안내드립니다.'); }, 800);
     }
   })();
 
-  // 예전 원페이지 주소(#why #program #class …)로 들어온 링크를 새 페이지로 넘깁니다.
+  /* ------------------------------------------------------------ legacy one-page hashes */
   (function legacyHash() {
     var map = {
       '#home': 'index.html', '#brand': 'philosophy.html', '#why': 'philosophy.html',
       '#program': 'curriculum.html', '#class': 'class.html', '#materials': 'materials.html',
       '#gallery': 'gallery.html', '#journey': 'notes.html', '#journal': 'notes.html',
-      '#teacher': 'teacher.html',
-      '#faq': 'faq.html', '#contact': 'contact.html'
+      '#teacher': 'teacher.html', '#faq': 'faq.html', '#contact': 'contact.html'
     };
     var here = location.pathname.split('/').pop() || 'index.html';
     var target = map[location.hash];

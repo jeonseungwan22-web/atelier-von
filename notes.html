@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>기록 — 수업이 끝난 뒤에도 이어지는 기록 | 아틀리에 본</title>
-<meta name="description" content="오늘 아이가 고른 것과 시도한 것을 점수 없이 문장으로 남깁니다. 창작 기록 샘플과 작품 아카이브, 반기 작품집, 보호자 동의 원칙을 안내합니다.">
+<meta name="description" content="오늘 아이가 고른 것과 새롭게 시도한 것을 점수 없이 문장으로 남깁니다. 아틀리에 본 창작 기록 샘플과 작품 아카이브, 보호자 동의 원칙을 안내합니다.">
 <meta name="theme-color" content="#F7F4ED">
 <link rel="canonical" href="https://jeonseungwan22-web.github.io/atelier-von/notes.html">
 <meta property="og:site_name" content="아틀리에 본 (Atelier VON)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="기록 — 수업이 끝난 뒤에도 이어지는 기록">
-<meta property="og:description" content="오늘 아이가 고른 것과 시도한 것을 점수 없이 문장으로 남깁니다. 창작 기록 샘플과 작품 아카이브, 반기 작품집, 보호자 동의 원칙을 안내합니다.">
+<meta property="og:description" content="오늘 아이가 고른 것과 새롭게 시도한 것을 점수 없이 문장으로 남깁니다. 아틀리에 본 창작 기록 샘플과 작품 아카이브, 보호자 동의 원칙을 안내합니다.">
 <meta property="og:url" content="https://jeonseungwan22-web.github.io/atelier-von/notes.html">
 <meta property="og:image" content="https://jeonseungwan22-web.github.io/atelier-von/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-notes" data-page="notes">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,81 +75,95 @@
     <a href="notes.html" class="is-active" aria-current="page"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-journey" id="journey">
-  <div class="wrap">
-    <header class="sec-head">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">기록</span></nav>
+  <div class="ph-grid">
+    <div>
       <span class="eyebrow"><span class="no">07</span> Creative Journey</span>
-      <h2 class="display reveal">수업이 끝난 뒤에도<br>이어지는 기록</h2>
-      <p class="sec-lead reveal">기록은 사진을 많이 모으는 일이 아닙니다. 지난 시간에 아이가 무엇을 좋아했는지를 다음 수업이 기억하게 하는 일입니다. 아틀리에 본은 그 기록이 다음 수업의 출발점이 되도록 설계합니다.</p>
-    </header>
+      <h1 class="display reveal">수업이 끝난 뒤에도<br>이어지는 기록</h1>
+    </div>
+    <p class="page-lead reveal">기록은 사진을 많이 모으는 일이 아닙니다. 지난 시간에 아이가 무엇을 좋아했는지를 다음 수업이 기억하게 하는 일입니다. 아틀리에 본은 그 기록이 다음 수업의 출발점이 되도록 설계합니다.</p>
+  </div>
+</header>
 
-    <div class="report reveal">
-      <div class="report-top">
-        <span class="rp-brand">ATELIER VON</span>
-        <span class="rp-kind">Creative Record · Sample</span>
+<section class="sec sec-record" aria-labelledby="recordHeading">
+  <div class="wrap">
+    <div class="record-head reveal">
+      <h2 class="record-label" id="recordHeading">Atelier VON Creative Record</h2>
+      <span class="record-badge">가상 샘플 · 실제 수업 기록 아님</span>
+    </div>
+
+    <article class="record reveal" aria-label="창작 기록 샘플 — 가상의 데이터">
+      <div class="record-top">
+        <span class="record-brand">ATELIER VON</span>
+        <span class="record-kind">Creative Record</span>
+        <span class="record-no">No. 004</span>
       </div>
 
-      <div class="report-main">
-        <figure class="rp-work">
-          <img src="assets/report-work.jpg" width="960" height="800" alt="우리 가족을 색연필과 마커로 그린 예시 작품" loading="lazy">
-          <figcaption>색연필 · 마커 · 8절</figcaption>
+      <div class="record-cover">
+        <figure class="record-work">
+          <img src="assets/report-work.jpg" width="960" height="800" alt="우리 가족을 색연필과 마커로 그린 예시 작품 — 예시 이미지" loading="lazy">
+          <figcaption>색연필 · 마커 · 8절 도화지 · 예시 이미지</figcaption>
         </figure>
-
-        <div class="rp-info">
-          <span class="rp-date">2026. 11. 14 (토) · 4회차</span>
-          <h3 class="rp-title">우리 가족</h3>
-          <p class="rp-sub">오늘의 창작 기록 · 김하늘 (가상의 샘플)</p>
-
-          <dl class="rp-rows">
-            <div>
-              <dt>Today’s Activity</dt>
-              <dd>오늘의 활동 — 우리 가족 그리기</dd>
-            </div>
-            <div>
-              <dt>Child’s Choice</dt>
-              <dd>아이가 고른 것 — 엄마는 노란색, 나는 주황색</dd>
-            </div>
-            <div>
-              <dt>Creative Process</dt>
-              <dd>시도한 것 — 사람을 한 명씩 나누어 그리고 손을 따로 그려 봄</dd>
-            </div>
-            <div>
-              <dt>Next Journey</dt>
-              <dd>다음 제안 — 표정을 더 자세히 관찰해 보기</dd>
-            </div>
+        <div class="record-meta">
+          <p class="record-date">2026. 11. 14 (토) · 4회차</p>
+          <h3 class="record-title">우리 가족</h3>
+          <p class="record-child">김하늘 (가상의 샘플) · 7세</p>
+          <dl class="record-facts">
+            <div><dt>수업</dt><dd>5–7세 · 40분 · 1:1 방문</dd></div>
+            <div><dt>재료</dt><dd>색연필, 마커, 8절 도화지</dd></div>
+            <div><dt>함께 본 것</dt><dd>가족사진 두 장</dd></div>
           </dl>
         </div>
       </div>
 
-      <div class="report-note">
-        <span class="rn-label">선생님의 관찰 기록</span>
-        <p>가족을 한 사람씩 나누어 그리며 각자의 옷 색을 다르게 골랐습니다. 오른쪽에 하트를 크게 그려 넣어 가족을 표현하는 방식을 스스로 정했습니다.</p>
+      <div class="record-body">
+        <section class="rec-sec">
+          <span class="rec-no">01</span>
+          <h4>오늘의 활동</h4>
+          <p>가족을 그리는 시간. 우리 가족을 떠올리며 한 사람씩 종이에 자리를 잡고, 누구를 어디에 둘지 아이가 먼저 정했습니다. 가족사진을 보고 “엄마는 여기, 나는 여기”라며 순서를 정한 뒤 그리기 시작했습니다.</p>
+        </section>
+
+        <section class="rec-sec">
+          <span class="rec-no">02</span>
+          <h4>아이가 스스로 선택한 것</h4>
+          <p>엄마는 노란색, 나는 주황색. 배경은 비워 두고 사람에게 집중하기로 했습니다. 크레파스 대신 색연필을 골라 선을 여러 번 겹쳐 색을 냈습니다.</p>
+        </section>
+
+        <section class="rec-sec">
+          <span class="rec-no">03</span>
+          <h4>새롭게 시도한 것</h4>
+          <p>사람을 한 명씩 나누어 그리고, 손을 따로 그려 넣어 봤습니다. 지우개로 지우는 대신 선을 더해 가며 형태를 잡았고, 마지막에 하트를 크게 넣었습니다.</p>
+        </section>
+
+        <aside class="rec-note">
+          <span class="rec-note-k">선생님의 관찰 기록</span>
+          <p>가족을 한 사람씩 나누어 그리며 각자의 옷 색을 다르게 골랐습니다. 오른쪽에 하트를 크게 그려 넣어 가족을 표현하는 방식을 스스로 정했습니다. 손을 그리는 데 시간이 걸렸지만, 끝까지 자기 방식으로 마무리했습니다.</p>
+        </aside>
+
+        <section class="rec-sec rec-next">
+          <span class="rec-no">05</span>
+          <h4>다음 수업 제안</h4>
+          <p>얼굴 표정을 관찰해 여러 감정을 그려 봅니다. 오늘 고른 색을 표정에도 이어 써 봅니다.</p>
+          <p class="rec-when">11. 21 (토) · 5회차 예정</p>
+        </section>
       </div>
 
-      <div class="report-next">
-        <div class="rnc-head">
-          <span class="rn-label">Next Class</span>
-          <span class="rnc-when">11. 21 (토) · 5회차</span>
-        </div>
-        <p>다음 시간에는 얼굴 표정을 관찰해 여러 감정을 그려 봅니다.</p>
-        <ol class="rnc-line" aria-label="기록이 이어지는 순서">
-          <li class="is-done"><i></i><span>오늘</span><b>우리 가족</b></li>
-          <li><i></i><span>다음 수업</span><b>표정 관찰</b></li>
-          <li><i></i><span>반기</span><b>작품집</b></li>
-        </ol>
+      <div class="record-foot">
+        <p>이 기록은 다음 수업의 출발점이 됩니다. 점수·등급·또래 비교는 남기지 않습니다.</p>
+        <span>화면 구성 참고 시안 · 가상의 샘플(실제 수업 기록 아님)</span>
       </div>
-
-      <p class="report-foot">화면 구성 참고 시안 · 가상의 샘플(실제 수업 기록 아님) · 점수·등급·또래 비교는 기록하지 않습니다.</p>
-    </div>
+    </article>
 
     <ul class="j-features">
       <li class="reveal"><span class="jf-no">01</span><h3>작품 아카이브</h3><p>완성한 작품과 사용한 재료, 날짜를 시간순으로 쌓아 갑니다.</p></li>
@@ -171,18 +186,29 @@
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">기록을 보셨다면, 그 기록을 남기는 선생님을 소개합니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">기록을 보셨다면, 그 기록을 남기는 선생님을 소개합니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="teacher.html"><span class="pf-dir">다음</span> 선생님 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="gallery.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>작품</b>
+        <span class="pf-d">작품 여덟 점을 전시처럼</span>
+      </a>
+      <a class="pf-step pf-step--next" href="teacher.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>선생님</b>
+        <span class="pf-d">아이의 속도를 아는 선생님</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -191,6 +217,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -216,7 +243,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -229,6 +258,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

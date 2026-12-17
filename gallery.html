@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>작품 — 작품으로 보는 시간 | 아틀리에 본</title>
-<meta name="description" content="같은 주제에서도 아이마다 전혀 다른 작품이 나옵니다. 재료와 창작의 의도를 함께 둔 작품 여덟 점을 갤러리로 정리했습니다. (무료 라이선스 예시 이미지)">
+<meta name="description" content="같은 주제에서도 아이마다 전혀 다른 작품이 나옵니다. 재료와 창작의 의도를 함께 둔 작품 여덟 점을 전시 형태로 정리했습니다. (무료 라이선스 예시 이미지)">
 <meta name="theme-color" content="#F7F4ED">
 <link rel="canonical" href="https://jeonseungwan22-web.github.io/atelier-von/gallery.html">
 <meta property="og:site_name" content="아틀리에 본 (Atelier VON)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="작품 — 작품으로 보는 시간">
-<meta property="og:description" content="같은 주제에서도 아이마다 전혀 다른 작품이 나옵니다. 재료와 창작의 의도를 함께 둔 작품 여덟 점을 갤러리로 정리했습니다. (무료 라이선스 예시 이미지)">
+<meta property="og:description" content="같은 주제에서도 아이마다 전혀 다른 작품이 나옵니다. 재료와 창작의 의도를 함께 둔 작품 여덟 점을 전시 형태로 정리했습니다. (무료 라이선스 예시 이미지)">
 <meta property="og:url" content="https://jeonseungwan22-web.github.io/atelier-von/gallery.html">
 <meta property="og:image" content="https://jeonseungwan22-web.github.io/atelier-von/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-gallery" data-page="gallery">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,139 +75,183 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-gallery" id="gallery">
-  <div class="wrap">
-    <header class="sec-head row">
-      <div>
-        <span class="eyebrow"><span class="no">06</span> Art Gallery</span>
-        <h2 class="display reveal">작품으로 보는 시간</h2>
-      </div>
-      <p class="sec-lead reveal">작품마다 재료와 창작의 의도를 함께 두었습니다. 지금 보시는 작품은 <b>무료 라이선스 예시 이미지</b>로, 아틀리에 본 수강생의 작품이 아닙니다. 보호자님의 동의를 받은 실제 작품은 정식 오픈 후 게시합니다.</p>
-    </header>
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">작품</span></nav>
+  <div class="ph-grid">
+    <div>
+      <span class="eyebrow"><span class="no">06</span> Art Gallery</span>
+      <h1 class="display reveal">작품으로 보는 시간</h1>
+    </div>
+    <p class="page-lead reveal">작품마다 재료와 창작의 의도를 함께 두었습니다. 지금 보시는 작품은 <b>무료 라이선스 예시 이미지</b>로, 아틀리에 본 수강생의 작품이 아닙니다. 보호자님의 동의를 받은 실제 작품은 정식 오픈 후 게시합니다.</p>
+  </div>
+</header>
 
-    <div class="g-filter reveal" role="group" aria-label="작품 분류">
-      <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체</button>
-      <button type="button" class="fchip" data-cat="draw" aria-pressed="false">드로잉</button>
-      <button type="button" class="fchip" data-cat="color" aria-pressed="false">색·물감</button>
-      <button type="button" class="fchip" data-cat="pencil" aria-pressed="false">소묘</button>
+<section class="sec sec-gallery" aria-labelledby="exhHeading">
+  <div class="wrap">
+    <div class="exh-bar">
+      <h2 class="sr-only" id="exhHeading">작품 여덟 점</h2>
+      <div class="g-filter" role="group" aria-label="작품 분류">
+        <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체 8</button>
+        <button type="button" class="fchip" data-cat="draw" aria-pressed="false">드로잉</button>
+        <button type="button" class="fchip" data-cat="color" aria-pressed="false">색·물감</button>
+        <button type="button" class="fchip" data-cat="pencil" aria-pressed="false">소묘</button>
+      </div>
+      <p class="exh-hint">작품을 누르면 크게 볼 수 있습니다. <span>← → 이동 · Esc 닫기</span></p>
     </div>
 
-    <div class="g-grid" id="galleryGrid">
-      <figure class="art art-wide reveal" data-cat="draw" data-title="바다 친구들" data-material="크레용 · 색연필" data-age="예시 이미지" data-intent="같은 물고기 주제로 그린 그림을 한 벽에 모았습니다. 같은 주제에서도 저마다 다른 색과 표정이 나온다는 것을 보여 줍니다.">
+    <div id="galleryGrid">
+      <figure class="art art-hero reveal" data-cat="draw" data-title="바다 친구들" data-material="크레용 · 색연필" data-age="예시 이미지" data-intent="같은 물고기 주제로 그린 그림을 한 벽에 모았습니다. 같은 주제에서도 저마다 다른 색과 표정이 나온다는 것을 보여 줍니다.">
         <button class="art-btn" type="button" aria-label="바다 친구들 작품 크게 보기">
-          <img src="assets/work-01.jpg" width="1200" height="800" alt="물고기와 문어, 불가사리를 그린 어린이 그림 여러 장이 벽에 붙어 있는 모습 — 예시 이미지" loading="lazy">
+          <img src="assets/work-01.jpg" width="1200" height="800" alt="물고기와 문어, 불가사리를 그린 어린이 그림 여러 장이 벽에 붙어 있는 모습 — 예시 이미지">
         </button>
-        <figcaption>
+        <figcaption class="art-cap">
           <span class="art-meta">크레용 · 색연필 <i>예시 이미지</i></span>
           <h3>바다 친구들</h3>
           <p>같은 주제, 서른 개의 다른 바다</p>
         </figcaption>
       </figure>
 
-      <figure class="art art-tall reveal" data-d="1" data-cat="color" data-title="말과 공주" data-material="마커 · 물감" data-age="예시 이미지" data-intent="검은 선으로 형태를 또렷하게 잡고, 갈기와 옷에는 색을 겹쳐 칠했습니다. 한 장면을 자기 방식으로 꾸미는 힘을 보여 줍니다.">
-        <button class="art-btn" type="button" aria-label="말과 공주 작품 크게 보기">
-          <img src="assets/work-02.jpg" width="1000" height="1250" alt="알록달록한 갈기의 말과 빨간 옷을 입은 사람을 그린 어린이 그림 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">마커 · 물감 <i>예시 이미지</i></span>
-          <h3>말과 공주</h3>
-          <p>한 장면을 자기 방식으로 꾸미기</p>
-        </figcaption>
-      </figure>
+      <div class="exh-grid">
+        <figure class="art art-tall reveal" data-cat="color" data-title="말과 공주" data-material="마커 · 물감" data-age="예시 이미지" data-intent="검은 선으로 형태를 또렷하게 잡고, 갈기와 옷에는 색을 겹쳐 칠했습니다. 한 장면을 자기 방식으로 꾸미는 힘을 보여 줍니다.">
+          <button class="art-btn" type="button" aria-label="말과 공주 작품 크게 보기">
+            <img src="assets/work-02.jpg" width="1000" height="1250" alt="알록달록한 갈기의 말과 빨간 옷을 입은 사람을 그린 어린이 그림 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">마커 · 물감 <i>예시 이미지</i></span>
+            <h3>말과 공주</h3>
+            <p>한 장면을 자기 방식으로 꾸미기</p>
+          </figcaption>
+        </figure>
 
-      <figure class="art reveal" data-cat="draw" data-title="우리 가족" data-material="색연필 · 마커" data-age="예시 이미지" data-intent="세 사람을 각각 다른 색으로 나누어 그리고, 오른쪽에 하트를 크게 넣었습니다. 가족을 표현하는 방식을 스스로 정한 작품입니다.">
-        <button class="art-btn" type="button" aria-label="우리 가족 작품 크게 보기">
-          <img src="assets/work-03.jpg" width="1000" height="1250" alt="세 사람과 하트를 그리고 MY FAMILY라고 쓴 어린이 그림 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">색연필 · 마커 <i>예시 이미지</i></span>
-          <h3>우리 가족</h3>
-          <p>사람마다 다른 색을 골라 그리기</p>
-        </figcaption>
-      </figure>
+        <figure class="art art-tall reveal" data-d="1" data-cat="draw" data-title="우리 가족" data-material="색연필 · 마커" data-age="예시 이미지" data-intent="세 사람을 각각 다른 색으로 나누어 그리고, 오른쪽에 하트를 크게 넣었습니다. 가족을 표현하는 방식을 스스로 정한 작품입니다.">
+          <button class="art-btn" type="button" aria-label="우리 가족 작품 크게 보기">
+            <img src="assets/work-03.jpg" width="1000" height="1250" alt="세 사람과 하트를 그리고 MY FAMILY라고 쓴 어린이 그림 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">색연필 · 마커 <i>예시 이미지</i></span>
+            <h3>우리 가족</h3>
+            <p>사람마다 다른 색을 골라 그리기</p>
+          </figcaption>
+        </figure>
 
-      <figure class="art reveal" data-d="1" data-cat="pencil" data-title="고양이 관찰" data-material="연필" data-age="예시 이미지" data-intent="털의 방향을 따라 짧은 선을 겹쳐 어두운 곳과 밝은 곳을 나눴습니다. 지우개보다 선을 더해 가며 형태를 잡은 소묘입니다.">
-        <button class="art-btn" type="button" aria-label="고양이 관찰 작품 크게 보기">
-          <img src="assets/work-04.jpg" width="1000" height="1250" alt="연필로 털의 방향을 살려 그린 고양이 소묘 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">연필 <i>예시 이미지</i></span>
-          <h3>고양이 관찰</h3>
-          <p>털의 방향을 따라 선을 겹치기</p>
-        </figcaption>
-      </figure>
+        <figure class="art art-wide reveal" data-d="2" data-cat="draw" data-title="분필 정원" data-material="분필" data-age="예시 이미지" data-intent="큰 바닥에 팔을 크게 움직여 꽃과 나비를 그렸습니다. 종이보다 넓은 화면에서 몸 전체로 그리는 경험을 보여 줍니다.">
+          <button class="art-btn" type="button" aria-label="분필 정원 작품 크게 보기">
+            <img src="assets/work-06.jpg" width="1200" height="800" alt="바닥에 분필로 꽃과 나비, 해를 크게 그린 그림 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">분필 <i>예시 이미지</i></span>
+            <h3>분필 정원</h3>
+            <p>몸 전체로 크게 그리기</p>
+          </figcaption>
+        </figure>
 
-      <figure class="art art-tall reveal" data-cat="color" data-title="손도장 하트" data-material="물감" data-age="예시 이미지" data-intent="두 손을 마주 붙여 만든 손도장 사이에 하트를 두었습니다. 손으로 직접 찍는 활동에서 오는 성취감을 보여 주는 작품입니다.">
-        <button class="art-btn" type="button" aria-label="손도장 하트 작품 크게 보기">
-          <img src="assets/work-05.jpg" width="859" height="1074" alt="주황색 손도장 두 개와 가운데 빨간 하트를 찍은 그림 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">물감 <i>예시 이미지</i></span>
-          <h3>손도장 하트</h3>
-          <p>손으로 찍어 만드는 첫 작품</p>
-        </figcaption>
-      </figure>
+        <figure class="art art-tall reveal" data-cat="pencil" data-title="고양이 관찰" data-material="연필" data-age="예시 이미지" data-intent="털의 방향을 따라 짧은 선을 겹쳐 어두운 곳과 밝은 곳을 나눴습니다. 지우개보다 선을 더해 가며 형태를 잡은 소묘입니다.">
+          <button class="art-btn" type="button" aria-label="고양이 관찰 작품 크게 보기">
+            <img src="assets/work-04.jpg" width="1000" height="1250" alt="연필로 털의 방향을 살려 그린 고양이 소묘 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">연필 <i>예시 이미지</i></span>
+            <h3>고양이 관찰</h3>
+            <p>털의 방향을 따라 선을 겹치기</p>
+          </figcaption>
+        </figure>
 
-      <figure class="art art-wide reveal" data-d="1" data-cat="draw" data-title="분필 정원" data-material="분필" data-age="예시 이미지" data-intent="큰 바닥에 팔을 크게 움직여 꽃과 나비를 그렸습니다. 종이보다 넓은 화면에서 몸 전체로 그리는 경험을 보여 줍니다.">
-        <button class="art-btn" type="button" aria-label="분필 정원 작품 크게 보기">
-          <img src="assets/work-06.jpg" width="1200" height="800" alt="바닥에 분필로 꽃과 나비, 해를 크게 그린 그림 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">분필 <i>예시 이미지</i></span>
-          <h3>분필 정원</h3>
-          <p>몸 전체로 크게 그리기</p>
-        </figcaption>
-      </figure>
+        <figure class="art art-tall reveal" data-d="1" data-cat="color" data-title="손도장 하트" data-material="물감" data-age="예시 이미지" data-intent="두 손을 마주 붙여 만든 손도장 사이에 하트를 두었습니다. 손으로 직접 찍는 활동에서 오는 성취감을 보여 주는 작품입니다.">
+          <button class="art-btn" type="button" aria-label="손도장 하트 작품 크게 보기">
+            <img src="assets/work-05.jpg" width="859" height="1074" alt="주황색 손도장 두 개와 가운데 빨간 하트를 찍은 그림 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">물감 <i>예시 이미지</i></span>
+            <h3>손도장 하트</h3>
+            <p>손으로 찍어 만드는 첫 작품</p>
+          </figcaption>
+        </figure>
 
-      <figure class="art reveal" data-cat="draw" data-title="크레용 자유화" data-material="크레용 · 마커" data-age="예시 이미지" data-intent="색을 정하기 전에 손이 먼저 움직입니다. 형태가 정해지지 않은 선을 쌓으며 색과 친해지는 과정을 담았습니다.">
-        <button class="art-btn" type="button" aria-label="크레용 자유화 작품 크게 보기">
-          <img src="assets/work-07.jpg" width="1000" height="666" alt="아이가 크레용을 쥐고 종이 위에 색색의 선을 그리는 모습 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">크레용 · 마커 <i>예시 이미지</i></span>
-          <h3>크레용 자유화</h3>
-          <p>형태보다 먼저 색과 친해지기</p>
-        </figcaption>
-      </figure>
+        <figure class="art art-tall reveal" data-d="2" data-cat="draw" data-title="아빠" data-material="색연필" data-age="예시 이미지" data-intent="좋아하는 사람을 그려 달라고 했을 때 나온 그림입니다. 인물의 옷과 표정을 세심하게 나누어 그렸습니다.">
+          <button class="art-btn" type="button" aria-label="아빠 작품 크게 보기">
+            <img src="assets/work-08.jpg" width="1000" height="1250" alt="FATHER라고 적고 아빠를 색연필로 그린 어린이 그림 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">색연필 <i>예시 이미지</i></span>
+            <h3>아빠</h3>
+            <p>좋아하는 사람을 자세히 그리기</p>
+          </figcaption>
+        </figure>
 
-      <figure class="art reveal" data-d="1" data-cat="draw" data-title="아빠" data-material="색연필" data-age="예시 이미지" data-intent="좋아하는 사람을 그려 달라고 했을 때 나온 그림입니다. 인물의 옷과 표정을 세심하게 나누어 그렸습니다.">
-        <button class="art-btn" type="button" aria-label="아빠 작품 크게 보기">
-          <img src="assets/work-08.jpg" width="1000" height="1250" alt="FATHER라고 적고 아빠를 색연필로 그린 어린이 그림 — 예시 이미지" loading="lazy">
-        </button>
-        <figcaption>
-          <span class="art-meta">색연필 <i>예시 이미지</i></span>
-          <h3>아빠</h3>
-          <p>좋아하는 사람을 자세히 그리기</p>
-        </figcaption>
-      </figure>
+        <figure class="art art-wide reveal" data-cat="draw" data-title="크레용 자유화" data-material="크레용 · 마커" data-age="예시 이미지" data-intent="색을 정하기 전에 손이 먼저 움직입니다. 형태가 정해지지 않은 선을 쌓으며 색과 친해지는 과정을 담았습니다.">
+          <button class="art-btn" type="button" aria-label="크레용 자유화 작품 크게 보기">
+            <img src="assets/work-07.jpg" width="1000" height="666" alt="아이가 크레용을 쥐고 종이 위에 색색의 선을 그리는 모습 — 예시 이미지" loading="lazy">
+          </button>
+          <figcaption class="art-cap">
+            <span class="art-meta">크레용 · 마커 <i>예시 이미지</i></span>
+            <h3>크레용 자유화</h3>
+            <p>형태보다 먼저 색과 친해지기</p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
 
     <p class="sec-note">작품 사진을 홈페이지에 게시하는 것은 보호자님의 별도 동의를 받은 경우에만 하며, 동의하지 않으셔도 수업에는 아무런 불이익이 없습니다.</p>
   </div>
 </section>
 
-<section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">작품을 보셨다면, 수업이 끝난 뒤 남는 기록을 이어서 보실 수 있습니다.</p>
-    <div class="pf-act">
-      <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="notes.html"><span class="pf-dir">다음</span> 기록 <span aria-hidden="true">→</span></a>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-back" data-lb-close></div>
+  <div class="lb-panel">
+    <button class="lb-x" type="button" data-lb-close aria-label="닫기">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lb-media"><img id="lbImg" src="assets/work-01.jpg" width="1200" height="800" alt=""></div>
+    <div class="lb-info">
+      <span class="lb-count" id="lbCount" aria-live="polite">01 / 08</span>
+      <h3 id="lbTitle"></h3>
+      <p class="lb-meta" id="lbMeta"></p>
+      <p class="lb-intent" id="lbIntent"></p>
+      <p class="lb-note">무료 라이선스 예시 이미지 — 실제 수강생 작품이 아닙니다.</p>
     </div>
+    <button class="lb-nav lb-prev" type="button" aria-label="이전 작품">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lb-nav lb-next" type="button" aria-label="다음 작품">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<section class="page-foot">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">작품을 보셨다면, 수업이 끝난 뒤 남는 기록을 이어서 보실 수 있습니다.</p>
+      <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="materials.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>재료</b>
+        <span class="pf-d">일곱 가지 재료가 넓히는 표현</span>
+      </a>
+      <a class="pf-step pf-step--next" href="notes.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>기록</b>
+        <span class="pf-d">학부모님이 받는 창작 기록</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -215,6 +260,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -240,28 +286,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-  <div class="lb-back" data-lb-close></div>
-  <div class="lb-panel">
-    <button class="lb-x" type="button" data-lb-close aria-label="닫기">
-      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    </button>
-    <div class="lb-media"><img id="lbImg" alt=""></div>
-    <div class="lb-info">
-      <span class="lb-count" id="lbCount">01 / 08</span>
-      <h3 id="lbTitle"></h3>
-      <p class="lb-meta" id="lbMeta"></p>
-      <p class="lb-intent" id="lbIntent"></p>
-      <p class="lb-note">무료 라이선스 예시 이미지 — 실제 수강생 작품이 아닙니다.</p>
-    </div>
-    <button class="lb-nav lb-prev" type="button" aria-label="이전 작품">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="lb-nav lb-next" type="button" aria-label="다음 작품">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
-</div>
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -274,6 +301,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-curriculum" data-page="curriculum">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html" class="is-active" aria-current="page">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html" class="is-active" aria-current="page"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,165 +75,164 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="age-entry" id="age" aria-labelledby="ageHeading">
-  <div class="wrap">
-    <div class="age-entry-head reveal">
-      <h2 id="ageHeading">우리 아이 나이로 바로 보기</h2>
-      <p>나이를 고르면 그 단계의 수업 내용과 대표 프로젝트를 바로 볼 수 있습니다.</p>
-    </div>
-    <ol class="age-grid">
-      <li class="age-card reveal" data-d="1">
-        <a href="curriculum.html#stage-1" data-program="5~7세 (40분)" data-cta="연령 입구 · 5~7세">
-          <span class="ac-age">5–7<span>세</span></span>
-          <span class="ac-title">오감 탐색과 손끝 표현</span>
-          <span class="ac-meta">40분 · 크레파스·물감·점토</span>
-          <span class="ac-arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li class="age-card reveal" data-d="2">
-        <a href="curriculum.html#stage-2" data-program="초1~2 (50분)" data-cta="연령 입구 · 초1~2">
-          <span class="ac-age"><span class="ac-pre">초등</span>1–2</span>
-          <span class="ac-title">표현의 자신감과 창작 확장</span>
-          <span class="ac-meta">50분 · 수채·색연필·콜라주</span>
-          <span class="ac-arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li class="age-card reveal" data-d="3">
-        <a href="curriculum.html#stage-3" data-program="초3~4 (50분)" data-cta="연령 입구 · 초3~4">
-          <span class="ac-age"><span class="ac-pre">초등</span>3–4</span>
-          <span class="ac-title">관찰과 사고를 통한 창작</span>
-          <span class="ac-meta">50분 · 소묘·수채·아크릴</span>
-          <span class="ac-arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li class="age-card reveal" data-d="4">
-        <a href="curriculum.html#stage-4" data-program="초5~6 (60분)" data-cta="연령 입구 · 초5~6">
-          <span class="ac-age"><span class="ac-pre">초등</span>5–6</span>
-          <span class="ac-title">심화 표현과 프로젝트 창작</span>
-          <span class="ac-meta">60분 · 캔버스·혼합 매체</span>
-          <span class="ac-arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ol>
-    <ul class="trust-row">
-      <li class="reveal"><b>1:1 원칙</b><span>한 명의 아이, 한 명의 선생님</span></li>
-      <li class="reveal" data-d="1"><b>점수 없음</b><span>등급·또래 비교 없이 기록</span></li>
-      <li class="reveal" data-d="2"><b>연구 근거 4건</b><span>출처를 그대로 공개</span></li>
-      <li class="reveal" data-d="3"><b>동의 기반 기록</b><span>작품·기록은 보호자 동의 안에서</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec sec-program" id="program">
-  <div class="wrap">
-    <header class="sec-head light">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">교육과정</span></nav>
+  <div class="ph-grid">
+    <div>
       <span class="eyebrow"><span class="no">03</span> Creative Program</span>
-      <h2 class="display reveal">나이에 따라 달라지는<br>창작 경험</h2>
-      <p class="sec-lead reveal">정규 대상은 5세부터 초등 6학년까지입니다. 같은 주제라도 손의 힘과 집중 시간에 맞춰 재료와 사고의 깊이가 달라집니다.</p>
-    </header>
-
-    <div class="roadmap reveal" aria-label="연령별 성장 로드맵">
-      <span class="rm-line" aria-hidden="true"></span>
-      <div class="rm-node"><span class="rm-age">5–7세</span><b>손의 힘 · 재료 탐험</b><i>만지고 찍고 붙이며 감각을 엽니다</i></div>
-      <div class="rm-node"><span class="rm-age">초1–2</span><b>한 장면 구성</b><i>떠오른 생각을 배경과 주인공으로</i></div>
-      <div class="rm-node"><span class="rm-age">초3–4</span><b>관찰과 이유</b><i>보고 질문하고 설명을 붙입니다</i></div>
-      <div class="rm-node"><span class="rm-age">초5–6</span><b>스스로 정하는 프로젝트</b><i>주제를 정해 여러 회차로 완성합니다</i></div>
+      <h1 class="display reveal">나이에 따라 달라지는<br>창작 경험</h1>
     </div>
+    <p class="page-lead reveal">정규 대상은 5세부터 초등 6학년까지입니다. 같은 주제라도 손의 힘과 집중 시간에 맞춰 재료와 사고의 깊이가 달라집니다. 우리 아이 나이를 먼저 골라 보세요.</p>
+  </div>
+</header>
 
-    <ol class="stages">
-      <li class="stage reveal" id="stage-1">
-        <div class="stage-media">
-          <img src="assets/prog-01.jpg" width="1000" height="1250" alt="크레용과 마커가 놓인 종이 위에 아이가 손을 얹고 자유롭게 선을 그리는 모습 — 예시 이미지" loading="lazy">
-          <span class="stage-tag">IMAGE 예시</span>
-        </div>
-        <div class="stage-body">
-          <div class="stage-head">
-            <span class="stage-no">01</span>
-            <h3 class="stage-age">5–7<span>세</span></h3>
-            <span class="stage-min">40분</span>
-          </div>
-          <p class="stage-title">오감 탐색과 손끝 표현</p>
-          <dl class="stage-data">
-            <div><dt>교육 목표</dt><dd>재료를 만지고 색과 형태를 발견하며 ‘내가 만들었다’는 성취감을 쌓습니다.</dd></div>
-            <div><dt>주요 재료</dt><dd>크레파스·마커, 물감, 점토, 색종이, 자연물</dd></div>
-            <div><dt>대표 프로젝트</dt><dd>내가 좋아하는 것들로 만드는 작은 섬</dd></div>
-          </dl>
-          <p class="stage-next"><span>다음 단계</span> 재료를 고르는 경험이 쌓이면 한 장면으로 구성하는 단계로 이어집니다.</p>
-        </div>
-      </li>
+<nav class="stage-jump" id="stageJump" aria-label="연령 단계 바로가기">
+  <div class="wrap stage-jump-in">
+    <span class="sj-label">나이로 바로가기</span>
+    <a class="sj-chip is-on" href="#stage-1" data-stage="stage-1"><b>5–7세</b><span>40분 · 오감 탐색</span></a>
+    <a class="sj-chip" href="#stage-2" data-stage="stage-2"><b>초1–2</b><span>50분 · 표현의 자신감</span></a>
+    <a class="sj-chip" href="#stage-3" data-stage="stage-3"><b>초3–4</b><span>50분 · 관찰과 사고</span></a>
+    <a class="sj-chip" href="#stage-4" data-stage="stage-4"><b>초5–6</b><span>60분 · 프로젝트</span></a>
+  </div>
+</nav>
 
-      <li class="stage reveal" data-d="1" id="stage-2">
-        <div class="stage-media">
-          <img src="assets/prog-02.jpg" width="1000" height="1250" alt="아이가 빨간 색종이를 가위로 오리고, 옆에는 오려 낸 하트 모양 종이가 놓인 모습 — 예시 이미지" loading="lazy">
-          <span class="stage-tag">IMAGE 예시</span>
-        </div>
-        <div class="stage-body">
-          <div class="stage-head">
-            <span class="stage-no">02</span>
-            <h3 class="stage-age"><span class="age-pre">초등</span>1–2</h3>
-            <span class="stage-min">50분</span>
-          </div>
-          <p class="stage-title">표현의 자신감과 창작 확장</p>
-          <dl class="stage-data">
-            <div><dt>교육 목표</dt><dd>떠오른 생각을 한 장면으로 구성하고, 자기 표현을 자신 있게 펼칩니다.</dd></div>
-            <div><dt>주요 재료</dt><dd>수채화·아크릴, 색연필, 오일파스텔, 콜라주 종이</dd></div>
-            <div><dt>대표 프로젝트</dt><dd>주말에 있었던 일을 한 장면으로</dd></div>
-          </dl>
-          <p class="stage-next"><span>다음 단계</span> 장면을 만드는 힘이 생기면, 왜 그렇게 그렸는지 말하는 단계로 이어집니다.</p>
-        </div>
-      </li>
+<section class="sec sec-program" aria-labelledby="programHeading">
+  <div class="wrap">
+    <h2 class="sr-only" id="programHeading">연령별 네 단계 교육과정</h2>
 
-      <li class="stage reveal" data-d="2" id="stage-3">
-        <div class="stage-media">
-          <img src="assets/prog-03.jpg" width="1000" height="1250" alt="캔버스에 큰 꽃을 그리고 있는 손과 물감이 섞인 팔레트 — 예시 이미지" loading="lazy">
-          <span class="stage-tag">IMAGE 예시</span>
+    <article class="stage-row reveal" id="stage-1" data-stage-id="stage-1">
+      <figure class="stage-media">
+        <img src="assets/prog-01.jpg" width="1000" height="1250" alt="크레용과 마커가 놓인 종이 위에 아이가 손을 얹고 자유롭게 선을 그리는 모습 — 예시 이미지" loading="lazy">
+        <figcaption class="stage-tag">예시 이미지</figcaption>
+        <span class="stage-big" aria-hidden="true">01</span>
+      </figure>
+      <div class="stage-body">
+        <span class="stage-en">Stage 01 · Age 5–7</span>
+        <div class="stage-head">
+          <h3 class="stage-age">5–7<span>세</span></h3>
+          <span class="stage-min">40분</span>
         </div>
-        <div class="stage-body">
-          <div class="stage-head">
-            <span class="stage-no">03</span>
-            <h3 class="stage-age"><span class="age-pre">초등</span>3–4</h3>
-            <span class="stage-min">50분</span>
+        <p class="stage-title">오감 탐색과 손끝 표현</p>
+        <dl class="stage-data">
+          <div><dt>교육 목표</dt><dd>재료를 만지고 색과 형태를 발견하며 ‘내가 만들었다’는 성취감을 쌓습니다.</dd></div>
+          <div><dt>주요 재료</dt><dd>크레파스·마커, 물감, 점토, 색종이, 자연물</dd></div>
+        </dl>
+        <div class="stage-project">
+          <div>
+            <span class="sp-k">대표 프로젝트</span>
+            <p>내가 좋아하는 것들로 만드는 작은 섬</p>
           </div>
-          <p class="stage-title">관찰과 사고를 통한 창작</p>
-          <dl class="stage-data">
-            <div><dt>교육 목표</dt><dd>대상을 자세히 관찰하고 질문하며, 생각과 이유를 담아 표현합니다.</dd></div>
-            <div><dt>주요 재료</dt><dd>소묘 연필·목탄, 수채화, 아크릴, 콜라주</dd></div>
-            <div><dt>대표 프로젝트</dt><dd>우리 집에서 좋아하는 물건을 연구하기</dd></div>
-          </dl>
-          <p class="stage-next"><span>다음 단계</span> 관찰한 것을 설명하는 힘이 생기면 스스로 주제를 정하는 단계로 이어집니다.</p>
+          <figure class="stage-result">
+            <img src="assets/work-07.jpg" width="1000" height="666" alt="크레용으로 색색의 선을 그리는 아이의 손 — 예시 이미지" loading="lazy">
+            <figcaption>결과물 예시</figcaption>
+          </figure>
         </div>
-      </li>
+        <p class="stage-next"><span>다음 단계</span> 재료를 고르는 경험이 쌓이면 한 장면으로 구성하는 단계로 이어집니다.</p>
+      </div>
+    </article>
 
-      <li class="stage reveal" data-d="3" id="stage-4">
-        <div class="stage-media">
-          <img src="assets/prog-04.jpg" width="1000" height="1250" alt="아이가 상자 모양 입체 구조물에 손도장과 물감으로 색을 입히는 모습 — 예시 이미지" loading="lazy">
-          <span class="stage-tag">IMAGE 예시</span>
+    <article class="stage-row stage-row--flip reveal" id="stage-2" data-stage-id="stage-2">
+      <figure class="stage-media">
+        <img src="assets/prog-02.jpg" width="1000" height="1250" alt="아이가 빨간 색종이를 가위로 오리고, 옆에는 오려 낸 하트 모양 종이가 놓인 모습 — 예시 이미지" loading="lazy">
+        <figcaption class="stage-tag">예시 이미지</figcaption>
+        <span class="stage-big" aria-hidden="true">02</span>
+      </figure>
+      <div class="stage-body">
+        <span class="stage-en">Stage 02 · Elementary 1–2</span>
+        <div class="stage-head">
+          <h3 class="stage-age"><span class="age-pre">초등</span>1–2</h3>
+          <span class="stage-min">50분</span>
         </div>
-        <div class="stage-body">
-          <div class="stage-head">
-            <span class="stage-no">04</span>
-            <h3 class="stage-age"><span class="age-pre">초등</span>5–6</h3>
-            <span class="stage-min">60분</span>
+        <p class="stage-title">표현의 자신감과 창작 확장</p>
+        <dl class="stage-data">
+          <div><dt>교육 목표</dt><dd>떠오른 생각을 한 장면으로 구성하고, 자기 표현을 자신 있게 펼칩니다.</dd></div>
+          <div><dt>주요 재료</dt><dd>수채화·아크릴, 색연필, 오일파스텔, 콜라주 종이</dd></div>
+        </dl>
+        <div class="stage-project">
+          <div>
+            <span class="sp-k">대표 프로젝트</span>
+            <p>주말에 있었던 일을 한 장면으로</p>
           </div>
-          <p class="stage-title">심화 표현과 프로젝트 창작</p>
-          <dl class="stage-data">
-            <div><dt>교육 목표</dt><dd>스스로 주제를 정하고, 여러 차례에 걸쳐 작품을 완성합니다.</dd></div>
-            <div><dt>주요 재료</dt><dd>아크릴·캔버스, 목탄, 혼합 매체, 대형 도화지</dd></div>
-            <div><dt>대표 프로젝트</dt><dd>내가 바라는 미래의 마을 — 2~4회 연속 프로젝트</dd></div>
-          </dl>
-          <p class="stage-next"><span>다음 단계</span> 자기 작품을 자기 언어로 설명하는 힘으로 이어집니다.</p>
+          <figure class="stage-result">
+            <img src="assets/work-01.jpg" width="1200" height="800" alt="같은 물고기 주제로 그린 어린이 그림 여러 장 — 예시 이미지" loading="lazy">
+            <figcaption>결과물 예시</figcaption>
+          </figure>
         </div>
-      </li>
-    </ol>
+        <p class="stage-next"><span>다음 단계</span> 장면을 만드는 힘이 생기면, 왜 그렇게 그렸는지 말하는 단계로 이어집니다.</p>
+      </div>
+    </article>
+
+    <article class="stage-row reveal" id="stage-3" data-stage-id="stage-3">
+      <figure class="stage-media">
+        <img src="assets/prog-03.jpg" width="1000" height="1250" alt="캔버스에 큰 꽃을 그리고 있는 손과 물감이 섞인 팔레트 — 예시 이미지" loading="lazy">
+        <figcaption class="stage-tag">예시 이미지</figcaption>
+        <span class="stage-big" aria-hidden="true">03</span>
+      </figure>
+      <div class="stage-body">
+        <span class="stage-en">Stage 03 · Elementary 3–4</span>
+        <div class="stage-head">
+          <h3 class="stage-age"><span class="age-pre">초등</span>3–4</h3>
+          <span class="stage-min">50분</span>
+        </div>
+        <p class="stage-title">관찰과 사고를 통한 창작</p>
+        <dl class="stage-data">
+          <div><dt>교육 목표</dt><dd>대상을 자세히 관찰하고 질문하며, 생각과 이유를 담아 표현합니다.</dd></div>
+          <div><dt>주요 재료</dt><dd>소묘 연필·목탄, 수채화, 아크릴, 콜라주</dd></div>
+        </dl>
+        <div class="stage-project">
+          <div>
+            <span class="sp-k">대표 프로젝트</span>
+            <p>우리 집에서 좋아하는 물건을 연구하기</p>
+          </div>
+          <figure class="stage-result">
+            <img src="assets/work-04.jpg" width="1000" height="1250" alt="연필로 털의 방향을 살려 그린 고양이 소묘 — 예시 이미지" loading="lazy">
+            <figcaption>결과물 예시</figcaption>
+          </figure>
+        </div>
+        <p class="stage-next"><span>다음 단계</span> 관찰한 것을 설명하는 힘이 생기면 스스로 주제를 정하는 단계로 이어집니다.</p>
+      </div>
+    </article>
+
+    <article class="stage-row stage-row--flip reveal" id="stage-4" data-stage-id="stage-4">
+      <figure class="stage-media">
+        <img src="assets/prog-04.jpg" width="1000" height="1250" alt="아이가 상자 모양 입체 구조물에 손도장과 물감으로 색을 입히는 모습 — 예시 이미지" loading="lazy">
+        <figcaption class="stage-tag">예시 이미지</figcaption>
+        <span class="stage-big" aria-hidden="true">04</span>
+      </figure>
+      <div class="stage-body">
+        <span class="stage-en">Stage 04 · Elementary 5–6</span>
+        <div class="stage-head">
+          <h3 class="stage-age"><span class="age-pre">초등</span>5–6</h3>
+          <span class="stage-min">60분</span>
+        </div>
+        <p class="stage-title">심화 표현과 프로젝트 창작</p>
+        <dl class="stage-data">
+          <div><dt>교육 목표</dt><dd>스스로 주제를 정하고, 여러 차례에 걸쳐 작품을 완성합니다.</dd></div>
+          <div><dt>주요 재료</dt><dd>아크릴·캔버스, 목탄, 혼합 매체, 대형 도화지</dd></div>
+        </dl>
+        <div class="stage-project">
+          <div>
+            <span class="sp-k">대표 프로젝트</span>
+            <p>내가 바라는 미래의 마을 — 2~4회 연속 프로젝트</p>
+          </div>
+          <figure class="stage-result">
+            <img src="assets/work-06.jpg" width="1200" height="800" alt="바닥에 분필로 꽃과 나비, 해를 크게 그린 그림 — 예시 이미지" loading="lazy">
+            <figcaption>결과물 예시</figcaption>
+          </figure>
+        </div>
+        <p class="stage-next"><span>다음 단계</span> 자기 작품을 자기 언어로 설명하는 힘으로 이어집니다.</p>
+      </div>
+    </article>
 
     <div class="age4 reveal">
       <span class="age4-tag">4세 안내</span>
@@ -240,23 +240,41 @@
       <a class="link-arrow light" href="contact.html?program=age4" data-cta="4세 안내">4세 체험수업 문의 <span aria-hidden="true">→</span></a>
     </div>
 
+    <ul class="trust-row">
+      <li class="reveal"><b>1:1 원칙</b><span>한 명의 아이, 한 명의 선생님</span></li>
+      <li class="reveal" data-d="1"><b>점수 없음</b><span>등급·또래 비교 없이 기록</span></li>
+      <li class="reveal" data-d="2"><b>연구 근거 4건</b><span>출처를 그대로 공개</span></li>
+      <li class="reveal" data-d="3"><b>동의 기반 기록</b><span>작품·기록은 보호자 동의 안에서</span></li>
+    </ul>
+
     <p class="sec-note">상세 수강료와 방문 가능 일정은 상담 시 안내드립니다. 사진은 프로그램의 분위기를 보여 주기 위한 무료 라이선스 예시 이미지입니다.</p>
   </div>
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">교육과정을 보셨다면, 한 번의 수업이 어떻게 흐르는지 이어서 보실 수 있습니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">교육과정을 보셨다면, 한 번의 수업이 어떻게 흐르는지 이어서 보실 수 있습니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="class.html"><span class="pf-dir">다음</span> 수업 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="philosophy.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>철학</b>
+        <span class="pf-d">손으로 그리는 시간이 남기는 것</span>
+      </a>
+      <a class="pf-step pf-step--next" href="class.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>수업</b>
+        <span class="pf-d">재료 탐색에서 작품 이야기까지 다섯 단계</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -265,6 +283,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -290,7 +309,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -303,6 +324,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

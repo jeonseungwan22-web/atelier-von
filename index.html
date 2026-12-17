@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아틀리에 본 (Atelier VON) — 프리미엄 1:1 방문미술 · 천안 · 아산</title>
-<meta name="description" content="아이의 생각이 작품이 되는 시간. 천안·아산을 중심으로 5세–초6 아이에게 1:1 방문미술을 합니다. 연령별 교육과정과 작품, 수업 기록을 확인하고 체험수업을 신청하세요.">
+<meta name="description" content="아이의 생각이 작품이 되는 시간. 천안·아산에서 정규 5세–초6 아이에게 1:1 방문미술을 합니다. 연령별 교육과정과 작품, 창작 기록을 확인하고 체험수업을 문의하세요.">
 <meta name="theme-color" content="#F7F4ED">
 <link rel="canonical" href="https://jeonseungwan22-web.github.io/atelier-von/">
 <meta property="og:site_name" content="아틀리에 본 (Atelier VON)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="아이의 생각이 작품이 되는 시간 — 아틀리에 본">
-<meta property="og:description" content="아이의 생각이 작품이 되는 시간. 천안·아산을 중심으로 5세–초6 아이에게 1:1 방문미술을 합니다. 연령별 교육과정과 작품, 수업 기록을 확인하고 체험수업을 신청하세요.">
+<meta property="og:description" content="아이의 생각이 작품이 되는 시간. 천안·아산에서 정규 5세–초6 아이에게 1:1 방문미술을 합니다. 연령별 교육과정과 작품, 창작 기록을 확인하고 체험수업을 문의하세요.">
 <meta property="og:url" content="https://jeonseungwan22-web.github.io/atelier-von/">
 <meta property="og:image" content="https://jeonseungwan22-web.github.io/atelier-von/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,25 +20,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/hero-wide-poster.jpg" media="(min-width:900px)">
+<link rel="preload" as="image" href="assets/hero-studio.jpg" media="(max-width:899px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body class="is-home">
+<body class="is-home" data-page="index">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark is-current" href="index.html" aria-current="page">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +60,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +68,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html" class="is-active" aria-current="page"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,10 +77,11 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
@@ -85,8 +89,12 @@
 
 <!-- ============================ 01 HERO ============================ -->
 <section class="hero" id="hero" aria-labelledby="heroTitle">
-  <div class="hero-bg">
-    <video id="heroVideo" class="hero-vd" poster="assets/hero-studio.jpg" preload="metadata" muted loop playsinline tabindex="-1" aria-hidden="true">
+  <div class="hero-bg" id="heroBg">
+    <picture class="hero-still">
+      <source media="(min-width:900px)" srcset="assets/hero-wide-poster.jpg">
+      <img src="assets/hero-studio.jpg" width="1200" height="1798" alt="수채로 나무를 그리는 아이의 손 — AI 제작 예시 영상의 첫 장면" fetchpriority="high">
+    </picture>
+    <video id="heroVideo" class="hero-vd" poster="assets/hero-studio.jpg" preload="none" muted loop playsinline tabindex="-1" aria-hidden="true">
       <source src="assets/hero-mobile-loop.mp4" type="video/mp4">
     </video>
     <span class="hero-veil" aria-hidden="true"></span>
@@ -101,26 +109,24 @@
         <span class="line reveal" data-d="1">아이의 생각이</span>
         <span class="line reveal" data-d="2">작품이 되는 시간.</span>
       </h1>
-      <p class="hero-sub reveal" data-d="3">작은 손끝에서 시작되는, 아이만의 첫 번째 아틀리에.</p>
+      <p class="hero-sub reveal" data-d="3">아이 한 명, 선생님 한 명. 아이의 생각에서 시작하는 프리미엄 방문미술.</p>
       <ul class="hero-badges reveal" data-d="4">
         <li>정규 5세–초6</li>
         <li>아이 한 명 · 선생님 한 명</li>
       </ul>
       <div class="hero-actions reveal" data-d="5">
-        <a class="btn btn-ivory" href="contact.html?cta=hero" data-cta="히어로 · 체험수업" data-program="상담에서 함께 정하기">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="contact.html?focus=tuition&cta=hero-tuition" data-cta="히어로 · 수강료·시간표 안내">수강료·시간표 안내받기</a>
+        <a class="btn btn-ivory" href="contact.html?cta=hero" data-cta="히어로 · 체험수업">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#film" data-film-play>
+          <span class="hf-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </span>
+          20초 브랜드 필름 보기
+        </a>
       </div>
-      <p class="hero-note reveal" data-d="5">체험수업은 <b>1회 체험비가 별도 안내되는 유료 수업</b>입니다. 수강료와 방문 가능 일정은 상담에서 안내드립니다.</p>
+      <p class="hero-note reveal" data-d="5">체험수업은 <b>1회 체험비가 별도 안내되는 유료 수업</b>입니다. 수강료와 방문 가능 일정은 상담에서 안내드립니다. <a class="hero-note-link" href="contact.html?focus=tuition&amp;cta=hero-tuition" data-cta="히어로 · 수강료 안내">수강료·시간표 안내 <span aria-hidden="true">→</span></a></p>
     </div>
 
     <div class="hero-foot">
-      <a class="hero-film" href="#film" data-film-play>
-        <span class="hf-play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </span>
-        <span class="hf-t">20초 브랜드 필름 전체 보기</span>
-        <span class="hf-d" aria-hidden="true">소리 · 자막 · 진행바</span>
-      </a>
       <dl class="hero-meta">
         <div><dt>정규 대상</dt><dd>5세–초6</dd></div>
         <div><dt>수업 형태</dt><dd>아이 한 명, 선생님 한 명</dd></div>
@@ -133,158 +139,194 @@
   </div>
 </section>
 
-<!-- ============================ 01-B QUICK SUMMARY ============================ -->
-<section class="quick" aria-label="아틀리에 본 한눈에 보기">
+<!-- ============================ 02 CORE SUMMARY ============================ -->
+<section class="quick" aria-labelledby="quickHeading">
   <div class="wrap">
-    <p class="quick-head reveal">처음 오셨다면, 이 다섯 가지만 보셔도 됩니다.</p>
-    <ol class="quick-grid">
-      <li class="quick-item reveal" data-d="1">
+    <h2 class="quick-head reveal" id="quickHeading">처음 오셨다면, 네 가지만 보셔도 됩니다.</h2>
+    <ol class="q4">
+      <li class="q4-item reveal">
         <a href="class.html">
-          <span class="q-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg>
+          <span class="q4-top">
+            <span class="q4-no">01</span>
+            <span class="q4-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg>
+            </span>
           </span>
-          <span class="q-no">01</span>
-          <b>1:1 방문미술</b>
-          <span class="q-t">선생님이 아이 집으로 찾아가, 아이 한 명과 수업합니다.</span>
+          <b>1:1 방문수업</b>
+          <span class="q4-t">선생님이 아이 집으로 찾아가, 아이 한 명과 수업합니다.</span>
         </a>
       </li>
-      <li class="quick-item reveal" data-d="2">
+      <li class="q4-item reveal" data-d="1">
         <a href="curriculum.html">
-          <span class="q-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="7.5" r="2.6"/><path d="M4 20c0-3 2.2-5 5-5s5 2 5 5"/><path d="M16 6.5h4M16 10h4M15.5 13.5H20"/></svg>
+          <span class="q4-top">
+            <span class="q4-no">02</span>
+            <span class="q4-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="7.5" r="2.6"/><path d="M4 20c0-3 2.2-5 5-5s5 2 5 5"/><path d="M16 6.5h4M16 10h4M15.5 13.5H20"/></svg>
+            </span>
           </span>
-          <span class="q-no">02</span>
-          <b>5세–초6</b>
-          <span class="q-t">4세는 체험수업 후 5세 수업을 소화할 때만 입회를 검토합니다.</span>
+          <b>정규 5세–초6</b>
+          <span class="q4-t">5세부터 초6까지, 손의 힘과 집중 시간에 맞춘 네 단계.</span>
         </a>
       </li>
-      <li class="quick-item reveal" data-d="3">
+      <li class="q4-item reveal" data-d="2">
+        <a href="curriculum.html#stage-1">
+          <span class="q4-top">
+            <span class="q4-no">03</span>
+            <span class="q4-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.2 2.1"/></svg>
+            </span>
+          </span>
+          <b>연령별 40·50·60분</b>
+          <span class="q4-t">5–7세 40분, 초1–4 50분, 초5–6 60분으로 조정합니다.</span>
+        </a>
+      </li>
+      <li class="q4-item reveal" data-d="3">
         <a href="notes.html">
-          <span class="q-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3.5h8l4 4V21H6z"/><path d="M9 12h6M9 16h4"/></svg>
+          <span class="q4-top">
+            <span class="q4-no">04</span>
+            <span class="q4-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3.5h8l4 4V21H6z"/><path d="M9 12h6M9 16h4"/></svg>
+            </span>
           </span>
-          <span class="q-no">03</span>
-          <b>따라 그리지 않습니다</b>
-          <span class="q-t">예시를 똑같이 그리지 않고, 고른 것과 시도한 것을 기록합니다.</span>
-        </a>
-      </li>
-      <li class="quick-item reveal" data-d="4">
-        <a href="materials.html">
-          <span class="q-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.2 2.1"/></svg>
-          </span>
-          <span class="q-no">04</span>
-          <b>40·50·60분</b>
-          <span class="q-t">주제별 특수 재료는 선생님이 준비해 방문하고, 크레파스·색연필·가위는 집에 있는 것을 그대로 씁니다.</span>
-        </a>
-      </li>
-      <li class="quick-item reveal" data-d="5">
-        <a href="contact.html">
-          <span class="q-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
-          </span>
-          <span class="q-no">05</span>
-          <b>유료 체험수업 신청</b>
-          <span class="q-t">신청서 → 상담 → 1회 유료 체험수업 → 시작. 체험비·수강료는 상담에서 안내합니다.</span>
+          <b>창작 과정 기록</b>
+          <span class="q4-t">고른 것과 새롭게 시도한 것을 점수 없이 문장으로 남깁니다.</span>
         </a>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- ============================ 02 EXPLORE (페이지 안내) ============================ -->
-<section class="sec sec-dir" id="directory" aria-labelledby="dirHeading">
+<!-- ============================ 03 EXPLORE ============================ -->
+<section class="sec sec-explore" id="explore" aria-labelledby="exploreHeading">
   <div class="wrap">
     <header class="sec-head row">
       <div>
-        <span class="eyebrow reveal"><span class="no">02</span> Explore</span>
-        <h2 class="display reveal" id="dirHeading">보고 싶은 페이지만<br>골라서 바로 열 수 있습니다</h2>
+        <span class="eyebrow reveal"><span class="no">03</span> Explore</span>
+        <h2 class="display reveal" id="exploreHeading">보고 싶은 페이지를<br>골라 바로 열 수 있습니다</h2>
       </div>
       <p class="sec-lead reveal">한 페이지를 길게 내리지 않고, 메뉴에서 고른 주제가 각각의 페이지로 열립니다. 지금 필요한 것부터 눌러 보세요.</p>
     </header>
-    <ol class="dir-grid">
-      <li class="dir-card">
+
+    <a class="ex-feature reveal" href="curriculum.html">
+      <span class="ex-feature-media">
+        <img src="assets/prog-01.jpg" width="1000" height="1250" alt="크레용과 마커가 놓인 종이 위에 아이가 손을 얹고 자유롭게 선을 그리는 모습 — 예시 이미지" loading="lazy">
+        <span class="ex-tag">예시 이미지</span>
+      </span>
+      <span class="ex-feature-body">
+        <span class="ex-k">03 · 교육과정</span>
+        <b>나이에 따라 달라지는<br>네 단계의 창작 경험</b>
+        <span class="ex-d">5–7세의 오감 탐색부터 초5–6의 프로젝트 창작까지. 단계마다 다른 재료와 대표 프로젝트를 보실 수 있습니다.</span>
+        <span class="ex-go">교육과정 열기 <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+
+    <ol class="ex-grid">
+      <li class="ex-card reveal">
         <a href="philosophy.html">
-          <span class="dc-no">01</span>
-          <span class="dc-title">철학</span>
-          <span class="dc-desc">점수 없이 보는 세 가지 가치와 연구 근거 4건</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--tall">
+            <img src="assets/hero-studio.jpg" width="1200" height="1798" alt="수채로 나무를 그리는 손 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">02 · 철학</span>
+            <b>점수 없이 보는 세 가지 가치</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
-        <a href="curriculum.html">
-          <span class="dc-no">02</span>
-          <span class="dc-title">교육과정</span>
-          <span class="dc-desc">5세–초6, 나이별 40·50·60분 수업과 대표 프로젝트</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li class="dir-card">
+      <li class="ex-card reveal" data-d="1">
         <a href="class.html">
-          <span class="dc-no">03</span>
-          <span class="dc-title">수업</span>
-          <span class="dc-desc">재료 탐색부터 작품 이야기까지, 수업의 5단계</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--wide">
+            <img src="assets/cls-02.jpg" width="1000" height="668" alt="식물을 앞에 두고 수채로 잎을 그리는 손 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">04 · 수업</span>
+            <b>재료 탐색에서 작품 이야기까지</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
+      <li class="ex-card reveal" data-d="2">
         <a href="materials.html">
-          <span class="dc-no">04</span>
-          <span class="dc-title">재료</span>
-          <span class="dc-desc">MATERIAL LAB — 일곱 가지 재료와 준비물 안내</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--tall">
+            <img src="assets/mat-collage.jpg" width="900" height="1125" alt="색종이를 오려 하트 모양을 만드는 손 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">05 · 재료</span>
+            <b>일곱 가지 재료와 준비물 안내</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
+      <li class="ex-card reveal">
         <a href="gallery.html">
-          <span class="dc-no">05</span>
-          <span class="dc-title">작품</span>
-          <span class="dc-desc">작품 여덟 점과 재료·창작 의도 (예시 이미지)</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--wide">
+            <img src="assets/work-01.jpg" width="1200" height="800" alt="물고기와 문어, 불가사리를 그린 어린이 그림 여러 장 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">06 · 작품</span>
+            <b>작품 여덟 점, 전시처럼</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
+      <li class="ex-card reveal" data-d="1">
         <a href="notes.html">
-          <span class="dc-no">06</span>
-          <span class="dc-title">기록</span>
-          <span class="dc-desc">창작 기록 샘플과 보호자 동의 원칙</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--square">
+            <img src="assets/report-work.jpg" width="960" height="800" alt="우리 가족을 색연필과 마커로 그린 예시 작품 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">07 · 기록</span>
+            <b>학부모님이 받는 창작 기록</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
+      <li class="ex-card reveal" data-d="2">
         <a href="teacher.html">
-          <span class="dc-no">07</span>
-          <span class="dc-title">선생님</span>
-          <span class="dc-desc">아이의 속도를 아는 선생님과 네 가지 원칙</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--tall">
+            <img src="assets/teacher-prep.jpg" width="1000" height="1250" alt="수업 전 재료를 준비한 나무 책상 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">08 · 선생님</span>
+            <b>아이의 속도를 아는 선생님</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
+      <li class="ex-card reveal">
         <a href="faq.html">
-          <span class="dc-no">08</span>
-          <span class="dc-title">자주 묻는 질문</span>
-          <span class="dc-desc">나이·지역·수강료·준비물까지 열 가지 질문</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--wide">
+            <img src="assets/cls-01.jpg" width="1000" height="667" alt="물감 팔레트와 붓이 가지런히 놓인 작업대 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">09 · 자주 묻는 질문</span>
+            <b>나이·지역·수강료·준비물 열 가지</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
-      <li class="dir-card">
+      <li class="ex-card reveal" data-d="1">
         <a href="contact.html">
-          <span class="dc-no">09</span>
-          <span class="dc-title">체험수업 문의</span>
-          <span class="dc-desc">유료 체험수업 신청과 수강료·시간표 안내</span>
-          <span class="dc-arr" aria-hidden="true">→</span>
+          <span class="ex-media ex-media--wide">
+            <img src="assets/cls-05.jpg" width="1000" height="667" alt="완성한 그림을 두 손으로 들어 보여 주는 아이 — 예시 이미지" loading="lazy">
+          </span>
+          <span class="ex-body">
+            <span class="ex-k">10 · 체험수업 문의</span>
+            <b>아이 나이와 지역만 남겨 주세요</b>
+            <span class="ex-go">열기 <span aria-hidden="true">→</span></span>
+          </span>
         </a>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- ============================ 02-B BRAND FILM ============================ -->
+<!-- ============================ 04 BRAND FILM ============================ -->
 <section class="sec sec-film" id="film" aria-labelledby="filmHeading">
   <div class="wrap">
     <header class="sec-head row">
       <div>
-        <span class="eyebrow reveal">Brand Film</span>
+        <span class="eyebrow reveal"><span class="no">04</span> Brand Film</span>
         <h2 class="display reveal" id="filmHeading">스무 초에 담은<br>아이의 손끝 시간</h2>
       </div>
       <p class="sec-lead reveal">색을 고르고, 붓을 들고, 손으로 만지고, 완성한 그림을 들어 올리기까지. 아이의 작은 손이 작품이 되는 네 장면을 스무 초로 담았습니다.</p>
@@ -318,18 +360,24 @@
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">아이 나이와 지역만 남겨 주시면, 상세 수강료와 방문 가능 일정을 상담으로 안내해 드립니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">아이 나이와 지역만 남겨 주시면, 상세 수강료와 방문 가능 일정을 상담으로 안내해 드립니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="curriculum.html"><span class="pf-dir">다음</span> 교육과정 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--next" href="philosophy.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>철학</b>
+        <span class="pf-d">손으로 그리는 시간이 아이에게 남기는 것</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -338,6 +386,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -363,6 +412,10 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
   <div class="modal-panel">
@@ -374,6 +427,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

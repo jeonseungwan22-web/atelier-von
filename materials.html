@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-materials" data-page="materials">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,73 +75,191 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-materials" id="materials">
-  <div class="wrap">
-    <header class="sec-head">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">재료</span></nav>
+  <div class="ph-grid">
+    <div>
       <span class="eyebrow"><span class="no">05</span> Material Lab</span>
-      <h2 class="display reveal">재료가 넓히는 표현</h2>
-      <p class="sec-lead reveal">집에 있는 크레파스·색연필·가위는 그대로 쓰고, 여기에 그날의 주제에 어울리는 특수 재료를 선생님이 충분히 준비해 방문합니다. 아이는 재료를 먼저 만져 본 뒤 무엇으로 표현할지 스스로 고릅니다.</p>
-    </header>
+      <h1 class="display reveal">재료가 넓히는 표현</h1>
+    </div>
+    <p class="page-lead reveal">집에 있는 크레파스·색연필·가위는 그대로 쓰고, 여기에 그날의 주제에 어울리는 특수 재료를 선생님이 충분히 준비해 방문합니다. 아이는 재료를 먼저 만져 본 뒤 무엇으로 표현할지 스스로 고릅니다.</p>
+  </div>
+</header>
 
-    <div class="lab-rail">
-      <div class="lab-grid">
-        <figure class="lab lab-a reveal">
-          <div class="lab-img"><img src="assets/mat-drawing.jpg" width="640" height="800" alt="종이 위에 연필로 선을 그리는 손 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Drawing</span><h3>드로잉</h3><p>연필과 목탄으로 선의 세기와 방향을 조절합니다.</p></figcaption>
-        </figure>
-        <figure class="lab lab-b reveal" data-d="1">
-          <div class="lab-img"><img src="assets/mat-watercolor.jpg" width="900" height="1125" alt="물감 팬과 붓, 물을 담은 컵이 놓인 수채화 작업대 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Watercolor</span><h3>수채</h3><p>물의 양으로 색의 투명도와 번짐을 만듭니다.</p></figcaption>
-        </figure>
-        <figure class="lab lab-c reveal" data-d="2">
-          <div class="lab-img"><img src="assets/mat-collage.jpg" width="900" height="1125" alt="아이가 색종이를 오려 하트 모양을 만드는 손 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Collage</span><h3>콜라주</h3><p>찢고 오려 붙이며 질감과 형태를 새로 짜 맞춥니다.</p></figcaption>
-        </figure>
-        <figure class="lab lab-d reveal">
-          <div class="lab-img"><img src="assets/mat-clay.jpg" width="900" height="1125" alt="점토를 손으로 눌러 형태를 만드는 두 사람의 손 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Clay</span><h3>점토</h3><p>주무르고 눌러 손의 감각을 입체로 남깁니다.</p></figcaption>
-        </figure>
-        <figure class="lab lab-e reveal" data-d="1">
-          <div class="lab-img"><img src="assets/mat-sculpture.jpg" width="900" height="600" alt="아이가 종이 원통에 붓으로 검은 물감을 칠해 입체 형태를 만드는 모습 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Sculpture</span><h3>입체 조형</h3><p>종이와 상자로 세우고, 빛과 그림자를 살핍니다.</p></figcaption>
-        </figure>
-        <figure class="lab lab-f reveal" data-d="2">
-          <div class="lab-img"><img src="assets/mat-mixed.jpg" width="900" height="600" alt="물감 팔레트와 붓, 색연필과 스케치북이 한 작업대에 함께 놓인 모습 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Mixed Media</span><h3>혼합 매체</h3><p>그림과 붙이기, 실을 한 화면에 겹칩니다.</p></figcaption>
-        </figure>
-        <figure class="lab lab-g reveal" data-d="3">
-          <div class="lab-img"><img src="assets/mat-craft.jpg" width="900" height="900" alt="직접 만든 수채 꽃 그림 카드가 여러 장 놓인 모습 — 예시 이미지" loading="lazy"></div>
-          <figcaption><span class="lab-en">Craft Project</span><h3>공예 프로젝트</h3><p>직접 만든 것을 생활에서 써 봅니다.</p></figcaption>
-        </figure>
+<section class="sec sec-materials" aria-labelledby="matHeading">
+  <div class="wrap">
+    <h2 class="sr-only" id="matHeading">일곱 가지 재료</h2>
+
+    <div class="prep-strip reveal">
+      <div class="prep-cell">
+        <span class="prep-k">선생님이 준비합니다</span>
+        <p>주제에 맞는 <b>특수 재료</b>와 도구 — 한 번에 끝내지 않고 다시 시도할 수 있는 양으로 챙겨 갑니다.</p>
+      </div>
+      <div class="prep-cell">
+        <span class="prep-k">가정에 있으면 충분합니다</span>
+        <p><b>크레파스·색연필·가위</b> 등 기본 미술도구는 집에 있는 것을 그대로 쓰면 됩니다.</p>
       </div>
     </div>
+
+    <ol class="mat-grid">
+      <li class="mat-card reveal">
+        <figure class="mat-media">
+          <img src="assets/mat-drawing.jpg" width="640" height="800" alt="종이 위에 연필로 선을 그리는 손 — 예시 이미지" loading="lazy">
+          <span class="mat-no">01</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Drawing</span>
+          <h3>드로잉</h3>
+          <p class="mat-texture">연필심이 종이에 남기는 결, 목탄이 부스러지는 입자.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>형태를 잡고 관찰을 옮길 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>선의 세기와 방향, 명암과 밀도</dd></div>
+            <div><dt>대표 활동</dt><dd>좋아하는 물건을 오래 보고 그리기</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="mat-card reveal" data-d="1">
+        <figure class="mat-media">
+          <img src="assets/mat-watercolor.jpg" width="900" height="1125" alt="물감 팬과 붓, 물을 담은 컵이 놓인 수채화 작업대 — 예시 이미지" loading="lazy">
+          <span class="mat-no">02</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Watercolor</span>
+          <h3>수채</h3>
+          <p class="mat-texture">물을 머금어 살짝 물결치는 종이, 가장자리에 남는 색의 선.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>색의 투명도와 번짐을 볼 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>겹쳐 칠하기, 물 번지기, 하늘과 안개</dd></div>
+            <div><dt>대표 활동</dt><dd>우리 집 창밖의 하늘 그리기</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="mat-card reveal" data-d="2">
+        <figure class="mat-media">
+          <img src="assets/mat-collage.jpg" width="900" height="1125" alt="아이가 색종이를 오려 하트 모양을 만드는 손 — 예시 이미지" loading="lazy">
+          <span class="mat-no">03</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Collage</span>
+          <h3>콜라주</h3>
+          <p class="mat-texture">오린 자리의 삐죽한 선, 손으로 찢은 종이의 결.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>형태를 새로 짜 맞출 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>겹치기, 뜯어내기, 질감 대비</dd></div>
+            <div><dt>대표 활동</dt><dd>잡지 조각으로 만드는 상상의 동물</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="mat-card reveal">
+        <figure class="mat-media">
+          <img src="assets/mat-clay.jpg" width="900" height="1125" alt="점토를 손으로 눌러 형태를 만드는 손 — 예시 이미지" loading="lazy">
+          <span class="mat-no">04</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Clay</span>
+          <h3>점토</h3>
+          <p class="mat-texture">손바닥에 눌리는 미지근함, 손금이 남는 표면.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>손의 감각을 입체로 남길 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>두께, 움푹한 자국, 세워 보기</dd></div>
+            <div><dt>대표 활동</dt><dd>주무르고 눌러 만드는 점토 인형</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="mat-card reveal" data-d="1">
+        <figure class="mat-media">
+          <img src="assets/mat-sculpture.jpg" width="900" height="600" alt="아이가 종이 원통에 붓으로 검은 물감을 칠해 입체 형태를 만드는 모습 — 예시 이미지" loading="lazy">
+          <span class="mat-no">05</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Sculpture</span>
+          <h3>입체 조형</h3>
+          <p class="mat-texture">종이의 뻣뻣함, 테이프로 이어 붙인 이음새.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>세우고 빛과 그림자를 살필 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>높이, 구조, 그림자</dd></div>
+            <div><dt>대표 활동</dt><dd>상자로 만드는 작은 마을</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="mat-card reveal" data-d="2">
+        <figure class="mat-media">
+          <img src="assets/mat-mixed.jpg" width="900" height="600" alt="물감 팔레트와 붓, 색연필과 스케치북이 한 작업대에 함께 놓인 모습 — 예시 이미지" loading="lazy">
+          <span class="mat-no">06</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Mixed Media</span>
+          <h3>혼합 매체</h3>
+          <p class="mat-texture">물감·실·종이가 한 화면에서 만나는 이질감.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>하나의 방법으로 다 되지 않을 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>겹침, 이어 붙이기, 재료 사이의 대비</dd></div>
+            <div><dt>대표 활동</dt><dd>그림 위에 실로 길을 놓기</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="mat-card reveal">
+        <figure class="mat-media">
+          <img src="assets/mat-craft.jpg" width="900" height="900" alt="직접 만든 수채 꽃 그림 카드가 여러 장 놓인 모습 — 예시 이미지" loading="lazy">
+          <span class="mat-no">07</span>
+        </figure>
+        <div class="mat-body">
+          <span class="mat-en">Craft Project</span>
+          <h3>공예 프로젝트</h3>
+          <p class="mat-texture">마르는 동안 달라지는 종이의 촉감, 접힌 자국.</p>
+          <dl class="mat-meta">
+            <div><dt>쓰는 순간</dt><dd>만든 것을 생활에서 써 볼 때</dd></div>
+            <div><dt>가능한 표현</dt><dd>접기, 엮기, 쓰임을 정하기</dd></div>
+            <div><dt>대표 활동</dt><dd>직접 그린 카드 만들어 전하기</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ol>
 
     <p class="sec-note">재료는 수업 주제에 따라 달라지며, 아이가 충분히 다시 시도할 수 있는 양을 준비합니다. 위 사진은 재료의 분위기를 보여 주기 위한 예시 이미지입니다.</p>
   </div>
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">재료를 보셨다면, 그 재료로 만들어진 작품을 이어서 보실 수 있습니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">재료를 보셨다면, 그 재료로 만들어진 작품을 이어서 보실 수 있습니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="gallery.html"><span class="pf-dir">다음</span> 작품 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="class.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>수업</b>
+        <span class="pf-d">한 번의 수업이 흐르는 다섯 단계</span>
+      </a>
+      <a class="pf-step pf-step--next" href="gallery.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>작품</b>
+        <span class="pf-d">작품 여덟 점을 전시처럼</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -149,6 +268,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -174,7 +294,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -187,6 +309,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

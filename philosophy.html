@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-philosophy" data-page="philosophy">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html" class="is-active" aria-current="page">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html" class="is-active" aria-current="page"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,48 +75,71 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-why" id="why">
-  <div class="wrap">
-    <header class="sec-head">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">철학</span></nav>
+  <div class="ph-grid">
+    <div>
       <span class="eyebrow"><span class="no">02</span> Why VON</span>
-      <h2 class="display reveal">손으로 그리는 시간이<br>아이에게 남기는 것</h2>
-      <p class="sec-lead reveal">이미지는 이제 1초면 만들어집니다. 그러나 무엇을, 왜, 어떻게 그릴지 정하는 일과 그것을 자기 손으로 옮기는 경험은 대신해 줄 수 없습니다. 아틀리에 본은 기술을 가르치는 곳이 아니라, 그 경험을 지키는 곳입니다.</p>
-    </header>
+      <h1 class="display reveal">손으로 그리는 시간이<br>아이에게 남기는 것</h1>
+    </div>
+    <p class="page-lead reveal">이미지는 이제 1초면 만들어집니다. 그러나 무엇을, 왜, 어떻게 그릴지 정하는 일과 그것을 자기 손으로 옮기는 경험은 대신해 줄 수 없습니다. 아틀리에 본은 기술을 가르치는 곳이 아니라, 그 경험을 지키는 곳입니다.</p>
+  </div>
+</header>
 
+<section class="sec sec-values" aria-label="아틀리에 본의 세 가지 가치">
+  <div class="wrap">
     <ol class="values">
       <li class="value reveal">
         <span class="v-no">01</span>
-        <div>
-          <h3>손끝의 기초</h3>
+        <div class="v-body">
+          <h2>손끝의 기초</h2>
           <p>가위로 오리고, 종이를 찢고, 점토를 주무르고, 붓을 쥐는 동안 손의 작은 근육과 눈과 손의 협응이 자랍니다.</p>
         </div>
       </li>
       <li class="value reveal" data-d="1">
         <span class="v-no">02</span>
-        <div>
-          <h3>스스로 정하는 힘</h3>
+        <div class="v-body">
+          <h2>스스로 정하는 힘</h2>
           <p>정답이 없는 도화지 앞에서 무엇을 그릴지, 어떤 색을 쓸지, 어떤 방법으로 붙일지 아이가 정합니다. 그 결정이 쌓여 표현의 자신감이 됩니다.</p>
         </div>
       </li>
       <li class="value reveal" data-d="2">
         <span class="v-no">03</span>
-        <div>
-          <h3>다음 수업으로 이어지는 기록</h3>
+        <div class="v-body">
+          <h2>다음 수업으로 이어지는 기록</h2>
           <p>오늘 무엇을 골랐고 무엇을 시도했는지 남겨, 다음 수업이 그 아이를 기억하게 합니다. 기록은 아이의 창작 여정을 이어 주는 장치입니다.</p>
         </div>
       </li>
     </ol>
 
     <p class="why-note reveal">아이를 점수로 매기지 않습니다. 점수·등급·또래 비교 없이, 오늘 아이가 무엇을 해보았는지를 봅니다.</p>
+  </div>
+</section>
+
+<figure class="wrap mood reveal">
+  <div class="mood-media">
+    <img src="assets/work-06.jpg" width="1200" height="800" alt="바닥에 분필로 꽃과 나비, 해를 크게 그린 그림 — 예시 이미지" loading="lazy">
+  </div>
+  <figcaption>종이보다 넓은 화면에서 몸 전체로 그리는 경험 · 예시 이미지</figcaption>
+</figure>
+
+<section class="sec sec-research" aria-labelledby="researchHeading">
+  <div class="wrap">
+    <header class="sub-head reveal">
+      <span class="eyebrow"><span class="no">02.1</span> Evidence</span>
+      <h2 id="researchHeading" class="display-s">느낌이 아니라, 확인된 것만</h2>
+      <p>어디까지가 연구로 확인된 내용인지 분명히 적었습니다. 숫자와 출처는 원문 그대로 옮겼습니다.</p>
+    </header>
 
     <details class="research-acc reveal">
       <summary>
@@ -124,7 +148,6 @@
         <i aria-hidden="true"></i>
       </summary>
       <div class="ra-body">
-        <p class="ra-lead">느낌이 아니라, 어디까지가 연구로 확인된 내용인지 분명히 적었습니다. 숫자와 출처는 원문 그대로 옮겼습니다.</p>
         <div class="research-grid">
           <article class="study">
             <span class="st-no">01</span>
@@ -171,18 +194,29 @@
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">철학이 궁금하셨다면, 다음은 나이에 따라 달라지는 교육과정입니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">철학이 궁금하셨다면, 다음은 나이에 따라 달라지는 교육과정입니다.</p>
       <a class="btn btn-dark" href="contact.html">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="curriculum.html"><span class="pf-dir">다음</span> 교육과정 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="index.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>홈</b>
+        <span class="pf-d">아이의 생각이 작품이 되는 시간</span>
+      </a>
+      <a class="pf-step pf-step--next" href="curriculum.html">
+        <span class="pf-k">다음 <span aria-hidden="true">→</span></span>
+        <b>교육과정</b>
+        <span class="pf-d">5–7세부터 초5–6까지 네 단계</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -191,6 +225,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -216,7 +251,9 @@
 
 <a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -229,6 +266,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>

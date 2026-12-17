@@ -25,20 +25,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217i">
+<link rel="stylesheet" href="styles.css?v=20261217v3">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-contact" data-page="contact">
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- ============================ HEADER ============================ -->
+<!-- ============================ HEADER (공통) ============================ -->
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="wordmark" href="index.html" aria-label="아틀리에 본, 홈으로">
+    <a class="wordmark" href="index.html">
       <span class="wm-en">ATELIER VON</span>
       <span class="wm-ko">아틀리에 본</span>
     </a>
-    <nav class="desk-nav" aria-label="페이지 메뉴">
+    <nav class="desk-nav" aria-label="주요 메뉴">
       <a href="philosophy.html">철학</a>
       <a href="curriculum.html">교육과정</a>
       <a href="class.html">수업</a>
@@ -49,7 +49,7 @@
       <a href="faq.html">자주 묻는 질문</a>
     </nav>
     <div class="head-act">
-      <a class="btn-head is-current" href="contact.html" aria-current="page" data-cta="상단 헤더">체험수업 문의</a>
+      <a class="btn-head is-current" href="contact.html" data-cta="상단 헤더" aria-current="page">체험수업 문의</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
         <span></span><span></span>
       </button>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" inert>
   <div class="drawer-top">
     <span class="wm-en">ATELIER VON</span>
     <button class="drawer-x" id="drawerClose" type="button" aria-label="메뉴 닫기">
@@ -66,6 +66,7 @@
     </button>
   </div>
   <nav class="drawer-nav" aria-label="모바일 메뉴">
+    <a href="index.html"><small>01</small>홈</a>
     <a href="philosophy.html"><small>02</small>철학</a>
     <a href="curriculum.html"><small>03</small>교육과정</a>
     <a href="class.html"><small>04</small>수업</a>
@@ -74,168 +75,184 @@
     <a href="notes.html"><small>07</small>기록</a>
     <a href="teacher.html"><small>08</small>선생님</a>
     <a href="faq.html"><small>09</small>자주 묻는 질문</a>
+    <a href="contact.html" class="is-active" aria-current="page"><small>10</small>체험수업 문의</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">체험수업 문의하기</a>
-    <p>천안·아산 생활권 중심<br>정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>
+    <a class="btn btn-dark btn-block" href="contact.html" data-cta="모바일 메뉴">유료 체험수업 문의하기</a>
+    <p>천안 · 아산 · 정규 5세–초6<br>체험수업은 유료(1회 체험비 별도)</p>
   </div>
 </aside>
 
 <main id="main" class="sub-main">
 
-<section class="sec sec-contact" id="contact">
-  <div class="wrap">
-    <header class="sec-head">
+<header class="page-head wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">체험수업 문의</span></nav>
+  <div class="ph-grid">
+    <div>
       <span class="eyebrow"><span class="no">10</span> Contact</span>
-      <h2 class="display reveal">우리 아이의 첫 번째<br>창작 시간을 시작해 보세요.</h2>
-      <p class="sec-lead reveal">아래 내용을 남겨 주시면 상세 수강료와 방문 가능 일정을 상담으로 안내드립니다. 체험수업은 1회 체험비가 별도 안내되는 유료 수업입니다. 남겨주신 연락처로 순차적으로 연락드립니다.</p>
-    </header>
+      <h1 class="display reveal">우리 아이의 첫 번째<br>창작 시간을 시작해 보세요.</h1>
+    </div>
+    <p class="page-lead reveal">아이 나이와 거주 지역만 남겨 주시면 상세 수강료와 방문 가능 일정을 상담으로 안내드립니다. 체험수업은 1회 체험비가 별도 안내되는 유료 수업입니다. 남겨주신 연락처로 순차적으로 연락드립니다.</p>
+  </div>
+</header>
 
-    <div class="contact-grid">
-      <aside class="contact-side">
-        <div class="side-block reveal">
-          <h3>수업 안내</h3>
-          <dl class="side-list">
-            <div><dt>수업 형태</dt><dd>1:1 맞춤 방문미술 (가정 방문)</dd></div>
-            <div><dt>정규 대상</dt><dd>5세–초등 6학년</dd></div>
-            <div><dt>4세 안내</dt><dd>체험 후 5세 수업(40분) 소화 가능 시 입회 검토</dd></div>
-            <div><dt>수업 시간</dt><dd>5~7세 40분 · 초1~4 50분 · 초5~6 60분</dd></div>
-            <div><dt>방문 지역</dt><dd>천안·아산 (천안 불당동·신불당, 아산 탕정·배방읍)</dd></div>
-            <div><dt>체험수업</dt><dd>유료 · 1회 체험비 별도 안내</dd></div>
-            <div><dt>수강료</dt><dd>수강료·체험비 상담 시 안내</dd></div>
-          </dl>
+<section class="sec sec-contact" id="contact">
+  <div class="wrap contact-grid">
+
+    <div class="form-card reveal" id="formCard">
+      <form id="inquiryForm" novalidate>
+        <h2 class="form-title">체험수업 · 상담 신청</h2>
+        <p class="form-sub">체험수업은 1회 체험비가 별도 안내되는 유료 수업입니다.<br><span class="req" aria-hidden="true">*</span> 표시는 필수 입력 항목입니다.</p>
+
+        <div class="form-alert" id="formAlert" hidden role="alert"></div>
+
+        <div class="f-grid">
+          <div class="f-row two">
+            <div class="field" data-field="guardian_name">
+              <label for="f-name">보호자 성함 <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="f-name" name="guardian_name" maxlength="30" autocomplete="name" placeholder="예: 홍길동" required aria-describedby="err-guardian_name">
+              <p class="field-err" id="err-guardian_name" data-err="guardian_name"></p>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="f-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="f-phone" name="phone" maxlength="13" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required aria-describedby="err-phone">
+              <p class="field-err" id="err-phone" data-err="phone"></p>
+            </div>
+          </div>
+
+          <div class="f-row two">
+            <div class="field" data-field="child_age">
+              <label for="f-age">아이 나이 <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-age" name="child_age" required aria-describedby="err-child_age">
+                <option value="">선택해 주세요</option>
+                <option value="4세">4세 (체험 후 입회 검토)</option>
+                <option value="5세">5세</option>
+                <option value="6세">6세</option>
+                <option value="7세">7세</option>
+                <option value="초1">초1</option>
+                <option value="초2">초2</option>
+                <option value="초3">초3</option>
+                <option value="초4">초4</option>
+                <option value="초5">초5</option>
+                <option value="초6">초6</option>
+              </select>
+              <p class="field-err" id="err-child_age" data-err="child_age"></p>
+            </div>
+            <div class="field" data-field="region">
+              <label for="f-region">거주 지역 <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="f-region" name="region" maxlength="60" list="regionList" placeholder="예: 천안 불당동, 아산 탕정" autocomplete="off" required aria-describedby="err-region">
+              <datalist id="regionList">
+                <option value="천안 불당동"></option>
+                <option value="천안 신불당"></option>
+                <option value="아산 탕정"></option>
+                <option value="아산 배방"></option>
+                <option value="그 외 지역"></option>
+              </datalist>
+              <p class="field-err" id="err-region" data-err="region"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="message">
+            <label for="f-message">희망 시간 · 문의 내용 <span class="opt">(선택)</span></label>
+            <textarea id="f-message" name="message" maxlength="800" rows="3" placeholder="예: 화·목 오후 4시 이후 / 아이가 그림 그리기를 좋아합니다. 궁금한 점도 함께 적어 주세요." aria-describedby="hint-message"></textarea>
+            <p class="field-hint" id="hint-message">요일·시간대와 궁금한 점을 함께 적어 주세요. 상담에서 조정합니다.</p>
+            <p class="field-err" id="err-message" data-err="message"></p>
+          </div>
+
+          <div class="consent-box">
+            <div class="check" data-field="privacy_consent">
+              <input type="checkbox" id="f-privacy" name="privacy_consent" required aria-describedby="err-privacy_consent desc-privacy">
+              <div>
+                <label for="f-privacy"><b>[필수] 개인정보 수집·이용에 동의합니다.</b></label>
+                <span class="sub" id="desc-privacy">수집 항목: 보호자 성함, 연락처, 자녀 연령, 거주 지역, 문의 내용 · 목적: 상담 및 체험수업 안내 · 보유 기간: 상담 종료 후 6개월 이내 파기(요청 시 즉시 파기).</span>
+                <button class="mini-link" type="button" data-policy="privacy">내용 보기</button>
+              </div>
+            </div>
+            <p class="field-err" id="err-privacy_consent" data-err="privacy_consent"></p>
+          </div>
         </div>
 
-        <div class="side-block reveal" data-d="1">
-          <h3>신청 후 진행</h3>
-          <ol class="process">
-            <li><span>01</span><div><b>문의 접수</b><p>남겨주신 내용을 확인합니다.</p></div></li>
-            <li><span>02</span><div><b>상담</b><p>아이의 나이와 관심사, 방문 가능 일정을 함께 확인합니다.</p></div></li>
-            <li><span>03</span><div><b>유료 체험수업</b><p>1회 방문 수업을 진행합니다. 체험비는 상담에서 안내합니다.</p></div></li>
-            <li><span>04</span><div><b>시작</b><p>수강료와 일정을 안내하고 등록을 진행합니다.</p></div></li>
-          </ol>
+        <div class="form-foot">
+          <button class="btn btn-dark" id="btnSubmit" type="submit"><span class="btn-label">상담 신청하기</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-note">접수된 정보는 상담 목적으로만 사용됩니다.<br>접수 즉시 화면에 접수번호가 표시됩니다.</p>
         </div>
+      </form>
 
-        <div class="side-block reveal" data-d="2">
-          <h3>개인정보 안내</h3>
-          <p class="side-note">남겨주신 보호자 성함·연락처·자녀 연령·거주 지역·문의 내용은 상담과 체험수업 진행을 위해서만 사용하며, 상담 종료 후 6개월 이내 파기합니다(요청 시 즉시 파기).</p>
-          <button class="link-arrow" type="button" data-policy="privacy">개인정보 처리방침 보기 <span aria-hidden="true">→</span></button>
+      <div class="receipt" id="receipt" hidden aria-live="polite">
+        <span class="r-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h2>상담 신청이 접수되었습니다</h2>
+        <div class="r-ref">
+          <small>접수번호</small>
+          <strong id="receiptRef">AV-00000000-0000</strong>
         </div>
-      </aside>
-
-      <div class="form-card reveal" id="formCard">
-        <form id="inquiryForm" novalidate>
-          <h3 class="form-title">체험수업 · 상담 신청</h3>
-          <p class="form-sub">체험수업은 1회 체험비가 별도 안내되는 유료 수업입니다.<br><span class="req">*</span> 표시는 필수 입력 항목입니다.</p>
-
-          <div class="f-grid">
-            <div class="f-row two">
-              <div class="field" data-field="guardian_name">
-                <label for="f-name">보호자 성함 <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="f-name" name="guardian_name" maxlength="30" autocomplete="name" placeholder="예: 홍길동" required>
-                <p class="field-err" data-err="guardian_name"></p>
-              </div>
-              <div class="field" data-field="phone">
-                <label for="f-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
-                <input type="tel" id="f-phone" name="phone" maxlength="13" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-                <p class="field-err" data-err="phone"></p>
-              </div>
-            </div>
-
-            <div class="f-row two">
-              <div class="field" data-field="child_age">
-                <label for="f-age">아이 나이 <span class="req" aria-hidden="true">*</span></label>
-                <select id="f-age" name="child_age" required>
-                  <option value="">선택해 주세요</option>
-                  <option value="4세">4세 (체험 후 입회 검토)</option>
-                  <option value="5세">5세</option>
-                  <option value="6세">6세</option>
-                  <option value="7세">7세</option>
-                  <option value="초1">초1</option>
-                  <option value="초2">초2</option>
-                  <option value="초3">초3</option>
-                  <option value="초4">초4</option>
-                  <option value="초5">초5</option>
-                  <option value="초6">초6</option>
-                </select>
-                <p class="field-err" data-err="child_age"></p>
-              </div>
-              <div class="field" data-field="region">
-                <label for="f-region">거주 지역 <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="f-region" name="region" maxlength="60" list="regionList" placeholder="예: 천안 불당동, 아산 탕정" autocomplete="off" required>
-                <datalist id="regionList">
-                  <option value="천안 불당동"></option>
-                  <option value="천안 신불당"></option>
-                  <option value="아산 탕정"></option>
-                  <option value="아산 배방"></option>
-                  <option value="그 외 지역"></option>
-                </datalist>
-                <p class="field-err" data-err="region"></p>
-              </div>
-            </div>
-
-            <div class="field" data-field="message">
-              <label for="f-message">희망 시간 · 문의 내용 <span class="opt">(선택)</span></label>
-              <textarea id="f-message" name="message" maxlength="800" rows="3" placeholder="예: 화·목 오후 4시 이후 / 아이가 그림 그리기를 좋아합니다. 궁금한 점도 함께 적어 주세요."></textarea>
-              <p class="field-hint">요일·시간대와 궁금한 점을 함께 적어 주세요. 상담에서 조정합니다.</p>
-              <p class="field-err" data-err="message"></p>
-            </div>
-
-            <div class="consent-box">
-              <div class="check" data-field="privacy_consent">
-                <input type="checkbox" id="f-privacy" name="privacy_consent" required>
-                <div>
-                  <label for="f-privacy"><b>[필수] 개인정보 수집·이용에 동의합니다.</b></label>
-                  <span class="sub">수집 항목: 보호자 성함, 연락처, 자녀 연령, 거주 지역, 문의 내용 · 목적: 상담 및 체험수업 안내 · 보유 기간: 상담 종료 후 6개월 이내 파기(요청 시 즉시 파기).</span>
-                  <button class="mini-link" type="button" data-policy="privacy">내용 보기</button>
-                </div>
-              </div>
-              <p class="field-err" data-err="privacy_consent"></p>
-            </div>
-          </div>
-
-          <div class="form-alert" id="formAlert" hidden role="alert"></div>
-
-          <div class="form-foot">
-            <button class="btn btn-dark" id="btnSubmit" type="submit">상담 신청하기 <span class="arr" aria-hidden="true">→</span></button>
-            <p class="form-note">접수된 정보는 상담 목적으로만 사용됩니다.<br>접수 즉시 화면에 접수번호가 표시됩니다.</p>
-          </div>
-        </form>
-
-        <div class="receipt" id="receipt" hidden aria-live="polite">
-          <span class="r-mark" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>상담 신청이 접수되었습니다</h3>
-          <div class="r-ref">
-            <small>접수번호</small>
-            <strong id="receiptRef">AV-00000000-0000</strong>
-          </div>
-          <dl id="receiptDetail"></dl>
-          <p class="r-next">남겨주신 연락처로 <b>상세 수강료와 방문 가능 일정</b>을 안내드리기 위해 연락드립니다. 잠시만 기다려 주세요.</p>
-          <div class="r-actions">
-            <button class="btn btn-line" id="btnNewInquiry" type="button">새 문의 작성</button>
-            <a class="link-arrow" href="index.html">홈으로 <span aria-hidden="true">→</span></a>
-          </div>
+        <dl id="receiptDetail"></dl>
+        <p class="r-next">남겨주신 연락처로 <b>상세 수강료와 방문 가능 일정</b>을 안내드리기 위해 연락드립니다. 잠시만 기다려 주세요.</p>
+        <div class="r-actions">
+          <button class="btn btn-line" id="btnNewInquiry" type="button">새 문의 작성</button>
+          <a class="link-arrow" href="index.html">홈으로 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
+
+    <aside class="contact-side">
+      <div class="side-block reveal">
+        <h2>수업 안내</h2>
+        <dl class="side-list">
+          <div><dt>수업 형태</dt><dd>1:1 맞춤 방문미술 (가정 방문)</dd></div>
+          <div><dt>정규 대상</dt><dd>5세–초등 6학년</dd></div>
+          <div><dt>4세 안내</dt><dd>체험 후 5세 수업(40분) 소화 가능 시 입회 검토</dd></div>
+          <div><dt>수업 시간</dt><dd>5~7세 40분 · 초1~4 50분 · 초5~6 60분</dd></div>
+          <div><dt>방문 지역</dt><dd>천안·아산 (천안 불당동·신불당, 아산 탕정·배방읍)</dd></div>
+          <div><dt>체험수업</dt><dd>유료 · 1회 체험비 별도 안내</dd></div>
+          <div><dt>수강료</dt><dd>수강료·체험비 상담 시 안내</dd></div>
+        </dl>
+      </div>
+
+      <div class="side-block reveal" data-d="1">
+        <h2>신청 후 진행</h2>
+        <ol class="process">
+          <li><span>01</span><div><b>문의 접수</b><p>남겨주신 내용을 확인합니다.</p></div></li>
+          <li><span>02</span><div><b>상담</b><p>아이의 나이와 관심사, 방문 가능 일정을 함께 확인합니다.</p></div></li>
+          <li><span>03</span><div><b>유료 체험수업</b><p>1회 방문 수업을 진행합니다. 체험비는 상담에서 안내합니다.</p></div></li>
+          <li><span>04</span><div><b>시작</b><p>수강료와 일정을 안내하고 등록을 진행합니다.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="side-block reveal" data-d="2">
+        <h2>개인정보 안내</h2>
+        <p class="side-note">남겨주신 보호자 성함·연락처·자녀 연령·거주 지역·문의 내용은 상담과 체험수업 진행을 위해서만 사용하며, 상담 종료 후 6개월 이내 파기합니다(요청 시 즉시 파기).</p>
+        <button class="link-arrow" type="button" data-policy="privacy">개인정보 처리방침 보기 <span aria-hidden="true">→</span></button>
+      </div>
+    </aside>
   </div>
 </section>
 
 <section class="page-foot">
-  <div class="wrap page-foot-in">
-    <p class="pf-lead">아직 마음이 정해지지 않았다면, 교육과정부터 천천히 보셔도 됩니다.</p>
-    <div class="pf-act">
+  <div class="wrap">
+    <div class="pf-cta">
+      <p class="pf-lead">아직 마음이 정해지지 않았다면, 교육과정부터 천천히 보셔도 됩니다.</p>
       <a class="link-arrow" href="curriculum.html">교육과정 다시 보기 <span aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="index.html">홈으로 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="pf-nav" aria-label="페이지 이동">
+      <a class="pf-step pf-step--prev" href="faq.html">
+        <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
+        <b>자주 묻는 질문</b>
+        <span class="pf-d">나이·지역·수강료·준비물 열 가지</span>
+      </a>
+      <a class="pf-step pf-step--next" href="index.html">
+        <span class="pf-k">홈으로 <span aria-hidden="true">→</span></span>
+        <b>홈</b>
+        <span class="pf-d">아이의 생각이 작품이 되는 시간</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 </main>
 
-<!-- ============================ FOOTER ============================ -->
+<!-- ============================ FOOTER (공통) ============================ -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -244,6 +261,7 @@
     </div>
     <div class="foot-cols">
       <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="index.html">홈</a>
         <a href="philosophy.html">철학</a>
         <a href="curriculum.html">교육과정</a>
         <a href="class.html">수업</a>
@@ -267,9 +285,10 @@
   </div>
 </footer>
 
-<a class="m-cta" id="mobileCta" href="contact.html" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
-
+<button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-back" data-close-modal></div>
@@ -282,6 +301,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217i" defer></script>
+<script src="app.js?v=20261217v3" defer></script>
 </body>
 </html>
