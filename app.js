@@ -1,5 +1,5 @@
 /* =========================================================================
-   THINK ART LAB (구 ATELIER VON) — interactions (v6 · 2026-12-18 초상권 문구 통일)
+   THINK ART LAB (구 ATELIER VON) — interactions (v7 · 2026-12-18 상담 자료 counsel.html 추가)
    - header state, mobile CTA, back-to-top
    - hero film with poster-first fallback, mobile drawer (scroll lock / Esc / scrim / focus trap)
    - scroll reveal, FAQ, curriculum stage jump
