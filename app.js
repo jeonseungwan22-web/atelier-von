@@ -535,6 +535,17 @@
     formAlert.className = 'form-alert' + (isErr ? '' : ' ok');
     formAlert.hidden = false;
   }
+  /* 입력이 고쳐질 때마다 남은 오류 개수를 다시 세고, 다 고쳐지면 안내를 닫습니다. */
+  function refreshAlert() {
+    if (!formAlert || formAlert.hidden) return;
+    var left = $$('.field.invalid, .check.invalid', form).length;
+    if (!left) {
+      formAlert.hidden = true;
+      formAlert.innerHTML = '';
+      return;
+    }
+    formAlert.innerHTML = '입력하지 않았거나 형식이 맞지 않는 항목이 ' + left + '개 있습니다. 표시된 부분을 확인해 주세요.';
+  }
 
   var fieldKeys = ['guardian_name', 'phone', 'child_age', 'region', 'privacy_consent'];
   fieldKeys.forEach(function (key) {
@@ -544,12 +555,19 @@
     el.addEventListener(evBlur, function () {
       touched[key] = true;
       setFieldState(key);
+      refreshAlert();
     });
     el.addEventListener('input', function () {
-      if (touched[key] || (fieldWrap(key) && fieldWrap(key).classList.contains('invalid'))) setFieldState(key);
+      if (touched[key] || (fieldWrap(key) && fieldWrap(key).classList.contains('invalid'))) {
+        setFieldState(key);
+        refreshAlert();
+      }
     });
     el.addEventListener('change', function () {
-      if (touched[key] || (fieldWrap(key) && fieldWrap(key).classList.contains('invalid'))) setFieldState(key);
+      if (touched[key] || (fieldWrap(key) && fieldWrap(key).classList.contains('invalid'))) {
+        setFieldState(key);
+        refreshAlert();
+      }
     });
   });
 

@@ -1422,7 +1422,9 @@ body.page-contact .display{font-size:clamp(1.9rem,3.8vw,3.1rem)}
   .research-grid{grid-template-columns:1fr;gap:24px}
   .research-acc summary{padding:18px 0;font-size:.9rem}
 
-  .stage-jump-in{padding-top:10px;padding-bottom:10px}
+  .stage-jump-in{padding-top:10px;padding-bottom:10px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%)}
   .sj-label{display:none}
   .sj-chip{padding:7px 13px;min-height:46px}
   .sj-chip b{font-size:.8rem}
