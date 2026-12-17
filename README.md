@@ -156,3 +156,54 @@
   - TEACHER 사진 캡션: `수업 전, 그날의 재료를 준비하는 자리 · 예시 이미지`
 - **유지** — 첫 화면 배지 2개(`정규 5세–초6`, `아이 한 명 · 선생님 한 명`), `천안 · 아산`, 유료 체험수업 전제 문구, 04번 카드 시계 아이콘, 모바일 `hero-mobile-loop.mp4`(720×1280 · 20.5초 · 5장면), Google Forms 연동(`app.js`의 `GF_FORM_ACTION` …/formResponse · `GF_ENTRY` 문항 ID), 테스트 폼 미제출 원칙.
 - **배포·검수** — `main` push → GitHub Pages 자동 재빌드(`status: built` 확인). 실브라우저에서 데스크톱(1920×945)과 모바일(390×844 아이프레임 뷰포트)로 3곳의 문구·줄바꿈·레이아웃을 확인했고, 스크린샷은 핸드오프 폴더 `screenshots/`에 저장했습니다.
+
+## 2026-12-17 · 멀티페이지 구조 개편
+승완님 확정: 버튼·메뉴를 눌렀을 때 한 페이지 안에서 스크롤되지 않고, **같은 창에서 별도 페이지로 이동하는 일반 웹사이트 방식**으로 개편했습니다. 위 기록은 그대로 두고 이 항목을 누적합니다.
+
+### 1. 페이지 구성
+| 파일 | 메뉴 | 담긴 내용 |
+|---|---|---|
+| `index.html` | 홈 | 풀스크린 히어로 영상(데스크톱 `hero-wide-loop.mp4` · 모바일 `hero-mobile-loop.mp4`, 배지 2개, 유료 체험수업 문구) → 한눈에 보기 5카드 → `02 EXPLORE` 페이지 안내 9장 → 20초 브랜드 필름(`#film`) → 하단 CTA |
+| `philosophy.html` | 철학 | 가치 3가지, `점수 없이`, 연구 근거 4건, 本능·本바탕 |
+| `curriculum.html` | 교육과정 | 연령 입구 4장(→ `#stage-1~4`), 성장 로드맵, 네 단계 수업, 4세 안내 |
+| `class.html` | 수업 | 수업 5단계, 따라 그리기 비교표 |
+| `materials.html` | 재료 | MATERIAL LAB 일곱 가지 재료 |
+| `gallery.html` | 작품 | 작품 8점, 분류 필터·라이트박스 |
+| `notes.html` | 기록 | 창작 기록 샘플, 5가지 특징, 동의 원칙 |
+| `teacher.html` | 선생님 | 대표 교사 소개, 원칙 4가지 |
+| `faq.html` | 자주 묻는 질문 | 아코디언 10문항 |
+| `contact.html` | 체험수업 문의 | 수업 안내·진행 순서·개인정보 안내 + Google Forms 폼 |
+
+### 2. 공통 요소
+- 모든 페이지가 같은 헤더(로고 → `index.html`)·모바일 드로어·푸터·개인정보 모달·토스트를 씁니다. 현재 페이지는 `is-active` / `aria-current="page"`로 표시하고, 문의 페이지에서는 상단 `체험수업 문의` 버튼이 검정으로 활성 표시됩니다.
+- 서브 페이지 하단 `page-foot`에서 `체험수업 문의하기`(→ `contact.html`)와 `다음` 페이지로 이어집니다.
+- 서브 페이지는 히어로 영상 위가 아니므로 헤더를 아이보리 바탕·검정 글자로 고정했습니다(`body.is-sub`). 고정 헤더 높이만큼 첫 블록 위 여백도 확보했습니다.
+
+### 3. 링크 정리
+- 내부 링크는 모두 실제 `.html`로 이동합니다. 남은 앵커는 접근성용 `#main`(본문 바로가기)과, 확정 예외인 홈 히어로의 `20초 브랜드 필름 전체 보기`(`#film`)뿐입니다.
+- 나이 카드 → `curriculum.html#stage-N`, 4세 안내 → `contact.html?program=age4`(폼에서 `4세 (체험 후 입회 검토)` 자동 선택), 히어로 `수강료·시간표 안내받기` → `contact.html?focus=tuition`(수강료 행 강조 + 안내 토스트).
+
+### 4. app.js / styles.css
+- 페이지마다 없는 요소를 참조하지 않도록 폼·갤러리·드로어 모듈에 가드를 넣고, 원페이지용 섹션 스크롤 감시(IntersectionObserver)를 제거했습니다. 폼의 `source_path`도 `#contact` 대신 실제 경로(`location.pathname`)를 기록합니다.
+- **Google Forms 연동 무변경**: `GF_FORM_ACTION`(`.../1FAIpQLSfjPV3b0ZUkRvvbjwA1HMftuoecEobtOAwZZwhPlWG8Qt9ciA/formResponse`)과 `GF_ENTRY` 10개 문항 ID를 그대로 두었고, **테스트 제출은 하지 않았습니다.**
+- CSS는 서브 페이지 헤더·상단 여백, EXPLORE 카드, `page-foot`, 수강료 강조 스타일만 추가하고 기존 규칙은 손대지 않았습니다.
+
+### 5. 유지 확인
+`천안 · 아산`, `정규 5세–초6`(주력 문구 0건), 히어로 배지 2개(`재료 준비 포함` 0건), 유료 체험수업 전제·교습비 금액 비공개, 04번 카드 시계 아이콘, 준비물 안내 3곳 문구(`04번 카드`·`MATERIAL LAB 도입문`·`FAQ 준비물이 필요한가요?`), 영상 2종, Google Forms ID — 모두 그대로입니다. 개편 전 `index.html`의 텍스트 토큰 2,595개를 새 10개 페이지와 대조해 **누락 0건**을 확인했습니다.
+
+### 6. 배포·검수
+- 1차 커밋 `a318a55` → `main` 푸시, GitHub Pages `status: built`. (FAQ 하단 CTA 보완 커밋은 README 갱신과 함께 푸시)
+- 라이브(`https://jeonseungwan22-web.github.io/atelier-von/`) 실브라우저 검수 결과(Playwright Chromium):
+
+| 항목 | 데스크톱 1440×900 | 모바일 390×844 |
+|---|---|---|
+| 페이지 응답 | 10개 페이지 모두 HTTP 200 | 동일 |
+| 가로 넘침 | 10개 페이지 모두 `scrollWidth = innerWidth = 1440` | 모두 `390` |
+| 상단 메뉴 클릭 | 철학→`philosophy.html`, 교육과정→`curriculum.html`, 수업→`class.html`, 재료→`materials.html`, 작품→`gallery.html`, 기록→`notes.html`, 선생님→`teacher.html`, FAQ→`faq.html` | 드로어에서 재료→`materials.html`, 작품→`gallery.html` |
+| 히어로/헤더 CTA | `contact.html?cta=hero`, `contact.html?focus=tuition&cta=hero-tuition`, `contact.html` | 모바일 하단 고정 버튼 정상 |
+| EXPLORE·한눈에 보기 카드 | 09→`contact.html`, 04→`materials.html` | 동일 |
+| 영상 | `hero-wide-loop.mp4` 재생(readyState 4, 17.8초), `brand-film-20s.mp4` 20초·재생 | `hero-mobile-loop.mp4` 720×1280 재생(readyState 4) |
+| 인터랙션 | FAQ 아코디언 열림, 작품 필터(소묘 1점)·라이트박스, 나이 카드→`curriculum.html#stage-3`, `?program=age4` 자동 선택·수강료 강조·토스트 | 모바일 햄버거 드로어 열림/이동 정상 |
+| 오류 | 페이지 오류 0, 콘솔 오류 0, 깨진 이미지 0(라이트박스 빈 `img` 제외) | 동일 |
+
+- 스크린샷은 핸드오프 폴더 `screenshots/`에 저장했습니다(01~13 데스크톱, 20~27 모바일). 저장소에는 검수용 임시 파일을 남기지 않았습니다.
