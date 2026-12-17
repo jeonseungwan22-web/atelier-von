@@ -652,8 +652,12 @@
 
     if (filmSound) {
       filmSound.addEventListener('click', function () {
-        filmSetSound(brandFilm.muted);
-        if (!brandFilm.paused) filmPlay();
+        var turnOn = brandFilm.muted;
+        filmSetSound(turnOn);
+        if (turnOn) {
+          if (brandFilm.ended) { try { brandFilm.currentTime = 0; } catch (e) {} }
+          filmPlay();
+        }
       });
     }
   }

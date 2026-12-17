@@ -357,7 +357,7 @@ b,strong{font-weight:600}
 .btn-ivory:hover{background:var(--terra-deep);border-color:var(--terra-deep);color:var(--ivory)}
 .btn-ghost{
   background:rgba(252,251,248,.10);color:#FBF9F4;
-  border:1px solid rgba(247,244,237,.48);
+  border:1px solid rgba(247,244,237,.58);
   -webkit-backdrop-filter:blur(10px) saturate(1.05);backdrop-filter:blur(10px) saturate(1.05);
 }
 .btn-ghost:hover{background:rgba(252,251,248,.20);border-color:#FBF9F4}
