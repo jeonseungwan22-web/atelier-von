@@ -1363,7 +1363,7 @@ body.page-contact .display{font-size:clamp(1.9rem,3.8vw,3.1rem)}
   .page-lead{font-size:.94rem;line-height:1.9}
 
   .hero{min-height:600px}
-  .hero-in{padding:calc(var(--head-h-sm) + 24px) var(--pad) calc(20px);justify-content:flex-end}
+  .hero-in{padding:calc(var(--head-h-sm) + 24px) var(--pad) calc(22px + env(safe-area-inset-bottom));justify-content:flex-end}
   .hero-copy{padding:0;justify-content:flex-end}
   .hero-veil{
     background:
