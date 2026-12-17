@@ -21,7 +21,7 @@
   var w = parseInt(q.get('w') || '1440', 10);
   var h = parseInt(q.get('h') || '900', 10);
   var f = document.getElementById('frame');
-  f.src = p;
+  f.src = p + (p.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now();
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.setAttribute('width', w);
