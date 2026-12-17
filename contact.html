@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217h">
+<link rel="stylesheet" href="styles.css?v=20261217i">
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-sub page-contact" data-page="contact">
@@ -118,7 +118,7 @@
 
         <div class="side-block reveal" data-d="2">
           <h3>개인정보 안내</h3>
-          <p class="side-note">남겨주신 보호자 성함·연락처·자녀 연령·거주 지역·관심 과정·문의 내용은 상담과 체험수업 진행을 위해서만 사용합니다. 마케팅 정보 수신은 별도 선택 동의이며, 동의하지 않으셔도 상담에는 제한이 없습니다.</p>
+          <p class="side-note">남겨주신 보호자 성함·연락처·자녀 연령·거주 지역·문의 내용은 상담과 체험수업 진행을 위해서만 사용하며, 상담 종료 후 6개월 이내 파기합니다(요청 시 즉시 파기).</p>
           <button class="link-arrow" type="button" data-policy="privacy">개인정보 처리방침 보기 <span aria-hidden="true">→</span></button>
         </div>
       </aside>
@@ -174,29 +174,10 @@
               </div>
             </div>
 
-            <div class="field" data-field="program">
-              <label for="f-program">관심 과정 <span class="req" aria-hidden="true">*</span></label>
-              <select id="f-program" name="program" required>
-                <option value="">선택해 주세요</option>
-                <option value="5~7세 (40분)">5~7세 (40분) · 오감 탐색과 손끝 표현</option>
-                <option value="초1~2 (50분)">초1~2 (50분) · 표현의 자신감과 창작 확장</option>
-                <option value="초3~4 (50분)">초3~4 (50분) · 관찰과 사고를 통한 창작</option>
-                <option value="초5~6 (60분)">초5~6 (60분) · 심화 표현과 프로젝트 창작</option>
-                <option value="4세 (체험 후 입회 검토)">4세 (체험 후 입회 검토)</option>
-                <option value="상담에서 함께 정하기">아직 모르겠어요 · 상담에서 함께 정하기</option>
-              </select>
-              <p class="field-err" data-err="program"></p>
-            </div>
-
-            <div class="field" data-field="preferred_time">
-              <label for="f-time">희망 수업 시간 <span class="opt">(선택)</span></label>
-              <input type="text" id="f-time" name="preferred_time" maxlength="60" placeholder="예: 화·목 오후 4시 이후">
-              <p class="field-hint">요일과 시간대를 아시면 적어 주세요. 상담에서 함께 조정합니다.</p>
-            </div>
-
             <div class="field" data-field="message">
-              <label for="f-message">문의 내용 <span class="opt">(선택)</span></label>
-              <textarea id="f-message" name="message" maxlength="800" rows="4" placeholder="아이의 관심사나 궁금한 점을 자유롭게 적어 주세요."></textarea>
+              <label for="f-message">희망 시간 · 문의 내용 <span class="opt">(선택)</span></label>
+              <textarea id="f-message" name="message" maxlength="800" rows="3" placeholder="예: 화·목 오후 4시 이후 / 아이가 그림 그리기를 좋아합니다. 궁금한 점도 함께 적어 주세요."></textarea>
+              <p class="field-hint">요일·시간대와 궁금한 점을 함께 적어 주세요. 상담에서 조정합니다.</p>
               <p class="field-err" data-err="message"></p>
             </div>
 
@@ -205,19 +186,11 @@
                 <input type="checkbox" id="f-privacy" name="privacy_consent" required>
                 <div>
                   <label for="f-privacy"><b>[필수] 개인정보 수집·이용에 동의합니다.</b></label>
-                  <span class="sub">수집 항목: 보호자 성함, 연락처, 자녀 연령, 거주 지역, 관심 과정, 문의 내용 · 목적: 상담 및 체험수업 안내 · 보유 기간: 상담 종료 후 6개월 이내 파기(요청 시 즉시 파기).</span>
+                  <span class="sub">수집 항목: 보호자 성함, 연락처, 자녀 연령, 거주 지역, 문의 내용 · 목적: 상담 및 체험수업 안내 · 보유 기간: 상담 종료 후 6개월 이내 파기(요청 시 즉시 파기).</span>
                   <button class="mini-link" type="button" data-policy="privacy">내용 보기</button>
                 </div>
               </div>
               <p class="field-err" data-err="privacy_consent"></p>
-
-              <label class="check" for="f-marketing" data-field="marketing_consent">
-                <input type="checkbox" id="f-marketing" name="marketing_consent">
-                <span>
-                  <b>[선택] 마케팅 정보 수신에 동의합니다.</b>
-                  <span class="sub">이벤트·소식 안내를 위한 선택 동의입니다. 동의하지 않으셔도 상담과 체험수업 안내에는 제한이 없습니다.</span>
-                </span>
-              </label>
             </div>
           </div>
 
@@ -309,6 +282,6 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261217h" defer></script>
+<script src="app.js?v=20261217i" defer></script>
 </body>
 </html>

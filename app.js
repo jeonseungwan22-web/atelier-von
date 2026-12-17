@@ -301,28 +301,26 @@
     if (kind !== 'privacy') return;
     modalBody.innerHTML =
       '<h2 id="modalHeading">개인정보 처리방침</h2>' +
-      '<span class="p-updated">초안 · 2026.12.16 기준 · 정식 오픈 전 법률 검토 및 확정본 게시 예정</span>' +
+      '<span class="p-updated">초안 · 2026.12.17 기준 · 정식 오픈 전 법률 검토 및 확정본 게시 예정</span>' +
       '<p>아틀리에 본(Atelier VON)은 아동을 대상으로 하는 교육 서비스입니다. 상담 신청을 통해 남겨 주신 정보와, 앞으로 수업 과정에서 다루게 될 아이의 기록을 소중하게 생각하며 다음과 같이 안내드립니다.</p>' +
       '<h3>1. 상담 신청 시 수집하는 항목</h3>' +
-      '<p>보호자 성함, 연락처, 자녀 연령, 거주 지역, 관심 과정, 희망 수업 시간, 문의 내용(선택 입력), 그리고 문의가 들어온 페이지와 경로입니다. 이 홈페이지는 별도의 분석 도구나 추적 쿠키를 사용하지 않습니다.</p>' +
+      '<p>보호자 성함, 연락처, 자녀 연령, 거주 지역, 문의 내용(선택 입력), 그리고 문의가 들어온 페이지와 경로입니다. 관심 교육과정 구분은 입력하신 자녀 연령에 따라 자동으로 분류되어 함께 기록됩니다. 이 홈페이지는 별도의 분석 도구나 추적 쿠키를 사용하지 않습니다.</p>' +
       '<h3>2. 수집·이용 목적</h3>' +
       '<p>상담 응대, 상세 수강료 및 방문 가능 일정 안내, 체험수업 일정 조율, 방문 가능 지역 확인을 위해서만 사용합니다. 그 밖의 목적으로는 사용하지 않습니다.</p>' +
       '<h3>3. 보유 및 이용 기간</h3>' +
       '<p>상담 및 체험수업 안내 목적이 끝난 뒤 6개월 이내에 파기합니다. 보호자님께서 삭제를 요청하시면 지체 없이 파기하며, 관련 법령에 따라 일정 기간 보존이 필요한 경우에는 해당 기간 동안 분리 보관합니다.</p>' +
       '<h3>4. 제3자 제공 및 처리 위탁</h3>' +
       '<p>상담 신청 정보를 제3자에게 판매하거나 제공하지 않습니다. 접수에는 Google Forms(Google LLC)를 이용하며, 입력하신 상담 내용은 운영자의 Google 계정에 보관됩니다.</p>' +
-      '<h3>5. 마케팅 정보 수신 동의(선택)</h3>' +
-      '<p>이벤트·소식 안내를 위한 마케팅 정보 수신은 <b>별도의 선택 동의</b>입니다. 동의하지 않으셔도 상담과 체험수업 안내에는 아무런 제한이나 불이익이 없으며, 동의는 언제든지 철회할 수 있습니다.</p>' +
-      '<h3>6. 아동의 작품·사진과 외부 AI 활용</h3>' +
+      '<h3>5. 아동의 작품·사진과 외부 AI 활용</h3>' +
       '<ul>' +
       '<li>아이의 작품 사진과 창작 기록은 <b>정식 등록 후 보호자님의 별도 서면 동의를 받은 경우에만</b> 제공·활용합니다.</li>' +
       '<li><b>아이의 얼굴이 나온 사진은 외부 AI로 전송하지 않습니다.</b> 작품과 손 작업 사진만 활용합니다.</li>' +
       '<li>작품 사진을 홈페이지 갤러리 등에 게시하는 것은 <b>별도의 동의</b>를 받은 경우에만 하며, 동의를 거부하셔도 수업에는 아무런 불이익이 없습니다.</li>' +
       '<li>체험수업 단계에서는 오늘의 활동 내용과 다음 수업 제안만 간단히 전달합니다.</li>' +
       '</ul>' +
-      '<h3>7. 보호자님의 권리와 행사 방법</h3>' +
+      '<h3>6. 보호자님의 권리와 행사 방법</h3>' +
       '<p>보호자님은 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지, 동의 철회를 요청하실 수 있습니다. 상담 과정에서 안내받은 연락처로 요청하시면 지체 없이 처리합니다.</p>' +
-      '<h3>8. 안내 문구</h3>' +
+      '<h3>7. 안내 문구</h3>' +
       '<p>이 문서는 정식 오픈 전 운영을 위한 초안이며, 정식 운영 형태가 확정되면 관련 법령을 검토한 정식 처리방침으로 교체합니다.</p>' +
       '<div class="p-box">개인정보 관련 요청 · 문의: 상담 과정에서 안내받은 대표 연락처로 접수해 주세요. (정식 오픈 시 게시)</div>' +
       '<button type="button" class="btn btn-line" data-close-modal>닫기</button>';
@@ -377,14 +375,29 @@
   };
   var GF_CONSENT_VALUE = '동의합니다';
 
+  /* 화면에서는 '관심 과정'을 묻지 않습니다. 아이 나이로 교육과정을 자동 분류해
+     Google Forms의 필수 문항(관심 교육과정)에 그대로 전송합니다. */
+  var AGE_TO_PROGRAM = {
+    '4세': '4세 (체험 후 입회 검토)',
+    '5세': '5~7세 (40분)', '6세': '5~7세 (40분)', '7세': '5~7세 (40분)',
+    '초1': '초1~2 (50분)', '초2': '초1~2 (50분)',
+    '초3': '초3~4 (50분)', '초4': '초3~4 (50분)',
+    '초5': '초5~6 (60분)', '초6': '초5~6 (60분)'
+  };
+  /* ?program=·data-program= 으로 넘어오는 교육과정 이름을 아이 나이로 되돌립니다.
+     4세는 교육과정과 나이가 1:1이라 바로 선택할 수 있습니다. */
+  var PROGRAM_TO_AGE = {
+    'age4': '4세',
+    '4세 (체험 후 입회 검토)': '4세'
+  };
+  function programForAge(age) { return AGE_TO_PROGRAM[age] || ''; }
+
   var form = $('#inquiryForm'), receipt = $('#receipt'), formAlert = $('#formAlert');
   var btnSubmit = $('#btnSubmit'), btnNew = $('#btnNewInquiry');
   var fName = $('#f-name'), fPhone = $('#f-phone'), fAge = $('#f-age'),
-      fRegion = $('#f-region'), fProgram = $('#f-program'), fTime = $('#f-time'),
-      fMessage = $('#f-message'), fPrivacy = $('#f-privacy'), fMarketing = $('#f-marketing');
+      fRegion = $('#f-region'), fMessage = $('#f-message'), fPrivacy = $('#f-privacy');
   var submitting = false;
   var formSource = 'CONTACT · 상담 신청 폼';
-  var formProgram = '';
 
   function phoneDigits(v) { return String(v || '').replace(/\D/g, ''); }
   if (fPhone) fPhone.addEventListener('input', function () {
@@ -440,7 +453,6 @@
     var region = fRegion.value.trim();
     if (region.length < 2) errors.region = '거주 지역을 입력해 주세요. 예: 천안 불당동, 아산 탕정';
     else if (region.length > 60) errors.region = '거주 지역은 60자 이내로 입력해 주세요.';
-    if (!fProgram.value) errors.program = '관심 과정을 선택해 주세요.';
     if (!fPrivacy.checked) errors.privacy_consent = '개인정보 수집·이용 동의는 필수입니다.';
     return errors;
   }
@@ -466,9 +478,8 @@
     var rows = [];
     if (data.guardian_name) rows.push(['보호자 성함', data.guardian_name]);
     if (data.child_age) rows.push(['아이 나이', data.child_age]);
-    if (data.program) rows.push(['관심 과정', data.program]);
     if (data.region) rows.push(['거주 지역', data.region]);
-    if (data.preferred_time) rows.push(['희망 시간', data.preferred_time]);
+    if (data.message) rows.push(['희망 시간 · 문의', data.message]);
     $('#receiptDetail').innerHTML = rows.map(function (r) {
       return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     }).join('');
@@ -488,14 +499,13 @@
   }
   if (btnNew) btnNew.addEventListener('click', function () {
     resetToForm(true);
-    if (formProgram) { setProgram(formProgram); formProgram = ''; }
     if (fName) fName.focus();
   });
-  function setProgram(p) {
-    if (!p || !fProgram) return false;
-    var opt = $$('#f-program option', fProgram).filter(function (o) { return o.value === p; })[0];
+  function setAge(age) {
+    if (!age || !fAge) return false;
+    var opt = $$('#f-age option', fAge).filter(function (o) { return o.value === age; })[0];
     if (!opt) return false;
-    fProgram.value = p;
+    fAge.value = age;
     return true;
   }
 
@@ -526,20 +536,17 @@
     }
 
     var digits = phoneDigits(fPhone.value);
-    var preferred = fTime ? fTime.value.trim() : '';
     var message = fMessage.value.trim();
-    if (preferred) message = (message ? message + '\n\n' : '') + '[희망 수업 시간] ' + preferred;
+    var program = programForAge(fAge.value);
 
     var payload = {
       guardian_name: fName.value.trim(),
       phone: fPhone.value.trim(),
       child_age: fAge.value,
       region: fRegion.value.trim(),
-      program: fProgram.value,
+      program: program,
       message: message,
       privacy_consent: fPrivacy.checked === true,
-      marketing_consent: fMarketing.checked === true,
-      preferred_time: preferred,
       source_page: formSource,
       source_path: location.pathname,
       utm_source: getUtm()
@@ -561,10 +568,10 @@
     params.set(GF_ENTRY.phone, payload.phone);
     params.set(GF_ENTRY.child_age, payload.child_age);
     params.set(GF_ENTRY.region, payload.region);
-    params.set(GF_ENTRY.program, payload.program);
+    if (payload.program) params.set(GF_ENTRY.program, payload.program);
     if (payload.message) params.set(GF_ENTRY.message, payload.message);
     params.set(GF_ENTRY.privacy_consent, GF_CONSENT_VALUE);
-    if (payload.marketing_consent) params.set(GF_ENTRY.marketing_consent, GF_CONSENT_VALUE);
+    // 마케팅 수신 동의는 폼에서 받지 않습니다(Google Forms에서도 선택 문항이라 비워 두어도 접수됩니다).
     params.set(GF_ENTRY.source, [payload.source_page, payload.source_path, payload.utm_source, location.href].join(' / ').slice(0, 500));
 
     submitting = true;
@@ -577,7 +584,7 @@
         var rec = {
           ts: Date.now(), phone: digits, program: payload.program, ref: ref,
           guardian_name: payload.guardian_name, child_age: payload.child_age,
-          region: payload.region, preferred_time: payload.preferred_time
+          region: payload.region, message: payload.message.slice(0, 120)
         };
         try { sessionStorage.setItem('av_last_submission', JSON.stringify(rec)); } catch (err) {}
         showReceipt(rec);
@@ -592,14 +599,14 @@
       });
   });
 
-  if (form) ['f-name', 'f-phone', 'f-age', 'f-region', 'f-program', 'f-message', 'f-privacy'].forEach(function (id) {
+  if (form) ['f-name', 'f-phone', 'f-age', 'f-region', 'f-message', 'f-privacy'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
     var ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
     el.addEventListener(ev, function () {
       var map = {
         'f-name': 'guardian_name', 'f-phone': 'phone', 'f-age': 'child_age',
-        'f-region': 'region', 'f-program': 'program', 'f-message': 'message',
+        'f-region': 'region', 'f-message': 'message',
         'f-privacy': 'privacy_consent'
       };
       var field = map[id];
@@ -673,9 +680,9 @@
     // 다른 페이지로 이동하는 링크는 폼 상태를 건드리지 않습니다.
     if (link && link.tagName === 'A' && (link.getAttribute('href') || '').charAt(0) !== '#') return;
     formSource = 'CTA · ' + cta.dataset.cta;
-    formProgram = cta.dataset.program || '';
-    if (formProgram) setProgram(formProgram);
     resetToForm(false);
+    var ctaAge = PROGRAM_TO_AGE[cta.dataset.program || ''];
+    if (ctaAge) setAge(ctaAge);
   });
 
   /* ------------------------------------------------------------ program deep links */
@@ -721,10 +728,7 @@
     if (!form) return;
     var params = new URLSearchParams(location.search || '');
     var program = params.get('program');
-    if (program) {
-      if (program === 'age4') program = '4세 (체험 후 입회 검토)';
-      if (setProgram(program)) formProgram = program;
-    }
+    if (program && PROGRAM_TO_AGE[program]) setAge(PROGRAM_TO_AGE[program]);
     var cta = params.get('cta');
     if (cta) formSource = 'CTA · ' + cta;
     if (params.get('focus') === 'tuition') {
