@@ -1698,3 +1698,104 @@ body.is-sub .site-head .wordmark .wm-en{color:var(--ink-50)}
   .foot-mark{width:36px;height:36px}
   .foot-wm-ko{margin-top:8px;font-size:.68rem;letter-spacing:.22em}
 }
+
+/* =========================================================================
+   v5 (2026-12-18) — 초상권 보호 원칙 · 학부모 아웃풋 3단계 · FAQ 1문항
+   ========================================================================= */
+
+/* ---- 공통: 푸터 초상권 원칙 한 줄 ---- */
+.foot-legal .foot-principle{
+  font-size:.76rem;line-height:1.8;color:rgba(247,244,237,.66);
+  letter-spacing:-.005em;
+}
+
+/* ---- 홈: 초상권 보호 원칙 밴드 (02 BRAND 아래) ---- */
+.sec-face{
+  background:var(--ink);color:var(--ivory);
+  padding:clamp(48px,6.4vw,84px) 0;
+}
+.face-grid{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(24px,4.4vw,64px);align-items:center;
+}
+.face-eyebrow{
+  display:block;font-family:var(--serif);font-size:.76rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sage);
+}
+.face-title{
+  margin-top:14px;font-family:var(--kr-serif);font-weight:300;
+  font-size:clamp(1.28rem,2.5vw,2rem);line-height:1.5;letter-spacing:-.035em;
+  color:var(--ivory);word-break:keep-all;
+}
+.face-lead{
+  margin-top:16px;font-size:.88rem;line-height:1.95;
+  color:rgba(247,244,237,.72);max-width:560px;word-break:keep-all;
+}
+.face-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.face-list li{
+  padding:14px 16px;border:1px solid var(--line-light);
+  background:rgba(247,244,237,.045);
+}
+.face-list b{display:block;font-size:.86rem;font-weight:500;color:var(--ivory);letter-spacing:-.01em}
+.face-list span{display:block;margin-top:4px;font-size:.76rem;line-height:1.75;color:rgba(247,244,237,.64)}
+
+/* ---- 철학: 약속 7번째 항목은 한 줄 전체 ---- */
+.promise-grid li.promise-wide{grid-column:1 / -1}
+
+/* ---- 작품: 갤러리 초상권 안내 박스 ---- */
+.face-note{
+  margin-top:clamp(26px,3.2vw,40px);
+  padding:clamp(18px,2.4vw,26px);
+  background:var(--sage-pale);border:1px solid rgba(78,91,74,.14);
+  display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:clamp(12px,2vw,24px);
+}
+.face-note-k{
+  font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sage-deep);line-height:1.7;
+}
+.face-note p{font-size:.88rem;line-height:1.9;color:#3B4638;word-break:keep-all}
+.face-note b{color:var(--ink);font-weight:600}
+
+/* ---- 기록: 학부모 아웃풋 3단계 ---- */
+.sec-output{background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.sec-output .sub-head p{word-break:keep-all}
+.output-steps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3vw,38px);
+  padding:0;list-style:none;
+}
+.output-step{
+  padding:clamp(20px,2.6vw,30px);
+  background:var(--ivory);border:1px solid var(--line-soft);
+  border-top:2px solid var(--sage-deep);
+  display:flex;flex-direction:column;
+}
+.os-no{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--terra-deep)}
+.os-when{
+  display:block;margin-top:12px;font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--sage-deep);
+}
+.output-step h3{
+  margin-top:6px;font-family:var(--kr-serif);font-size:clamp(1.06rem,1.5vw,1.26rem);
+  font-weight:400;letter-spacing:-.03em;line-height:1.45;color:var(--ink);
+}
+.output-step p{margin-top:10px;font-size:.84rem;line-height:1.85;color:var(--ink-70);word-break:keep-all}
+.output-note{
+  margin-top:clamp(18px,2.4vw,26px);padding:16px 18px;
+  background:var(--ink);color:rgba(247,244,237,.78);
+  font-size:.82rem;line-height:1.85;word-break:keep-all;
+}
+.output-note b{color:var(--ivory);font-weight:500}
+
+/* ---- 문의: 개인정보 안내 초상권 문구 ---- */
+.side-note b{color:var(--ink-70);font-weight:600}
+.side-note + .side-note{margin-top:-2px}
+
+@media (max-width:860px){
+  .face-grid{grid-template-columns:1fr}
+  .output-steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .face-note{grid-template-columns:1fr}
+  .sec-face{padding:44px 0}
+}
