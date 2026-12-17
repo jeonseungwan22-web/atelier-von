@@ -233,7 +233,6 @@ b,strong{font-weight:600}
 .site-head:not(.is-scrolled) .btn-head{border-color:rgba(247,244,237,.55);color:#FBF9F4}
 .site-head:not(.is-scrolled) .btn-head:hover{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
 .site-head:not(.is-scrolled) .menu-btn span{background:#FBF9F4}
-.wordmark.is-current .wm-en{border-bottom:1px solid currentColor;padding-bottom:3px}
 
 /* 서브 페이지: 항상 아이보리 바탕 + 검정 글자 */
 body.is-sub .site-head{
