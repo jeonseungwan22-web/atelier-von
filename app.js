@@ -692,6 +692,26 @@
     }, 0);
   });
 
+  /* ------------------------------------------------------------ same-page deep links
+     예: 교육과정 페이지에서 나이 카드(curriculum.html#stage-2)를 누를 때
+     같은 문서를 다시 불러오지 않고 부드럽게 이동합니다. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || href.indexOf('://') > -1) return;
+    var parts = href.split('#');
+    if (parts.length < 2 || !parts[1]) return;
+    var path = parts[0].split('?')[0];
+    var here = location.pathname.split('/').pop() || 'index.html';
+    if (path !== here) return;
+    var target = document.getElementById(parts[1]);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + parts[1]); } catch (err) {}
+  });
+
   /* ------------------------------------------------------------ init */
   if (grid) applyFilter('all');
 

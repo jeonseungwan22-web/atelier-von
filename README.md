@@ -187,6 +187,7 @@
 - 페이지마다 없는 요소를 참조하지 않도록 폼·갤러리·드로어 모듈에 가드를 넣고, 원페이지용 섹션 스크롤 감시(IntersectionObserver)를 제거했습니다. 폼의 `source_path`도 `#contact` 대신 실제 경로(`location.pathname`)를 기록합니다.
 - **Google Forms 연동 무변경**: `GF_FORM_ACTION`(`.../1FAIpQLSfjPV3b0ZUkRvvbjwA1HMftuoecEobtOAwZZwhPlWG8Qt9ciA/formResponse`)과 `GF_ENTRY` 10개 문항 ID를 그대로 두었고, **테스트 제출은 하지 않았습니다.**
 - CSS는 서브 페이지 헤더·상단 여백, EXPLORE 카드, `page-foot`, 수강료 강조 스타일만 추가하고 기존 규칙은 손대지 않았습니다.
+- 같은 페이지 안의 해시 링크(예: 교육과정 페이지의 `curriculum.html#stage-2`)는 문서를 다시 불러오지 않고 부드럽게 이동하도록 처리했습니다.
 
 ### 5. 유지 확인
 `천안 · 아산`, `정규 5세–초6`(주력 문구 0건), 히어로 배지 2개(`재료 준비 포함` 0건), 유료 체험수업 전제·교습비 금액 비공개, 04번 카드 시계 아이콘, 준비물 안내 3곳 문구(`04번 카드`·`MATERIAL LAB 도입문`·`FAQ 준비물이 필요한가요?`), 영상 2종, Google Forms ID — 모두 그대로입니다. 개편 전 `index.html`의 텍스트 토큰 2,595개를 새 10개 페이지와 대조해 **누락 0건**을 확인했습니다.
