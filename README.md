@@ -103,3 +103,27 @@
 - 첫 화면 하단 `20초 브랜드 필름 전체 보기` → `#film` 섹션으로 이동하며 소리를 켜고 재생.
 - `#film` 섹션은 화면에 50% 이상 들어오면 자동으로 무음 재생되고, 캡션 바의 `소리 켜기` 버튼으로 소리를 켤 수 있습니다. `assets/brand-film-ko.vtt`(장면 설명 자막, 4개 장면)를 넣어 플레이어의 CC 버튼으로 켤 수 있습니다.
 - 영상은 모두 AI로 만든 예시 영상이며 실제 수업·작품이 아닙니다(첫 화면 스크린리더 설명문 + 필름 캡션에 표기).
+
+## 2026-12-17 · 모바일 첫 화면 멀티장면 영상(4장면 통합) — 위 개편에 덧붙임
+위 개편에서는 모바일(900px 미만) 첫 화면이 5초 세로 루프(`hero-loop.mp4`, 붓질 1장면)만 반복돼, 첫 영상만 계속 나온다는 지적이 있었습니다. 모바일도 여러 장면이 이어지도록 합본 루프를 새로 만들었습니다. 위 2026-12-17 기록은 그대로 두고 이 항목을 누적합니다.
+
+- 신규: `assets/hero-mobile-loop.mp4` — **720×1280 · 20.5초 · 무음 · H.264 · 3.2MB · faststart**. 모바일(900px 미만) 첫 화면 배경이 이 파일로 바뀌었습니다(`app.js`의 `HERO_MEDIA.tall`, `index.html` `<source>` 기본값).
+- 구성 순서(각 장면 0.5초 디졸브로 연결): ① 5초 세로 히어로 루프(아이가 붓으로 수채 그림 그리기, 5.0초) → ② 브랜드 필름 0–5초(팔레트에서 색 고르기) → ③ 필름 5–10초(붓질로 색 펼치기) → ④ 필름 10–15.2초(점토 주무르기) → ⑤ 필름 15.6–17.9초(완성한 그림 들어 올리기, 엔드카드 워드마크 앞에서 끝).
+- 필름 장면은 1280×720 원본을 404×718 중앙 크롭 후 720×1280으로 란초스 스케일해 세로 화면을 꽉 채웠습니다(레터박스·검은 여백 없음).
+- 재생성 명령(원본만 있으면 언제든 같은 결과):
+  ```
+  ffmpeg -y -i assets/hero-loop.mp4 -i assets/brand-film-20s.mp4 -filter_complex "\
+  [0:v]trim=0:5,setpts=PTS-STARTPTS,fps=24,scale=720:1280:flags=lanczos,setsar=1,format=yuv420p[v0];\
+  [1:v]trim=0:5,setpts=PTS-STARTPTS,fps=24,crop=404:718:438:1,scale=720:1280:flags=lanczos,setsar=1,format=yuv420p[v1];\
+  [1:v]trim=5:10,setpts=PTS-STARTPTS,fps=24,crop=404:718:438:1,scale=720:1280:flags=lanczos,setsar=1,format=yuv420p[v2];\
+  [1:v]trim=10:15.2,setpts=PTS-STARTPTS,fps=24,crop=404:718:438:1,scale=720:1280:flags=lanczos,setsar=1,format=yuv420p[v3];\
+  [1:v]trim=15.6:17.9,setpts=PTS-STARTPTS,fps=24,crop=404:718:438:1,scale=720:1280:flags=lanczos,setsar=1,format=yuv420p[v4];\
+  [v0][v1]xfade=transition=fade:duration=0.5:offset=4.5[x1];\
+  [x1][v2]xfade=transition=fade:duration=0.5:offset=9.0[x2];\
+  [x2][v3]xfade=transition=fade:duration=0.5:offset=13.5[x3];\
+  [x3][v4]xfade=transition=fade:duration=0.5:offset=18.2[out]" \
+  -map "[out]" -an -c:v libx264 -profile:v high -level 4.0 -pix_fmt yuv420p -crf 24 -preset slow -r 24 -movflags +faststart assets/hero-mobile-loop.mp4
+  ```
+- 유지: 포스터 `assets/hero-studio.jpg`(첫 장면과 같은 붓 작업 사진), 다층 스크림·텍스트 섀도, 버튼 2종, `20초 브랜드 필름 전체 보기` → `#film`, `#film` 자동재생·소리 켜기·자막, `천안 · 아산`, `정규 5세–초6`, 유료 체험수업 문구, 04번 카드 시계 아이콘, Google Forms ID — 모두 변경 없음.
+- 기존 `assets/hero-loop.mp4`(720×1280 · 5초)는 삭제하지 않고 보관합니다(합본의 첫 장면 원본, 위 명령의 입력).
+

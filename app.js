@@ -46,7 +46,7 @@
   var heroWide = window.matchMedia('(min-width: 900px)');
   var HERO_MEDIA = {
     wide: { src: 'assets/hero-wide-loop.mp4', poster: 'assets/hero-wide-poster.jpg' },
-    tall: { src: 'assets/hero-loop.mp4', poster: 'assets/hero-studio.jpg' }
+    tall: { src: 'assets/hero-mobile-loop.mp4', poster: 'assets/hero-studio.jpg' }
   };
 
   function heroPlay() {
