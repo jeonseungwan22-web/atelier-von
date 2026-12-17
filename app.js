@@ -37,23 +37,62 @@
       mobileCta.setAttribute('aria-hidden', show ? 'false' : 'true');
     }
     parallax(y);
+    toggleHeroPlayback(y);
   }
 
-  /* ------------------------------------------------------------ hero parallax */
-  var heroImg = hero ? hero.querySelector('.hero-media img, .hero-media video') : null;
-  var heroVideo = hero ? hero.querySelector('.hero-media video') : null;
-  if (heroVideo && reduceMotion && typeof heroVideo.pause === 'function') {
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.pause();
+  /* ------------------------------------------------------------ hero film background */
+  var heroVideo = hero ? hero.querySelector('.hero-vd') : null;
+  var heroSource = heroVideo ? heroVideo.querySelector('source') : null;
+  var heroWide = window.matchMedia('(min-width: 900px)');
+  var HERO_MEDIA = {
+    wide: { src: 'assets/hero-wide-loop.mp4', poster: 'assets/hero-wide-poster.jpg' },
+    tall: { src: 'assets/hero-loop.mp4', poster: 'assets/hero-studio.jpg' }
+  };
+
+  function heroPlay() {
+    if (!heroVideo || reduceMotion) return;
+    var p = heroVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
   }
+
+  function heroSetSource() {
+    if (!heroVideo || !heroSource) return;
+    var pick = heroWide.matches ? HERO_MEDIA.wide : HERO_MEDIA.tall;
+    if (heroSource.getAttribute('src') === pick.src) { heroPlay(); return; }
+    heroSource.setAttribute('src', pick.src);
+    heroVideo.setAttribute('poster', pick.poster);
+    heroVideo.load();
+    heroPlay();
+  }
+
+  function toggleHeroPlayback(y) {
+    if (!heroVideo || reduceMotion) return;
+    var away = y > window.innerHeight * 1.15;
+    if (away && !heroVideo.paused) heroVideo.pause();
+    else if (!away && heroVideo.paused) heroPlay();
+  }
+
+  if (heroVideo) {
+    if (reduceMotion) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else {
+      heroSetSource();
+      heroVideo.addEventListener('stalled', function () { setTimeout(heroPlay, 600); });
+      var onBreak = function () { heroSetSource(); };
+      if (heroWide.addEventListener) heroWide.addEventListener('change', onBreak);
+      else if (heroWide.addListener) heroWide.addListener(onBreak);
+    }
+  }
+
   var pxTicking = false;
   function parallax(y) {
-    if (!heroImg || reduceMotion) return;
-    if (y > window.innerHeight * 1.1) return;
+    if (!hero || reduceMotion) return;
+    var shift = Math.min(y, window.innerHeight) * 0.06;
     if (pxTicking) return;
     pxTicking = true;
     window.requestAnimationFrame(function () {
-      heroImg.style.transform = 'scale(1.04) translate3d(0,' + (y * 0.055).toFixed(2) + 'px,0)';
+      hero.style.setProperty('--hero-shift', shift.toFixed(1) + 'px');
       pxTicking = false;
     });
   }
@@ -580,6 +619,52 @@
       }
       var errEl = $('[data-err="' + field + '"]', form);
       if (errEl) errEl.textContent = '';
+    });
+  });
+
+  /* ------------------------------------------------------------ brand film player */
+  var brandFilm = $('#brandFilm');
+  var filmSound = $('#filmSound');
+
+  function filmPlay() {
+    if (!brandFilm || reduceMotion) return;
+    var p = brandFilm.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  function filmSetSound(on) {
+    if (!brandFilm) return;
+    brandFilm.muted = !on;
+    if (filmSound) filmSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  if (brandFilm) {
+    // 화면에 들어오면 소리 없이 먼저 재생되어 '영상이 살아 있음'을 바로 보여 줍니다.
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var filmIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) filmPlay();
+          else if (!brandFilm.paused) brandFilm.pause();
+        });
+      }, { threshold: 0.5 });
+      filmIO.observe(brandFilm);
+    }
+
+    if (filmSound) {
+      filmSound.addEventListener('click', function () {
+        filmSetSound(brandFilm.muted);
+        if (!brandFilm.paused) filmPlay();
+      });
+    }
+  }
+
+  // 첫 화면의 '20초 브랜드 필름 전체 보기' → 필름 섹션으로 이동하며 소리를 켜고 재생
+  $$('[data-film-play]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (!brandFilm) return;
+      filmSetSound(true);
+      if (brandFilm.ended) { try { brandFilm.currentTime = 0; } catch (e) {} }
+      if (!('IntersectionObserver' in window)) setTimeout(filmPlay, 1400);
     });
   });
 
