@@ -1,5 +1,5 @@
 /* =========================================================================
-   THINK ART LAB (구 ATELIER VON) — v7 (2026-12-18 · 상담 자료 counsel.html 추가) · v4 2026-12-17 · v3 2026-12-17
+   THINK ART LAB (구 ATELIER VON) — v8 (2026-12-21 · 6개월 성장 리포트 샘플 report-sample.html 추가) · v7 2026-12-18 · v4 2026-12-17 · v3 2026-12-17
    Premium visual UX · Editorial layout · Warm Ivory / Charcoal / Sage / Terracotta
    ========================================================================= */
 
@@ -1800,3 +1800,21 @@ body.is-sub .site-head .wordmark .wm-en{color:var(--ink-50)}
   .face-note{grid-template-columns:1fr}
   .sec-face{padding:44px 0}
 }
+
+
+/* =========================================================================
+   v8 (2026-12-21) 생각미술연구소 — 6개월 성장 리포트 샘플(report-sample.html) 연결
+   ※ v1~v7 규칙은 지우지 않고 아래 v8 규칙을 덧붙여 누적합니다.
+   ========================================================================= */
+
+/* ---- 기록: 아웃풋 3단계 카드 안의 샘플 리포트 링크 ---- */
+.os-link{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  margin-top:16px;padding:10px 0;min-height:44px;
+  font-size:.8rem;letter-spacing:.01em;color:var(--terra-deep);
+  border-bottom:1px solid rgba(201,130,104,.4);
+  transition:color .3s,border-color .3s;
+}
+.os-link span{display:inline-block;transition:transform .35s var(--ease)}
+.os-link:hover{color:var(--ink);border-color:var(--ink)}
+.os-link:hover span{transform:translateX(4px)}

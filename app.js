@@ -1,5 +1,5 @@
 /* =========================================================================
-   THINK ART LAB (구 ATELIER VON) — interactions (v7 · 2026-12-18 상담 자료 counsel.html 추가)
+   THINK ART LAB (구 ATELIER VON) — interactions (v8 · 2026-12-21 6개월 성장 리포트 샘플 report-sample.html 추가)
    - header state, mobile CTA, back-to-top
    - hero film with poster-first fallback, mobile drawer (scroll lock / Esc / scrim / focus trap)
    - scroll reveal, FAQ, curriculum stage jump

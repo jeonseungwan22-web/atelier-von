@@ -1,5 +1,5 @@
 /* =========================================================================
-   THINK ART LAB — counsel.css (v7 · 2026-12-18)
+   THINK ART LAB — counsel.css (v8 · 2026-12-21 · 아웃풋 3단계 카드에 샘플 리포트 링크 추가)
    체험수업 후 학부모 상담·등록 안내 (counsel.html)
    - 1단계: 오늘 관찰·프로필 체크 (localStorage 저장)
    - 2단계: 맞춤 리뷰·정규 등록 안내 슬라이드 덱 (전체 화면 프레젠테이션)
@@ -322,3 +322,15 @@ body.deck-open{overflow:hidden !important}
   .deck-track{transition:none}
   .deck-progress i{transition:none}
 }
+
+
+/* ── v8 (2026-12-21) · 아웃풋 3단계 L2 카드의 6개월 성장 리포트 샘플 링크 ── */
+.out-link{
+  display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 0;
+  font-size:.78rem;letter-spacing:.01em;color:var(--gold);
+  border-bottom:1px solid rgba(201,162,75,.45);
+  transition:color .3s,border-color .3s;
+}
+.out-link span{display:inline-block;transition:transform .35s var(--ease)}
+.out-link:hover{color:var(--ink);border-color:var(--ink)}
+.out-link:hover span{transform:translateX(3px)}
