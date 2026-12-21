@@ -13,11 +13,13 @@
 <meta property="og:title" content="서아의 여섯 달, 이렇게 자랐어요 — 6개월 성장 리포트 (가상 샘플)">
 <meta property="og:description" content="가상의 샘플입니다. 아이마다 표현하는 속도와 방식은 다릅니다. 점수·등급 없이 1개월차와 6개월차 작품, 24회 수업에서 관찰한 모습을 담은 6개월 성장 리포트 샘플을 보여 드립니다.">
 <meta property="og:url" content="https://jeonseungwan22-web.github.io/atelier-von/report-sample.html">
-<meta property="og:image" content="https://jeonseungwan22-web.github.io/atelier-von/assets/report-after.jpg">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="6개월차 예시 작품 — 가족과 집, 고양이, 나무를 그린 아이 그림">
+<meta property="og:image" content="https://jeonseungwan22-web.github.io/atelier-von/assets/og-report-sample.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="가상 샘플 표시가 있는 6개월 성장 리포트 공유 이미지 — 6개월차 AI 예시 작품">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서아의 여섯 달, 이렇게 자랐어요 — 6개월 성장 리포트 (가상 샘플)">
+<meta name="twitter:description" content="가상의 샘플입니다. 점수·등급 없이 1개월차와 6개월차 작품, 24회 수업에서 관찰한 모습을 담은 6개월 성장 리포트 샘플입니다.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,13 +27,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261221v9">
+<link rel="stylesheet" href="styles.css?v=20261221v10">
 <style>
 /* =========================================================================
-   6개월 성장 리포트 샘플 (report-sample.html) — v9 · 2026-12-21
-   v9 반영: 관찰 중심 문구·현장 일화·카피 다이어트·상담 CTA 보강,
-   '나란히 비교' 기본 노출 + 화면·인쇄 단일 DOM(이중 관리 제거),
-   초상권·개인정보 운영 기준(보관·파기·동의 철회·열람 통제) 안내.
+   6개월 성장 리포트 샘플 (report-sample.html) — v10 · 2026-12-21
+   v10 반영: CTA 4개 내외로 위계 압축(상단 텍스트 링크·중간 다크 밴드·하단 신규 CTA 통합·모바일 고정),
+   유료 체험 고지 2곳 집중, 운영 기준 SLA를 원칙·절차 중심으로 완화(처리방침 모달 연결, 접수 채널 보강),
+   3D 전시 일정(2027.06→07)·체험비 안내 시점·체험 후 소식 문구 정합성, 안심 카피·초등 학년 안내 박스·
+   교사 노트(망설임 장면·관찰 문장·서명) 다듬기, 작품 모서리 'AI 예시' 칩·OG/인쇄 '가상 샘플' 마감.
    THINK ART LAB · 디자인 토큰·헤더/푸터는 styles.css 공통 규칙을 그대로 씁니다.
    ========================================================================= */
 .page-report{background:var(--ivory)}
@@ -50,11 +53,13 @@
 .rp-zero-num{font-family:var(--serif);font-style:italic;font-size:clamp(2.6rem,5vw,3.4rem);line-height:.9;color:var(--ivory)}
 .rp-zero-t{font-size:.82rem;line-height:1.7}
 .rp-zero-t b{display:block;font-size:1rem;color:var(--ivory);font-weight:500;letter-spacing:.02em}
-.rp-cta-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(18px,2.4vw,26px);padding:16px 18px;background:var(--paper);border:1px solid var(--line-soft);border-left:3px solid var(--sage-deep)}
-.rp-cta-top p{flex:1 1 240px;font-size:.84rem;line-height:1.7;color:var(--ink-70)}
-.rp-cta-top p b{display:block;margin-bottom:2px;font-size:.94rem;font-weight:600;color:var(--ink)}
-.rp-cta-top .btn{min-height:46px}
-.rp-cta-small{display:block;flex-basis:100%;font-size:.72rem;line-height:1.65;color:var(--ink-50)}
+.rp-head-link{margin-top:clamp(16px,2.2vw,24px);font-size:.86rem;line-height:1.7}
+.rp-head-link a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+.rp-head-link a:hover{color:var(--terra-deep);border-color:var(--terra-deep)}
+.rp-head-link .arr{font-family:var(--serif);color:var(--terra-deep)}
+.rp-grade-note{margin:0 0 clamp(14px,2vw,20px);padding:16px 18px;background:var(--paper);border:1px solid var(--line-soft);border-left:3px solid var(--sage-deep)}
+.rp-grade-k{display:block;font-size:.68rem;letter-spacing:.1em;color:var(--sage-deep);font-weight:600}
+.rp-grade-note p{margin-top:4px;font-size:.84rem;line-height:1.8;color:var(--ink-70)}
 
 /* ---- 관찰 중심 메시지 ---- */
 .rp-quote{margin:0;padding:clamp(22px,3.4vw,40px);background:var(--sage-pale);border:1px solid rgba(78,91,74,.12);position:relative}
@@ -81,6 +86,7 @@
 .rp-figure{margin:0;position:relative;background:var(--cream);border:1px solid var(--line-soft)}
 .rp-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .rp-tag{position:absolute;left:12px;top:12px;z-index:1;background:rgba(41,43,40,.86);color:var(--ivory);font-size:.68rem;letter-spacing:.06em;padding:6px 11px;border-radius:100px}
+.rp-ai-chip{position:absolute;right:12px;top:12px;z-index:1;background:rgba(41,43,40,.86);color:var(--ivory);font-size:.68rem;letter-spacing:.04em;padding:6px 11px;border-radius:100px}
 .rp-figure figcaption{padding:12px 14px;font-size:.74rem;line-height:1.6;color:var(--ink-50);background:var(--paper);border-top:1px solid var(--line-soft)}
 .rp-figure figcaption b{color:var(--ink);font-weight:500}
 .rp-pair-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -128,6 +134,7 @@
 .rp-note-k{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:14px}
 .rp-note p{font-family:var(--kr-serif);font-size:clamp(1.02rem,1.7vw,1.24rem);font-weight:400;line-height:1.95;letter-spacing:-.02em;color:#344031}
 .rp-note-sig{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(78,91,74,.16);font-size:.76rem;color:var(--sage-deep)}
+.rp-note-sig small{display:block;margin-top:2px;font-size:.66rem;letter-spacing:.02em;color:var(--ink-50)}
 .rp-note-ava{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage-deep);color:var(--ivory);font-family:var(--kr-serif);font-size:.9rem}
 .rp-tips-head{margin-top:clamp(38px,5vw,64px)}
 .rp-tips-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(18px,2.4vw,26px)}
@@ -175,12 +182,10 @@
 .rp-before-cta li{position:relative;padding-left:26px;font-size:.84rem;line-height:1.8;color:var(--ink-70);counter-increment:rpb}
 .rp-before-cta li::before{content:counter(rpb);position:absolute;left:0;top:.18em;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--sage-pale);color:var(--sage-deep);font-family:var(--serif);font-style:italic;font-size:.72rem;line-height:1}
 .rp-before-cta b{color:var(--ink);font-weight:600}
-.rp-cta-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,20px);margin-top:clamp(18px,2.4vw,26px)}
-.rp-cta-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(18px,2.4vw,26px);background:var(--paper);border:1px solid var(--line-soft)}
-.rp-cta-card--soft{background:var(--ivory)}
-.rp-cta-card p{flex:1 1 auto;font-size:.86rem;line-height:1.75;color:var(--ink-70);margin-bottom:8px}
-.rp-cta-card .btn{width:100%;justify-content:center}
-.rp-cta-card .rp-cta-k{margin-bottom:0}
+.rp-cta-final{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:clamp(18px,2.4vw,26px);padding:clamp(20px,2.6vw,30px);background:var(--paper);border:1px solid var(--line-soft);border-top:2px solid var(--terra)}
+.rp-cta-final p{font-size:.88rem;line-height:1.75;color:var(--ink-70);margin-bottom:8px}
+.rp-cta-final .btn{min-height:50px}
+.rp-cta-final .rp-cta-k{margin-bottom:0}
 .rp-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(22px,3vw,32px)}
 .rp-share{min-height:50px;padding:12px 6px;font-size:.86rem;color:var(--ink-70);border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
 .rp-share:hover{color:var(--ink);border-color:var(--ink)}
@@ -195,8 +200,11 @@
 .rp-privacy ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:14px}
 .rp-privacy li{font-size:.8rem;line-height:1.85;color:var(--ink-70)}
 .rp-privacy b{display:block;font-size:.68rem;letter-spacing:.1em;color:var(--terra-deep);font-weight:600;margin-bottom:3px}
+.rp-privacy-more{margin-top:14px}
+.rp-privacy-more .mini-link{margin-top:0}
 .rp-sample-note{margin-top:18px;font-size:.76rem;line-height:1.9;color:var(--ink-50)}
 .rp-sample-note b{color:var(--ink-70);font-weight:600;margin-right:6px}
+.rp-print-mark,.rp-print-foot{display:none}
 
 @media (max-width:900px){
   .rp-points-grid,.rp-journey{grid-template-columns:1fr}
@@ -214,7 +222,6 @@
   .rp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rp-out3{grid-template-columns:1fr}
   .rp-ribbon-badge{margin-left:0}
-  .rp-cta-duo{grid-template-columns:1fr}
   .rp-swap li{grid-template-columns:1fr;gap:4px}
   .rp-swap-ar{transform:rotate(90deg);justify-self:start}
   .rp-cta-band .btn{width:100%}
@@ -222,17 +229,24 @@
 @media (max-width:640px){
   .rp-actions{flex-direction:column;align-items:stretch}
   .rp-actions .btn{width:100%}
+  .rp-cta-final .btn{width:100%;justify-content:center}
   .rp-share{text-align:center}
 }
 
 /* ---- 인쇄 / PDF 저장 (화면과 같은 DOM을 그대로 인쇄 — 이중 관리 없음) ---- */
 @media print{
   .site-head,.drawer,.drawer-scrim,.m-cta,.to-top,.page-foot,.site-foot,.modal,.toast,.skip,
-  .rp-viewbar,.rp-actions,.rp-actions-note,.rp-share,.rp-ribbon-badge,.rp-cta-top,.rp-cta-band,.rp-cta-duo,.rp-before-cta{display:none!important}
+  .rp-viewbar,.rp-actions,.rp-actions-note,.rp-share,.rp-head-link,.rp-cta-band,.rp-cta-final,.rp-before-cta{display:none!important}
   body,.page-report{background:#fff}
+  body{padding-top:16px!important;padding-bottom:24px!important}
+  .rp-print-mark{display:block;position:fixed;top:0;right:0;left:0;text-align:right;font-size:7pt;letter-spacing:.02em;color:#555;padding:2px 12px;background:#fff;z-index:99}
+  .rp-print-foot{display:block;position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:7.5pt;line-height:1.5;color:#444;border-top:1px solid #ccc;padding:3px 12px;background:#fff;z-index:99}
+  .rp-ribbon-badge{display:inline-block!important}
   .page-head{padding-top:0}
   .page-report .sec{padding:12px 0}
-  .page-report .wrap{max-width:100%;padding:0}
+  .page-report .wrap{max-width:100%;padding:0 4mm}
+  .sub-head{break-inside:avoid;break-after:avoid}
+  .rp-consent-sec .consent{break-inside:avoid}
   .reveal{opacity:1!important;transform:none!important}
   .rp-compare-stage[data-view] .rp-pair{grid-template-columns:1fr auto 1fr!important;gap:12px!important}
   .rp-compare-stage[data-view] .rp-fig--before,
@@ -240,8 +254,9 @@
   .rp-compare-stage[data-view] .rp-pair-ar{display:block!important;transform:none!important}
   .rp-compare-stage[data-view] .rp-pair-notes{grid-template-columns:1fr 1fr!important}
   .rp-compare-stage[data-view] .rp-pair-notes > div{display:block!important}
-  .rp-figure,.rp-point,.rp-tip,.rp-note,.rp-journey li,.rp-quote,.rp-swap,.rp-privacy{break-inside:avoid;box-shadow:none}
+  .rp-figure,.rp-point,.rp-tip,.rp-note,.rp-journey li,.rp-quote,.rp-swap,.rp-privacy,.rp-grade-note{break-inside:avoid;box-shadow:none}
   .rp-tag{position:static;display:inline-block;margin-bottom:6px;background:#eee;color:#111}
+  .rp-ai-chip{background:#111!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rp-points-grid,.rp-tips-grid,.rp-journey,.rp-reassure-grid,.rp-pair-notes{grid-template-columns:1fr}
   .rp-points-grid,.rp-tips-grid,.rp-journey{gap:10px}
   .rp-zero{background:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -342,11 +357,7 @@
     <span class="rp-zero-t"><b>평가·등급 ZERO</b>점수도, 등급도, 또래 비교도 없습니다. 작품과 수업 중 관찰한 기록만 담았습니다.</span>
   </div>
 
-  <div class="rp-cta-top reveal">
-    <p><b>우리 아이의 6개월 기록이 궁금하신가요?</b>천안 · 아산 방문 수업은 체험수업과 상담으로 시작합니다.</p>
-    <a class="btn btn-dark" href="contact.html?cta=성장리포트샘플-상단">체험수업·상담 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-    <span class="rp-cta-small">체험수업은 유료(1회 체험비 별도)이며, 체험비·교습비는 상담 때 안내드립니다.</span>
-  </div>
+  <p class="rp-head-link reveal"><a href="contact.html?cta=성장리포트샘플-상단">우리 아이의 6개월 기록이 궁금하신가요? 체험수업·상담 안내 보기 <span class="arr" aria-hidden="true">→</span></a></p>
 </header>
 
 <!-- ============================ 관찰 중심 메시지 ============================ -->
@@ -362,7 +373,7 @@
         <h2 class="display-s" id="reassureHeading">사람을 그리는 방식은<br>아이마다 다릅니다</h2>
       </div>
       <div class="rp-reassure-body reveal" data-d="1">
-        <p>만 5–6세의 그림에는 아직 어른의 그림 같은 비율도, 원근도 없습니다. 얼굴이 동그라미이고 팔다리가 선 하나인 모습은 이 나이에 흔히 보이는 표현입니다. 아이마다 그림이 자라는 속도와 방식도 다릅니다.</p>
+        <p>같은 나이의 아이들도 사람을 그림으로 담는 방식은 서로 다릅니다. 얼굴을 동그라미로, 팔다리를 선 하나로 그리는 것도 서아가 사람을 표현하는 한 가지 방식입니다. 아이마다 그림이 자라는 속도와 방식도 다릅니다.</p>
         <p>생각미술연구소는 24회 수업 동안 <b>서아가 무엇을 보고, 어떤 재료를 골라, 어떤 장면을 만들었는지</b>를 기록했습니다. 그 기록을 작품과 함께 보여 드립니다.</p>
       </div>
     </div>
@@ -382,8 +393,13 @@
     <header class="sub-head reveal">
       <span class="eyebrow"><span class="no">01</span> 6개월 전과 지금</span>
       <h2 class="display-s" id="compareHeading">같은 ‘우리 가족’,<br>이렇게 달라졌어요</h2>
-      <p>1개월차와 6개월차 작품을 나란히 놓고 보실 수 있습니다. 두 작품 모두 같은 ‘우리 가족’을 주제로 그렸습니다. (만 6세 샘플 기준 · 초등 학년은 연령에 맞춘 주제와 50~60분 수업으로 구성됩니다.)</p>
+      <p>1개월차와 6개월차 작품을 나란히 놓고 보실 수 있습니다. 두 작품 모두 같은 ‘우리 가족’을 주제로 그렸습니다.</p>
     </header>
+
+    <div class="rp-grade-note reveal" role="note" aria-label="초등 학년 안내">
+      <span class="rp-grade-k">초등 학년 학부모님께</span>
+      <p>이 리포트는 만 6세 서아(가상 샘플)를 기준으로 한 예시입니다. 초등 학년은 구도·재료 선택·이야기 구성·프로젝트 창작을 중심으로 50~60분 수업을 진행합니다.</p>
+    </div>
 
     <div class="rp-compare-stage reveal" id="compareStage" data-view="both">
       <div class="rp-viewbar" role="group" aria-label="작품 보기 방식">
@@ -395,12 +411,14 @@
       <div class="rp-pair">
         <figure class="rp-figure rp-fig--before">
           <span class="rp-tag">2026.07 · 1개월차</span>
+          <span class="rp-ai-chip">AI 예시</span>
           <img src="assets/report-before.jpg" width="960" height="720" alt="1개월차 예시 작품 — 크레파스로 사람 셋과 오른쪽 위 해를 단순하게 그린 아이 그림" loading="eager" decoding="async">
           <figcaption><b>우리 가족</b> · 크레파스 3색 · 8절 도화지</figcaption>
         </figure>
         <span class="rp-pair-ar" aria-hidden="true">→</span>
         <figure class="rp-figure rp-fig--after">
           <span class="rp-tag">2026.12 · 6개월차</span>
+          <span class="rp-ai-chip">AI 예시</span>
           <img src="assets/report-after.jpg" width="960" height="720" alt="6개월차 예시 작품 — 가족 셋이 손을 잡고 집과 고양이, 나무, 꽃, 구름, 해를 그린 아이 그림" loading="eager" decoding="async">
           <figcaption><b>우리 동네 우리 가족</b> · 크레파스·마커·수채 · 8절 도화지</figcaption>
         </figure>
@@ -427,14 +445,14 @@
     </div>
 
     <aside class="rp-compare-note reveal">
-      <p><b>선생님이 발견한 변화 한 줄</b> 사람의 비율은 아직 어른의 그림과 다릅니다. 여섯 달 동안 달라진 것은 그림 안에 담기는 이야기의 폭입니다. 집과 고양이, 날씨까지 서아가 스스로 찾아 그려 넣었습니다.</p>
+      <p><b>선생님이 발견한 변화 한 줄</b> 여섯 달 사이 그림에 담기는 이야기의 폭이 넓어졌습니다. 집과 고양이, 날씨까지 서아가 스스로 찾아 그려 넣었습니다.</p>
     </aside>
 
     <div class="rp-cta-band reveal">
       <div>
         <span class="rp-cta-k">체험수업 · 상담 안내</span>
         <p>우리 아이도 6개월 뒤 어떤 그림을 그리게 될까요?</p>
-        <small>체험수업은 유료(1회 체험비 별도) · 체험비와 교습비는 상담 때 안내드립니다.</small>
+        <small>체험수업은 유료(1회 체험비 별도) · 체험비는 일정을 정할 때(예약 확정 전) 먼저, 정규 교습비는 등록 상담에서 안내드립니다.</small>
       </div>
       <a class="btn btn-ivory" href="contact.html?cta=성장리포트샘플-중간">체험수업·상담 문의하기 <span class="arr" aria-hidden="true">→</span></a>
     </div>
@@ -492,10 +510,10 @@
 
     <blockquote class="rp-note reveal">
       <span class="rp-note-k">관찰 노트 · 24회 수업 기록</span>
-      <p>처음에는 종이 한가운데에 사람을 세우는 것만으로 충분했어요. 다섯 달째 수업에서 집을 다 그리고 나서 “고양이는 집 밖에 사니까 밖에 있어야지.” 하며 고양이를 집 옆에 앉혔고, 사람 셋을 그린 뒤에는 “손 잡으면 안 돼?” 하며 손을 이어 그렸습니다. 마음에 들지 않는 곳은 “다시 그릴래” 하고 새 장을 꺼내기도 했습니다. 하고 싶은 이야기를 끝까지 그려 내는 시간이 길어지고 있습니다.</p>
+      <p>처음에는 종이 한가운데에 사람을 세우는 것만으로 충분했어요. 다섯 달째(19회차) 수업에서는 집을 다 그리고 나서 “고양이는 집 밖에 사니까 밖에 있어야지.” 하며 고양이를 집 옆에 앉혔고, 사람 셋을 그린 뒤에는 손을 잇는 선을 길게 그어 가족이 서로 손을 잡게 했습니다. 여섯 달째(22회차)에는 수채로 하늘을 칠하다 물이 번져 하늘이 회색빛이 되자 한참 말이 없었어요. 제가 새 종이를 꺼내 줄까 물었더니 “비 오는 날 하늘이다.” 하고 구름을 몇 개 더 그렸습니다. 집 지붕이 마음에 들지 않았는지 “다시 그릴래.” 하고 새 장을 꺼내기도 했습니다. 하고 싶은 이야기를 끝까지 그려 내는 시간이 길어지고 있습니다.</p>
       <div class="rp-note-sig">
         <span class="rp-note-ava" aria-hidden="true">선</span>
-        <span>담당 선생님 · 생각미술연구소 THINK ART LAB</span>
+        <span>담당 교사 · 선(이니셜) · 생각미술연구소 THINK ART LAB<br><small>24회 수업 기록 · 2026.12 작성</small></span>
       </div>
     </blockquote>
 
@@ -553,9 +571,9 @@
       </li>
       <li class="reveal is-now" data-d="2">
         <span class="rp-j-no">03</span>
-        <span class="rp-j-when">2027.12 · 48회 이후</span>
-        <h3>3D 온라인 전시장 + QR 초대</h3>
-        <p>1년 동안의 작품을 3D 온라인 전시장에 걸어, QR 초대장으로 가족과 함께 보실 수 있습니다.</p>
+        <span class="rp-j-when">2027.06 · 48회 마무리 → 2027.07 · 1년 작품 아카이브 및 3D 온라인 전시</span>
+        <h3>1년 작품 아카이브 · 3D 온라인 전시장 + QR 초대</h3>
+        <p>2027년 6월 48회 수업을 마무리하고, 1년 동안의 작품을 모아 7월에 3D 온라인 전시장을 열어 QR 초대장으로 가족과 함께 보실 수 있습니다.</p>
         <div class="rp-exhibit" aria-hidden="true">
           <span class="rp-ex-fr"><img src="assets/report-before.jpg" alt="" loading="lazy"></span>
           <span class="rp-ex-fr mid"><img src="assets/report-after.jpg" alt="" loading="lazy"></span>
@@ -571,29 +589,23 @@
     <ol class="rp-out3 reveal" aria-label="학부모님이 받는 기록 3단계">
       <li><span>01</span><b>수업 소감 3줄</b><em>매 수업 후</em></li>
       <li class="is-current"><span>02</span><b>6개월 성장 리포트</b><em>지금 보는 페이지</em></li>
-      <li><span>03</span><b>2027.12 3D 온라인 전시 + QR 초대</b><em>1년의 작품을 한자리에</em></li>
+      <li><span>03</span><b>2027.07 · 3D 온라인 전시 + QR 초대</b><em>1년의 작품을 한자리에</em></li>
     </ol>
 
     <div class="rp-before-cta reveal">
       <span class="rp-cta-k">상담 전에 확인해 주세요</span>
       <ol>
-        <li><b>체험수업은 유료입니다.</b> 1회 체험비가 별도이며, 일정을 조율할 때 금액을 함께 안내드립니다.</li>
-        <li><b>체험비는</b> 체험수업 일정이 확정된 뒤, 수업 전까지 안내드린 방법으로 납부합니다.</li>
-        <li><b>진행 순서는</b> 체험수업(아이 연령에 맞춘 40~60분) → 같은 날 또는 다음 날 ‘수업 소감 3줄’ 안내 → 상담 → 등록 결정 순입니다. 교습비는 상담 자리에서 안내드립니다.</li>
+        <li><b>체험수업은 유료입니다.</b> 1회 체험비가 별도이며, 일정을 정할 때(예약 확정 전) 먼저 안내드립니다.</li>
+        <li><b>체험비는</b> 일정을 정한 뒤 수업 전까지 안내드린 방법으로 납부합니다.</li>
+        <li><b>진행 순서는</b> 체험수업(아이 연령에 맞춘 40~60분) → 같은 날 또는 다음 날 ‘수업 소감 3줄’ 안내 → 상담 → 등록 결정 순입니다. 정규 교습비는 체험 뒤 등록 상담에서 안내드립니다.</li>
       </ol>
     </div>
 
-    <div class="rp-cta-duo reveal">
-      <div class="rp-cta-card">
-        <span class="rp-cta-k">처음 문의하시는 학부모님</span>
-        <p>체험수업과 상담을 신청해 보세요.</p>
-        <a class="btn btn-dark" href="contact.html?cta=성장리포트샘플-신규">체험수업·상담 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-      <div class="rp-cta-card rp-cta-card--soft">
-        <span class="rp-cta-k">수업 중인 학부모님</span>
-        <p>다음 6개월 과정을 상담해 보세요.</p>
-        <a class="btn btn-line" href="contact.html?cta=성장리포트샘플-기존">다음 6개월 수업 상담하기 <span class="arr" aria-hidden="true">→</span></a>
-      </div>
+    <!-- 실제 리포트 템플릿에서는 수업 중인 학부모님용 '다음 6개월 수업 상담하기' 카드를 함께 노출합니다. 공개 샘플에서는 숨겼습니다. -->
+    <div class="rp-cta-final reveal">
+      <span class="rp-cta-k">처음 문의하시는 학부모님</span>
+      <p>체험수업과 상담으로 우리 아이의 첫 수업을 시작해 보세요.</p>
+      <a class="btn btn-dark" href="contact.html?cta=성장리포트샘플-신규">체험수업·상담 문의하기 <span class="arr" aria-hidden="true">→</span></a>
     </div>
 
     <div class="rp-actions reveal">
@@ -622,23 +634,20 @@
     <div class="rp-privacy reveal">
       <h3 class="rp-privacy-h">기록을 다루는 운영 기준</h3>
       <ul>
-        <li><b>보관</b>작품 사진 원본은 퇴회 후 6개월, AI 보정물·작품 사본은 퇴회 후 1년, 관찰 스토리 원문(리포트)은 3년 동안 보관한 뒤 파기합니다. 교사 음성 메모는 텍스트로 옮긴 뒤 7일 이내에 삭제합니다.</li>
-        <li><b>파기</b>정해진 기간이 지나면 원본과 휴지통, 백업 파일까지 함께 삭제하고, 매달 파기 일지를 남깁니다.</li>
-        <li><b>동의 철회</b>보호자님은 언제든지 동의를 철회하실 수 있습니다. 요청하시면 7일 안에 삭제·정정하고 결과를 알려드리며, 홈페이지·전시 게시도 바로 내립니다. 수업 기록 보관 동의와 홈페이지·전시 게시 동의는 따로 받습니다.</li>
-        <li><b>실제 리포트 열람</b>실제 성장 리포트는 추측할 수 없는 개인 링크로 보내고, 정해진 기간이 지나면 만료됩니다. 검색엔진에 노출되지 않도록 설정하며, 이 페이지는 제작 방식을 설명하기 위한 공개 샘플입니다.</li>
+        <li><b>보관과 파기</b>기록과 작품 사진은 정해진 보관 기간 동안 보관하며, 보관 기간이 지난 자료는 내부 파기 절차에 따라 순차 삭제합니다.</li>
+        <li><b>동의 철회·정정</b>보호자님은 언제든지 동의를 철회하실 수 있습니다. 철회·정정 요청은 확인 후 지체 없이 처리하고 결과를 안내드립니다. 수업 기록 보관 동의와 홈페이지·전시 게시 동의는 따로 받습니다.</li>
+        <li><b>열람</b>실제 성장 리포트는 보호자님께 개별적으로 제공하며, 정해진 열람 기간과 접근 권한에 따라 관리하고 기간이 끝나면 접근을 차단합니다.</li>
+        <li><b>접수 채널</b>열람·정정·동의 철회 요청은 상담 과정에서 안내받은 대표 연락처 또는 홈페이지 문의 페이지(contact.html)로 접수해 주세요. 정식 오픈 후 전용 접수 채널을 안내드립니다.</li>
       </ul>
+      <p class="rp-privacy-more"><button class="mini-link" type="button" data-policy="privacy">개인정보 처리방침에서 세부 기준 보기</button></p>
     </div>
 
-    <p class="rp-sample-note reveal"><b>샘플 안내</b>김서아 어린이는 가상의 원생이며, 이 페이지의 작품 이미지는 AI로 만든 예시 이미지입니다. 실제 성장 리포트는 등록 후 보호자님의 동의와 사전 안내를 거쳐 아이의 실제 작품과 관찰 기록으로 만들어 드립니다. 생각미술연구소는 아이를 점수나 등급으로 평가하거나 또래와 비교하지 않습니다. 유아(만 3세~취학 전)의 경우 학원법 제12조의2에 따라 입회 전 모집·배정 목적의 시험·평가는 하지 않으며, 등록 후 보호자님의 사전 동의하에 관찰·면담으로만 기록합니다.</p>
+    <p class="rp-sample-note reveal"><b>샘플 안내</b>김서아 어린이는 가상의 원생이며, 이 페이지의 작품 이미지는 AI로 만든 예시 이미지입니다. 실제 성장 리포트는 등록 후 보호자님의 사전 동의를 받아 아이의 실제 작품과 관찰 기록으로 만들어 드립니다. 생각미술연구소는 아이를 점수나 등급으로 평가하거나 또래와 비교하지 않습니다. 유아(만 3세~취학 전)의 경우 학원법에 따라 입회 전 모집·배정 목적의 시험·평가는 하지 않으며, 체험수업 뒤에는 오늘 수업에서 있었던 일을 짧게 전해 드립니다.</p>
   </div>
 </section>
 
 <section class="page-foot">
   <div class="wrap">
-    <div class="pf-cta">
-      <p class="pf-lead">우리 아이의 6개월은 어떻게 자라고 있을까요? 생각미술연구소가 곁에서 관찰하고 기록해 드립니다.</p>
-      <a class="btn btn-dark" href="contact.html?cta=성장리포트샘플-하단">체험수업 문의하기 <span class="arr" aria-hidden="true">→</span></a>
-    </div>
     <nav class="pf-nav" aria-label="페이지 이동">
       <a class="pf-step pf-step--prev" href="notes.html">
         <span class="pf-k"><span aria-hidden="true">←</span> 이전</span>
@@ -697,7 +706,7 @@
   </div>
 </footer>
 
-<a class="m-cta" id="mobileCta" href="contact.html?cta=성장리포트샘플-모바일" data-cta="모바일 하단 고정 버튼">유료 체험수업 문의하기 <span aria-hidden="true">→</span></a>
+<a class="m-cta" id="mobileCta" href="contact.html?cta=성장리포트샘플-모바일" data-cta="모바일 하단 고정 버튼">체험수업 문의하기 <span aria-hidden="true">→</span></a>
 
 <button class="to-top" id="toTop" type="button" aria-label="페이지 맨 위로 이동">
   <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -714,7 +723,11 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261221v9" defer></script>
+<!-- 인쇄/PDF 전용 표시 — 화면에서는 숨김 -->
+<div class="rp-print-mark" aria-hidden="true">가상 샘플 · 실제 원생 기록 아님 · AI 예시 이미지 — 생각미술연구소</div>
+<div class="rp-print-foot" aria-hidden="true">문의 · 체험수업 상담: jeonseungwan22-web.github.io/atelier-von/contact.html · 천안 · 아산 · 정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</div>
+
+<script src="app.js?v=20261221v10" defer></script>
 <script>
 (function () {
   'use strict';
