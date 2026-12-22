@@ -676,7 +676,7 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
 ### 2. `exhibition-sample.html` v12 — 서사·모바일·공유·인쇄 보강
 3사 자문 핵심(v11 점수: Claude 7.3 · ChatGPT 8.2 · Gemini 8.3) — "장치는 훌륭한데 이야기와 루프가 덜 닫힘" — 에 맞춰 8각 3D 전시실 구조는 유지하고 다음을 보강했습니다.
 - **전시 서문**(`.ex-preface`): "1년 동안 서아는 매주 한 장씩 그렸어요. 그중에서 서아가 직접 여덟 점을 골랐습니다. 천천히 걸어 보세요." 메타 칩 `48회 수업 중 서아가 고른 8점`, 섹션 설명도 '서아가 직접 고른 여덟 점'.
-- **3D / 2D 간단히 보기 모드**(`.ex-modebar`·`#exViewer[data-mode]`): 같은 DOM·`WORKS` 데이터로 3D 원통형 ↔ 2D 평면 감상 전환. 모바일(≤640px)과 `prefers-reduced-motion`에서는 **2D로 시작**. 2D에서는 활성 작품만 크게(최대 460px) 표시, 바닥·천장·미니맵·화살표·카운터 숨김. 상단 보기 버튼 `aria-pressed`.
+- **3D / 2D 간단히 보기 모드**(`.ex-modebar`·`#exViewer[data-mode]`): 같은 DOM·`WORKS` 데이터로 3D 원통형 ↔ 2D 평면 감상 전환. 모바일(≤640px)과 `prefers-reduced-motion`에서는 **2D로 시작**. 2D에서는 활성 작품만 크게(최대 460px) 표시, 바닥·천장·미니맵·카운터 숨김(좌우 화살표는 유지). 상단 보기 버튼 `aria-pressed`.
 - **처음의 그림과 마지막 그림 엔딩**(`#exEnding`): 01 우리 가족(2026.07) ↔ 08 보라 꽃과 웃는 얼굴(2027.06) 나란히 + 1년 서사 문단(실력 비교·발달 판정 아님) + `처음부터 다시 보기`(`#exReplay`) + `가족 방명록에 한 줄 남기기` 링크.
 - **05번 작품 도슨트 → 6개월 성장 리포트 연결**: `report-sample.html#compare` 딥링크(`ex-dm-link`).
 - **도슨트 목록**: 현재 작품 카드로 `scrollIntoView({inline:'center', block:'nearest'})`(모션 감소 시 auto), 현재 작품 바 `aria-live="polite"`에 `aria-atomic="true"`.
