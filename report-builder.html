@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261222v14">
+<link rel="stylesheet" href="styles.css?v=20261223v15">
 <style>
 /* =========================================================================
    생각미술연구소 — 제작 도구 UI (report-builder.html / exhibition-builder.html 공통)
@@ -138,7 +138,8 @@ body.bd{background:var(--ivory)}
     <span class="bd-tag">교사·원장용 제작 도구</span>
     <nav class="bd-top-links" aria-label="관련 링크">
       <a href="report-sample.html">샘플 리포트 보기</a>
-      <a href="exhibition-builder.html">3D 전시장 생성기</a>
+      <a href="exhibition-builder.html?v=20261223v15">3D 전시장 생성기</a>
+      <a href="ai-pipeline.html?v=20261223v15">AI 보조 파이프라인</a>
       <a href="notes.html">기록 안내</a>
     </nav>
   </div>
@@ -1255,6 +1256,7 @@ b,strong{font-weight:600}
   var PAGE_CSS = $('#tplPageCss').textContent;
   var RUNTIME = $('#tplRuntime').textContent;
   var MAX_WORKS = 8, MAX_SIDE = 1200, JPEG_Q = 0.8;
+  var pendingWorks = [], HANDOFF_KEY = 'tal-pipeline-handoff-report-v15';
   var BAD_WORDS = ['점수', '등급', '우수', '상위', '하위', '뒤처', '부족', '1등', '일등', '꼴찌', '영재', '천재', '정상', '지연', '판정', '서열', '또래보다', '최고', '최하', '제일 잘'];
 
   var state = {
@@ -1490,7 +1492,8 @@ b,strong{font-weight:600}
     list.forEach(function (f) {
       chain = chain.then(function () {
         return processImage(f).then(function (res) {
-          state.works.push({ img: res.dataUrl, w: res.w, h: res.h, kb: res.kb, title: '', material: '', note: '' });
+          var pw = pendingWorks.shift() || null;
+          state.works.push({ img: res.dataUrl, w: res.w, h: res.h, kb: res.kb, title: pw ? (pw.title || '') : '', material: pw ? (pw.material || '') : '', note: pw ? (pw.note || '') : '' });
           renderWorks(); applyRender(); updateMsg();
         }, function () { msg('사진을 읽지 못했습니다: ' + f.name, 'err'); });
       });
@@ -1544,12 +1547,62 @@ b,strong{font-weight:600}
     }, 250);
   });
 
+  /* ---------- AI 보조 파이프라인에서 넘어온 데이터 불러오기 (v15) ---------- */
+  function syncFormFromState() {
+    $$('[data-k]').forEach(function (el) {
+      var k = el.getAttribute('data-k'), v = state[k];
+      if (el.tagName === 'SELECT') {
+        var has = Array.prototype.some.call(el.options, function (o) { return o.value === v || o.text === v; });
+        if (!has && v) { var op = document.createElement('option'); op.textContent = v; op.value = v; el.appendChild(op); }
+        el.value = v;
+      } else { el.value = (v == null ? '' : v); }
+    });
+    $$('[data-obs-k]').forEach(function (el) {
+      var i = parseInt(el.closest('[data-obs]').getAttribute('data-obs'), 10);
+      el.value = (state.observations[i] && state.observations[i][el.getAttribute('data-obs-k')]) || '';
+    });
+  }
+  function applyImportData(payload) {
+    ['childName', 'age', 'periodStart', 'periodEnd', 'teacherName', 'writtenMonth', 'summary', 'nextExpectation', 'teacherNote'].forEach(function (k) {
+      if (payload[k] !== undefined && payload[k] !== null && String(payload[k]).trim() !== '') state[k] = payload[k];
+    });
+    if (parseInt(payload.sessions, 10) > 0) state.sessions = parseInt(payload.sessions, 10);
+    if (Array.isArray(payload.observations)) {
+      for (var i = 0; i < 3; i++) {
+        var o = payload.observations[i] || {};
+        state.observations[i] = { title: o.title || '', body: o.body || '', evidence: o.evidence || '' };
+      }
+    }
+    if (Array.isArray(payload.works)) {
+      payload.works.forEach(function (w) {
+        if (!w) return;
+        if (w.img && state.works.length < MAX_WORKS) {
+          state.works.push({ img: w.img, w: w.w || 0, h: w.h || 0, kb: w.kb || 0, title: w.title || '', material: w.material || '', note: w.note || '' });
+        } else if (state.works.length + pendingWorks.length < MAX_WORKS) {
+          pendingWorks.push({ title: w.title || '', material: w.material || '', note: w.note || '' });
+        }
+      });
+    }
+    syncFormFromState(); renderWorks(); applyRender(); updateLint(); updateMsg();
+    var note = 'AI 파이프라인 데이터를 불러왔어요 — 기본 정보·성장 요약·관찰·작품 메모가 채워졌습니다.';
+    if (pendingWorks.length) note += ' 사진 ' + pendingWorks.length + '장을 추가하면 파이프라인의 작품 제목·재료·메모가 순서대로 붙습니다.';
+    msg(note, 'ok');
+  }
+
   /* ---------- 시작 ---------- */
   renderWorks();
   updateLint();
   updateMsg();
   frame.srcdoc = buildHtml(state);
-  window.__builder = { state: state, buildHtml: buildHtml, lintHits: lintHits, validate: validate };
+  window.__builder = { state: state, buildHtml: buildHtml, lintHits: lintHits, validate: validate, applyImportData: applyImportData, pendingWorks: pendingWorks };
+  if (/[?&]import=report\b/.test(location.search)) {
+    try {
+      var rawImp = localStorage.getItem(HANDOFF_KEY);
+      if (rawImp) { applyImportData(JSON.parse(rawImp)); localStorage.removeItem(HANDOFF_KEY); }
+      else msg('넘어온 AI 파이프라인 데이터가 없습니다. ai-pipeline.html에서 ‘성장 리포트 생성기로 보내기’를 다시 눌러 주세요.', 'err');
+    } catch (errImp) { msg('파이프라인 데이터를 읽지 못했습니다: ' + errImp.message, 'err'); }
+    try { history.replaceState(null, '', location.pathname + '?v=20261223v15'); } catch (errHist) {}
+  }
 })();
 </script>
 </body>

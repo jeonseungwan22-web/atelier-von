@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 보조 수업 처리 파이프라인 | 생각미술연구소 THINK ART LAB</title>
+<meta name="description" content="생각미술연구소 교사용 AI 보조 수업 처리 파이프라인. 수업 후 관찰 메모와 주제 키워드, 작품 사진(선택)을 넣으면 수업 소감 3줄·6개월 성장 리포트 데이터·3D 전시장 도슨트 데이터 초안을 만들어 교사가 검수합니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261223v15">
+<style>
+/* =========================================================================
+   생각미술연구소 — 제작 도구 UI (report-builder.html / exhibition-builder.html 공통)
+   ========================================================================= */
+body.bd{background:var(--ivory)}
+.bd-skip{position:absolute;left:16px;top:-70px;z-index:200;background:var(--ink);color:var(--ivory);padding:12px 20px;border-radius:2px;font-size:.86rem}
+.bd-skip:focus{top:14px}
+.bd-top{position:sticky;top:0;z-index:60;background:rgba(247,244,237,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.bd-top-in{max-width:1360px;margin:0 auto;padding:8px var(--pad);display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.bd-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.04rem;letter-spacing:.18em;line-height:1.2;min-height:44px}
+.bd-brand small{font-family:var(--sans);font-size:.56rem;letter-spacing:.24em;color:var(--ink-50)}
+.bd-tag{font-size:.64rem;letter-spacing:.12em;color:var(--terra-deep);border:1px solid rgba(201,130,104,.45);border-radius:100px;padding:4px 10px;white-space:nowrap}
+.bd-top-links{margin-left:auto;display:flex;align-items:center;gap:0 16px;flex-wrap:wrap}
+.bd-top-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.76rem;color:var(--ink-70);border-bottom:1px solid transparent}
+.bd-top-links a:hover{color:var(--ink);border-color:var(--ink)}
+
+.bd-main{padding:clamp(18px,2.8vw,40px) 0 128px}
+.bd-hero{max-width:880px}
+.bd-h1{font-family:var(--kr-serif);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.3;margin-top:8px}
+.bd-lead{margin-top:10px;font-size:.88rem;line-height:1.85;color:var(--ink-70)}
+.bd-lead b{color:var(--ink);font-weight:600}
+.bd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.bd-chip{font-size:.68rem;line-height:1.6;color:var(--ink-70);background:var(--paper);border:1px solid var(--line-soft);border-radius:100px;padding:5px 11px}
+.bd-chip b{color:var(--ink);font-weight:500}
+
+.bd-tabs{display:none}
+.bd-layout{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start;margin-top:clamp(16px,2.2vw,26px)}
+.bd-form{display:grid;gap:12px;min-width:0}
+.bd-prev{position:sticky;top:66px;min-width:0}
+.bd-prev-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;background:var(--paper);border:1px solid var(--line-soft);border-bottom:0}
+.bd-prev-t{font-size:.74rem;letter-spacing:.08em;color:var(--ink-70)}
+.bd-dev{display:inline-flex;gap:4px;margin-left:auto;padding:3px;background:var(--ivory);border:1px solid var(--line)}
+.bd-dev button{min-height:34px;padding:4px 10px;font-size:.7rem;color:var(--ink-50)}
+.bd-dev button[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
+.bd-frame-wrap{background:var(--cream);border:1px solid var(--line-soft);padding:clamp(6px,1vw,12px);display:flex;justify-content:center}
+.bd-frame-wrap iframe{width:100%;height:min(78vh,880px);border:0;background:var(--ivory);box-shadow:0 18px 40px -24px rgba(41,43,40,.4)}
+.bd-frame-wrap.is-mobile iframe{width:390px;max-width:100%}
+.bd-prev-note{margin-top:8px;font-size:.68rem;line-height:1.6;color:var(--ink-50)}
+
+.bd-card{background:var(--paper);border:1px solid var(--line-soft);border-top:2px solid var(--ink);padding:clamp(14px,1.8vw,20px);display:grid;gap:12px;min-width:0}
+.bd-card--soft{border-top-color:var(--sage-deep)}
+.bd-card-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bd-n{font-family:var(--serif);font-style:italic;font-size:.86rem;color:var(--terra-deep)}
+.bd-card-t{font-family:var(--kr-serif);font-size:1.06rem;font-weight:400;letter-spacing:-.02em;line-height:1.4}
+.bd-card-t small{font-family:var(--sans);font-size:.68rem;font-weight:400;color:var(--ink-50);margin-left:6px;letter-spacing:0}
+.bd-card-s{font-size:.7rem;line-height:1.65;color:var(--ink-50)}
+.bd-f{display:grid;gap:5px;min-width:0}
+.bd-l{font-size:.73rem;letter-spacing:.01em;color:var(--ink-70);line-height:1.5}
+.bd-l em{font-style:normal;color:var(--terra-deep)}
+.bd-l small{font-size:.66rem;color:var(--ink-50)}
+.bd-in,.bd-sel,.bd-ta{width:100%;min-height:44px;padding:9px 12px;font:inherit;font-size:.88rem;color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:1px}
+.bd-ta{min-height:82px;resize:vertical;line-height:1.7}
+.bd-in::placeholder,.bd-ta::placeholder{color:var(--ink-30)}
+.bd-in:focus-visible,.bd-sel:focus-visible,.bd-ta:focus-visible{outline:2px solid var(--terra-deep);outline-offset:1px}
+.bd-in.is-bad,.bd-ta.is-bad,.bd-sel.is-bad{border-color:var(--terra-deep);background:#FBF1EC}
+.bd-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px}
+.bd-hint{font-size:.68rem;line-height:1.65;color:var(--ink-50)}
+.bd-hint b{color:var(--ink-70);font-weight:600}
+
+.bd-works{display:grid;gap:10px}
+.bd-works-empty{padding:10px 0;font-size:.76rem;color:var(--ink-50)}
+.bd-work{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px;background:var(--ivory);border:1px solid var(--line-soft)}
+.bd-work-thumb{position:relative;background:var(--cream);border:1px solid var(--line-soft);aspect-ratio:1/1;overflow:hidden}
+.bd-work-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.bd-work-thumb span{position:absolute;left:0;top:0;background:rgba(41,43,40,.86);color:var(--ivory);font-family:var(--serif);font-style:italic;font-size:.7rem;padding:2px 6px}
+.bd-work-body{display:grid;gap:8px;min-width:0}
+.bd-work-act{display:flex;flex-wrap:wrap;gap:4px}
+.bd-work-act button{min-height:40px;padding:6px 10px;font-size:.72rem;color:var(--ink-70);border:1px solid var(--line);background:var(--paper)}
+.bd-work-act button:hover:not([disabled]){border-color:var(--ink);color:var(--ink)}
+.bd-work-act button[disabled]{opacity:.4}
+.bd-work-act button.del{color:var(--terra-deep)}
+.bd-add{min-height:46px;width:100%;border-style:dashed}
+.bd-add:hover{border-color:var(--ink)}
+
+.bd-more{border:1px solid var(--line-soft);background:var(--ivory);padding:0 12px}
+.bd-more summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--ink)}
+.bd-more summary small{font-size:.66rem;color:var(--ink-50)}
+.bd-more[open]{padding-bottom:12px}
+.bd-obs{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.bd-obs-n{font-size:.66rem;letter-spacing:.1em;color:var(--terra-deep)}
+
+.bd-check{display:flex;gap:10px;align-items:flex-start}
+.bd-check input{width:22px;height:22px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+.bd-check label{font-size:.8rem;line-height:1.65;color:var(--ink)}
+.bd-check.is-bad{outline:1px solid var(--terra-deep);outline-offset:4px}
+.bd-lint{padding:10px 12px;font-size:.76rem;line-height:1.7;border-left:2px solid var(--sage-deep);background:var(--sage-pale);color:var(--sage-deep)}
+.bd-lint.is-warn{border-left-color:var(--terra-deep);background:#F9EDE7;color:#8E4A32}
+.bd-lint b{font-weight:600}
+
+.bd-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(252,251,247,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+.bd-bar-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.bd-msg{margin-right:auto;font-size:.74rem;line-height:1.5;color:var(--ink-70);max-width:min(100%,600px)}
+.bd-msg.ok{color:var(--sage-deep)}
+.bd-msg.err{color:var(--terra-deep)}
+.bd-bar .btn{min-height:46px;padding:10px 18px;font-size:.84rem}
+
+@media (max-width:960px){
+  .bd-tabs{display:flex;gap:4px;margin-top:14px;padding:4px;background:var(--paper);border:1px solid var(--line)}
+  .bd-tabs button{flex:1 1 0;min-height:44px;font-size:.84rem;color:var(--ink-50);border:1px solid transparent}
+  .bd-tabs button[aria-selected="true"]{background:var(--ink);color:var(--ivory)}
+  .bd-layout{grid-template-columns:1fr;margin-top:12px}
+  .bd-layout[data-tab="form"] .bd-prev{display:none}
+  .bd-layout[data-tab="preview"] .bd-form{display:none}
+  .bd-prev{position:static}
+  .bd-frame-wrap iframe{height:70vh}
+}
+@media (max-width:560px){
+  .bd-work{grid-template-columns:72px minmax(0,1fr)}
+  .bd-bar .btn{flex:1 1 auto}
+  .bd-msg{flex:1 1 100%;order:-1}
+  .bd-top-tag{display:none}
+}
+/* ---- AI 보조 처리 파이프라인 전용 (ai-pipeline.html) ---- */
+.pl-main{max-width:980px;margin:0 auto;padding:clamp(18px,2.8vw,40px) var(--pad) 150px}
+.pl-wrap{display:grid;gap:14px;min-width:0}
+.bd-card-h .pl-badge{margin-left:auto;font-size:.64rem;letter-spacing:.06em;color:var(--terra-deep);border:1px solid rgba(201,130,104,.45);border-radius:100px;padding:3px 9px;white-space:nowrap}
+.pl-notice{border:1px solid var(--line);border-left:3px solid var(--terra-deep);background:#FBF4EE;padding:12px 14px;font-size:.78rem;line-height:1.75;color:var(--ink-70)}
+.pl-notice b{color:var(--ink)}
+.pl-radio{display:flex;gap:8px;flex-wrap:wrap}
+.pl-radio label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border:1px solid var(--line);background:var(--ivory);font-size:.84rem;color:var(--ink-70);cursor:pointer}
+.pl-radio input{width:18px;height:18px;accent-color:var(--ink)}
+.pl-radio label:has(input:checked){border-color:var(--ink);color:var(--ink);background:var(--paper);font-weight:600}
+.pl-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pl-photo{position:relative;border:1px solid var(--line-soft);background:var(--ivory);padding:8px;display:grid;gap:6px;min-width:0}
+.pl-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream);display:block}
+.pl-photo .pl-ph-n{font-size:.68rem;color:var(--ink-50);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pl-photo .pl-ph-n b{color:var(--ink-70);font-weight:600}
+.pl-photo button{min-height:36px;padding:4px 8px;font-size:.7rem;color:var(--terra-deep);border:1px solid var(--line);background:var(--paper)}
+.pl-empty{padding:10px 0;font-size:.76rem;color:var(--ink-50)}
+.pl-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pl-actions .btn{min-height:44px;padding:8px 16px;font-size:.8rem}
+.btn.is-done{border-color:var(--sage-deep)!important;color:var(--sage-deep)!important}
+.pl-out{border:1px solid var(--line-soft);border-top:2px solid var(--sage-deep);background:var(--ivory);padding:clamp(12px,1.6vw,16px);display:grid;gap:10px;min-width:0}
+.pl-out-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pl-out-h b{font-family:var(--kr-serif);font-size:1rem;font-weight:500;color:var(--ink)}
+.pl-out-h small{font-size:.68rem;color:var(--ink-50)}
+.pl-code{width:100%;min-height:150px;padding:10px 12px;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.7rem;line-height:1.6;color:var(--ink-70);background:var(--paper);border:1px solid var(--line-soft);resize:vertical;white-space:pre;overflow:auto}
+.pl-prompt{min-height:120px}
+.pl-details{border:1px solid var(--line-soft);background:var(--ivory);padding:0 12px}
+.pl-details summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink)}
+.pl-details summary small{font-size:.66rem;color:var(--ink-50)}
+.pl-details[open]{padding-bottom:12px}
+.pl-details > *{min-width:0}
+.pl-sub{font-size:.68rem;line-height:1.65;color:var(--ink-50)}
+.pl-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;color:var(--ink-70)}
+.pl-flow span{background:var(--paper);border:1px solid var(--line-soft);border-radius:100px;padding:4px 10px}
+.pl-flow i{font-style:normal;color:var(--terra-deep)}
+@media (max-width:560px){
+  .bd-top-tag{display:none}
+  .pl-actions .btn{flex:1 1 auto}
+}
+</style>
+</head>
+<body class="is-sub bd">
+<a class="bd-skip" href="#plBase">입력으로 바로가기</a>
+
+<header class="bd-top">
+  <div class="bd-top-in">
+    <a class="bd-brand" href="index.html" aria-label="생각미술연구소 홈">THINK ART LAB <small>생각미술연구소</small></a>
+    <span class="bd-tag pl-top-tag">교사·원장용 제작 도구</span>
+    <nav class="bd-top-links" aria-label="관련 링크">
+      <a href="report-builder.html?v=20261223v15">6개월 성장 리포트 생성기</a>
+      <a href="exhibition-builder.html?v=20261223v15">3D 전시장 생성기</a>
+      <a href="https://docs.google.com/spreadsheets/d/185H0XK09B6jvCpWNfYBPBd0xdvsMxwFAG4YfpGQPjX4/edit" target="_blank" rel="noopener">교사 수업·정산 시트</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pl-main">
+  <header class="bd-hero">
+    <span class="eyebrow"><span class="no">Tool 03</span> AI 보조 수업 처리</span>
+    <h1 class="bd-h1">AI 보조 수업 처리 파이프라인</h1>
+    <p class="bd-lead">수업이 끝난 뒤 <b>관찰 메모·개월수·주제 키워드</b>와 작품 사진(선택)을 넣으면 <b>① 수업 소감 3줄</b>, <b>② 6개월 성장 리포트 데이터</b>, <b>③ 3D 전시장 도슨트·작품 설명 데이터</b> 초안을 한 번에 만들어 드립니다. 템플릿으로 바로 만들거나, 외부 AI에 붙일 프롬프트를 복사해 받은 초안을 반영할 수 있고, <b>교사가 검수·수정한 뒤</b> 복사하거나 리포트·전시장 생성기로 넘깁니다.</p>
+    <div class="bd-chips">
+      <span class="bd-chip"><b>입력 내용은 이 브라우저 안에서만</b> 처리 · 서버 전송 없음</span>
+      <span class="bd-chip">템플릿 초안 → <b>교사 검수</b> → 복사·생성기 전달</span>
+      <span class="bd-chip">점수·등급·비교·발달판정 <b>표현 점검</b></span>
+    </div>
+    <div class="pl-flow" style="margin-top:12px" aria-label="처리 순서">
+      <span>1. 수업 메모 입력</span><i>→</i><span>2. 초안 만들기(AI 프롬프트 선택)</span><i>→</i><span>3. 교사 검수·수정</span><i>→</i><span>4. 복사 · 리포트/전시장 생성기로 보내기</span>
+    </div>
+  </header>
+
+  <div class="pl-wrap" style="margin-top:18px">
+    <div class="pl-notice" role="note">
+      <b>학원법 제12조의2 — 유아(만 3세~취학 전) 평가 금지.</b> 점수·등급·줄 세우기·다른 아이와의 비교·발달 판정 문구는 넣지 않습니다. 이 도구가 만드는 것은 <b>관찰한 사실과 아이 발화를 바탕으로 한 초안</b>이며, 템플릿·AI 결과를 그대로 보내지 말고 담당 교사가 직접 확인·수정한 뒤 사용해 주세요. 얼굴이 담긴 사진은 동의 여부와 관계없이 쓰지 않습니다(작품·손·뒷모습만 별도 동의 후).
+    </div>
+
+    <section class="bd-card" id="plBase" aria-labelledby="plc1">
+      <div class="bd-card-h"><span class="bd-n">01</span><h2 class="bd-card-t" id="plc1">기본 정보</h2></div>
+      <div class="bd-f"><span class="bd-l">수업 유형</span>
+        <div class="pl-radio" role="radiogroup" aria-label="수업 유형">
+          <label><input type="radio" name="pl-mode" value="정규" checked> 정규 수업</label>
+          <label><input type="radio" name="pl-mode" value="체험"> 체험 수업</label>
+        </div>
+      </div>
+      <div class="bd-row">
+        <label class="bd-f" for="f-name"><span class="bd-l">아이 이름 <em>*</em> <small>가명 권장</small></span>
+          <input class="bd-in" id="f-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 서아" data-k="childName"></label>
+        <label class="bd-f" for="f-months"><span class="bd-l">개월수(만) <em>*</em> <small>예: 72</small></span>
+          <input class="bd-in" id="f-months" type="number" min="36" max="200" step="1" inputmode="numeric" placeholder="72" data-k="months"></label>
+        <label class="bd-f" for="f-age"><span class="bd-l">나이 표시 <small>개월수에서 자동</small></span>
+          <select class="bd-sel" id="f-age" data-k="age">
+            <option>만 3세</option><option>만 4세</option><option>만 5세</option><option selected>만 6세</option><option>만 7세</option>
+            <option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option>
+          </select></label>
+      </div>
+      <div class="bd-row">
+        <label class="bd-f" for="f-teacher"><span class="bd-l">담당 교사 <em>*</em> <small>이름 또는 이니셜</small></span>
+          <input class="bd-in" id="f-teacher" type="text" maxlength="20" autocomplete="off" placeholder="예: 김하늘" data-k="teacherName"></label>
+        <label class="bd-f" for="f-start"><span class="bd-l">수업 시작 월 <small>리포트 기준</small></span>
+          <input class="bd-in" id="f-start" type="month" data-k="periodStart" value="2026-07"></label>
+        <label class="bd-f" for="f-end"><span class="bd-l">수업 종료 월 <small>리포트 기준</small></span>
+          <input class="bd-in" id="f-end" type="month" data-k="periodEnd" value="2026-12"></label>
+        <label class="bd-f" for="f-sessions"><span class="bd-l">누적 수업 횟수</span>
+          <input class="bd-in" id="f-sessions" type="number" min="1" max="300" step="1" inputmode="numeric" value="24" data-k="sessions"></label>
+      </div>
+    </section>
+
+    <section class="bd-card" aria-labelledby="plc2">
+      <div class="bd-card-h"><span class="bd-n">02</span><h2 class="bd-card-t" id="plc2">이번 수업 기록</h2></div>
+      <div class="bd-row">
+        <label class="bd-f" for="f-date"><span class="bd-l">수업 날짜</span>
+          <input class="bd-in" id="f-date" type="date" data-k="sessionDate"></label>
+        <label class="bd-f" for="f-round"><span class="bd-l">회차 <small>이번 달 기준 1~4</small></span>
+          <input class="bd-in" id="f-round" type="number" min="1" max="4" step="1" inputmode="numeric" value="1" data-k="round"></label>
+        <label class="bd-f" for="f-topic"><span class="bd-l">주제 키워드 <em>*</em></span>
+          <input class="bd-in" id="f-topic" type="text" maxlength="40" autocomplete="off" placeholder="예: 우리 가족" data-k="topic"></label>
+        <label class="bd-f" for="f-material"><span class="bd-l">사용 재료 <small>선택</small></span>
+          <input class="bd-in" id="f-material" type="text" maxlength="50" autocomplete="off" placeholder="예: 크레파스 · 수채 · 8절 도화지" data-k="material"></label>
+      </div>
+      <label class="bd-f" for="f-memo"><span class="bd-l">관찰 메모 <em>*</em> <small>수업 중 본 장면을 사실 그대로 한두 문장으로 (평가 표현 금지)</small></span>
+        <textarea class="bd-ta" id="f-memo" rows="4" maxlength="600" data-k="memo" placeholder="예: 손을 잡은 세 사람을 종이 가운데에 크게 그리고, 저마다 다른 머리 모양을 붙였다. 엄마 얼굴을 꽃처럼 그리며 한참 웃었다."></textarea></label>
+      <label class="bd-f" for="f-quote"><span class="bd-l">아이 한마디 <small>선택 · 아이가 실제로 한 말 그대로</small></span>
+        <input class="bd-in" id="f-quote" type="text" maxlength="120" autocomplete="off" placeholder="예: 엄마는 꽃이야." data-k="quote"></label>
+      <div class="bd-f"><span class="bd-l">작품 사진 <small>선택 · 최대 8점 · 얼굴·손·뒷모습이 없는 작품만</small></span>
+        <input type="file" id="f-files" accept="image/*" multiple hidden>
+        <button type="button" class="btn btn-line bd-add" id="btnAddPhotos">＋ 작품 사진 추가 (선택)</button>
+        <div class="pl-photos" id="photosList" aria-live="polite"></div>
+        <p class="bd-hint">사진은 브라우저 안에서 <b>긴 변 1200px 이하·JPEG</b>로 줄여 JSON에 담습니다. 사진을 넣지 않아도 소감·리포트·도슨트 데이터는 만들 수 있고, 사진은 나중에 생성기에서 붙일 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="bd-card bd-card--soft" aria-labelledby="plc3">
+      <div class="bd-card-h"><span class="bd-n">03</span><h2 class="bd-card-t" id="plc3">초안 만들기</h2><span class="pl-badge">택 1 · 템플릿 또는 외부 AI</span></div>
+      <p class="bd-hint"><b>템플릿 초안</b>은 입력한 메모 문장을 관찰 중심 문장으로 다듬어 3종 초안을 채웁니다. 더 자연스러운 문장이 필요하면 <b>AI 프롬프트 복사</b> → ChatGPT·Claude·Gemini에 붙여넣기 → 받은 JSON을 아래에 붙여넣고 <b>반영</b>을 누르세요. 어느 쪽이든 결과는 아래에서 교사가 직접 고칩니다.</p>
+      <div class="pl-actions">
+        <button type="button" class="btn btn-dark" id="btnGenerate">템플릿으로 초안 만들기</button>
+        <button type="button" class="btn btn-line" id="btnCopyPrompt">AI 프롬프트 복사</button>
+      </div>
+      <details class="pl-details" id="aiBox">
+        <summary>외부 AI에 붙일 프롬프트 미리보기 · AI 응답 붙여넣기 <small>JSON 형식</small></summary>
+        <label class="bd-f" for="promptText"><span class="bd-l">프롬프트 <small>입력한 메모·개월수·주제가 자동으로 들어갑니다</small></span>
+          <textarea class="bd-ta pl-prompt" id="promptText" rows="8" readonly></textarea></label>
+        <label class="bd-f" for="aiResponse"><span class="bd-l">AI 응답 붙여넣기 <small>```json 코드블록째 붙여도 됩니다</small></span>
+          <textarea class="bd-ta" id="aiResponse" rows="5" placeholder="AI가 돌려준 JSON을 여기에 붙여넣고 ‘AI 응답 반영’을 누르세요."></textarea></label>
+        <div class="pl-actions"><button type="button" class="btn btn-line" id="btnApplyAi">AI 응답 반영</button></div>
+      </details>
+    </section>
+
+    <section class="pl-out" aria-labelledby="plo1">
+      <div class="pl-out-h"><b>결과 ① 수업 소감 3줄</b><small>카카오톡에 그대로 붙여넣는 본문 · 제목·기호 없이 3줄</small></div>
+      <label class="bd-f" for="o-impression"><span class="bd-l">수업 소감 3줄 <small>줄바꿈 2개 · 최대 300자</small></span>
+        <textarea class="bd-ta" id="o-impression" rows="3" maxlength="300" data-out="impression" placeholder="템플릿으로 초안을 만들거나 직접 적어 주세요."></textarea></label>
+      <div class="pl-actions">
+        <button type="button" class="btn btn-line" id="btnCopyImpression">소감 3줄 복사</button>
+      </div>
+    </section>
+
+    <section class="pl-out" aria-labelledby="plo2">
+      <div class="pl-out-h"><b>결과 ② 성장 리포트 데이터</b><small>report-builder.html 로 넘기거나 JSON으로 복사</small></div>
+      <label class="bd-f" for="o-summary"><span class="bd-l">선생님이 발견한 변화 한 줄 <small>01 ‘처음과 지금’ 아래</small></span>
+        <textarea class="bd-ta" id="o-summary" rows="2" maxlength="300" data-out="summary"></textarea></label>
+      <div class="bd-row">
+        <label class="bd-f" for="o-obs-0-title"><span class="bd-l">관찰 01 · 제목</span>
+          <input class="bd-in" id="o-obs-0-title" type="text" maxlength="40" data-obs="0" data-obs-k="title"></label>
+        <label class="bd-f" for="o-obs-0-evidence"><span class="bd-l">관찰 01 · 근거 한 줄 <small>선택</small></span>
+          <input class="bd-in" id="o-obs-0-evidence" type="text" maxlength="90" data-obs="0" data-obs-k="evidence"></label>
+      </div>
+      <label class="bd-f" for="o-obs-0-body"><span class="bd-l">관찰 01 · 내용</span>
+        <textarea class="bd-ta" id="o-obs-0-body" rows="2" maxlength="400" data-obs="0" data-obs-k="body"></textarea></label>
+      <div class="bd-row">
+        <label class="bd-f" for="o-obs-1-title"><span class="bd-l">관찰 02 · 제목</span>
+          <input class="bd-in" id="o-obs-1-title" type="text" maxlength="40" data-obs="1" data-obs-k="title"></label>
+        <label class="bd-f" for="o-obs-1-evidence"><span class="bd-l">관찰 02 · 근거 한 줄 <small>선택</small></span>
+          <input class="bd-in" id="o-obs-1-evidence" type="text" maxlength="90" data-obs="1" data-obs-k="evidence"></label>
+      </div>
+      <label class="bd-f" for="o-obs-1-body"><span class="bd-l">관찰 02 · 내용</span>
+        <textarea class="bd-ta" id="o-obs-1-body" rows="2" maxlength="400" data-obs="1" data-obs-k="body"></textarea></label>
+      <div class="bd-row">
+        <label class="bd-f" for="o-obs-2-title"><span class="bd-l">관찰 03 · 제목</span>
+          <input class="bd-in" id="o-obs-2-title" type="text" maxlength="40" data-obs="2" data-obs-k="title"></label>
+        <label class="bd-f" for="o-obs-2-evidence"><span class="bd-l">관찰 03 · 근거 한 줄 <small>선택</small></span>
+          <input class="bd-in" id="o-obs-2-evidence" type="text" maxlength="90" data-obs="2" data-obs-k="evidence"></label>
+      </div>
+      <label class="bd-f" for="o-obs-2-body"><span class="bd-l">관찰 03 · 내용</span>
+        <textarea class="bd-ta" id="o-obs-2-body" rows="2" maxlength="400" data-obs="2" data-obs-k="body"></textarea></label>
+      <label class="bd-f" for="o-next"><span class="bd-l">다음 시기 기대 모습 <small>04 도입 문단</small></span>
+        <textarea class="bd-ta" id="o-next" rows="2" maxlength="300" data-out="nextExpectation"></textarea></label>
+      <label class="bd-f" for="o-note"><span class="bd-l">담당 선생님 관찰 노트 <small>줄바꿈으로 문단 나누기</small></span>
+        <textarea class="bd-ta" id="o-note" rows="5" maxlength="2000" data-out="teacherNote"></textarea></label>
+      <details class="pl-details" id="reportJsonBox">
+        <summary>성장 리포트 JSON 보기 <small>report-builder.html 이 읽는 #rpData 형식</small></summary>
+        <textarea class="pl-code" id="jsonReport" rows="8" readonly aria-label="성장 리포트 JSON"></textarea>
+      </details>
+      <div class="pl-actions">
+        <button type="button" class="btn btn-line" id="btnCopyReportJson">성장 리포트 JSON 복사</button>
+        <button type="button" class="btn btn-dark" id="btnSendReport">성장 리포트 생성기로 보내기 <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="pl-out" aria-labelledby="plo3">
+      <div class="pl-out-h"><b>결과 ③ 3D 전시장 도슨트·작품 설명</b><small>exhibition-builder.html 로 넘기거나 JSON으로 복사</small></div>
+      <div class="bd-row">
+        <label class="bd-f" for="o-ex-title"><span class="bd-l">전시 제목 <small>비우면 ‘{이름}의 첫 번째 전시’</small></span>
+          <input class="bd-in" id="o-ex-title" type="text" maxlength="40" data-out="exhibitTitle"></label>
+        <label class="bd-f" for="f-exdate"><span class="bd-l">전시 공개 시기 <small>전시장 기준</small></span>
+          <input class="bd-in" id="f-exdate" type="month" data-k="exhibitDate" value="2027-07"></label>
+      </div>
+      <label class="bd-f" for="o-ex-preface"><span class="bd-l">전시 서문 <small>비우면 기본 서문</small></span>
+        <textarea class="bd-ta" id="o-ex-preface" rows="3" maxlength="400" data-out="exhibitPreface"></textarea></label>
+      <div class="bd-row">
+        <label class="bd-f" for="o-work-title"><span class="bd-l">작품 제목 <em>*</em></span>
+          <input class="bd-in" id="o-work-title" type="text" maxlength="40" data-out="workTitle"></label>
+        <label class="bd-f" for="o-work-material"><span class="bd-l">재료</span>
+          <input class="bd-in" id="o-work-material" type="text" maxlength="50" data-out="workMaterial"></label>
+        <label class="bd-f" for="o-work-date"><span class="bd-l">시기 <small>예: 2026.12</small></span>
+          <input class="bd-in" id="o-work-date" type="text" maxlength="16" data-out="workDate"></label>
+      </div>
+      <label class="bd-f" for="o-docent"><span class="bd-l">도슨트 한마디 <small>작품 옆에서 건네는 선생님의 관찰 한 줄</small></span>
+        <textarea class="bd-ta" id="o-docent" rows="2" maxlength="300" data-out="docent"></textarea></label>
+      <label class="bd-f" for="o-work-quote"><span class="bd-l">아이의 한마디 <small>선택</small></span>
+        <input class="bd-in" id="o-work-quote" type="text" maxlength="120" data-out="workQuote"></label>
+      <details class="pl-details" id="exhibitJsonBox">
+        <summary>전시장 JSON 보기 <small>exhibition-builder.html 이 읽는 #exData 형식</small></summary>
+        <textarea class="pl-code" id="jsonExhibit" rows="8" readonly aria-label="전시장 JSON"></textarea>
+      </details>
+      <div class="pl-actions">
+        <button type="button" class="btn btn-line" id="btnCopyExhibitJson">전시장 JSON 복사</button>
+        <button type="button" class="btn btn-dark" id="btnSendExhibit">3D 전시장 생성기로 보내기 <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="bd-card bd-card--soft" aria-labelledby="plc8">
+      <div class="bd-card-h"><span class="bd-n">04</span><h2 class="bd-card-t" id="plc8">보내기 전 확인</h2></div>
+      <p class="bd-hint">점수·등급·서열·또래 비교·발달 판정으로 읽힐 수 있는 표현을 입력한 글 전체(소감·리포트·전시장)에서 찾아 알려 드립니다. 교사가 원본 메모와 대조해 사실과 다르거나 아이를 평가하는 문장은 고쳐 주세요.</p>
+      <div class="bd-lint" id="lintBox" aria-live="polite"></div>
+      <div class="bd-check" id="chkDeidWrap">
+        <input type="checkbox" id="f-deid">
+        <label for="f-deid"><b>[필수] 비식별화 확인</b> — 넣은 작품 사진에 아이의 <b>얼굴·손·뒷모습이 담기지 않았음</b>을 확인합니다. (작품만 촬영)</label>
+      </div>
+      <div class="bd-check" id="chkNoScoreWrap">
+        <input type="checkbox" id="f-noscore">
+        <label for="f-noscore"><b>[필수] 교사 검수 확인</b> — 템플릿·AI 초안을 <b>담당 교사가 직접 읽고 수정</b>했으며, 점수·등급·또래 비교·발달 판정 없이 관찰 중심으로 작성했습니다.</label>
+      </div>
+      <div class="pl-actions" style="margin-top:4px">
+        <button type="button" class="btn btn-line" id="btnDownloadJson">전체 JSON 내보내기</button>
+        <button type="button" class="btn btn-line" id="btnImportJson">JSON 불러오기</button>
+        <input type="file" id="f-import" accept="application/json,.json" hidden>
+        <button type="button" class="btn btn-line" id="btnReset">새로 시작</button>
+      </div>
+      <p class="pl-sub">입력한 내용은 이 브라우저(localStorage)에만 임시 저장됩니다. 다른 기기로 옮기려면 ‘전체 JSON 내보내기’로 파일을 받아 불러오세요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="bd-bar" aria-label="작업 버튼">
+  <div class="bd-bar-in">
+    <p class="bd-msg" id="bdMsg" role="status" aria-live="polite">수업 기록을 넣고 ‘템플릿으로 초안 만들기’를 눌러 주세요.</p>
+    <button type="button" class="btn btn-line" id="btnCopyImpression2">소감 복사</button>
+    <button type="button" class="btn btn-dark" id="btnGenerate2">초안 만들기 <span class="arr" aria-hidden="true">→</span></button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var MAX_PHOTOS = 8, MAX_SIDE = 1200, JPEG_Q = 0.8;
+  var BAD_WORDS = ['점수', '등급', '우수', '상위', '하위', '뒤처', '부족', '1등', '일등', '꼴찌', '영재', '천재', '정상', '지연', '판정', '서열', '또래보다', '최고', '최하', '제일 잘', '또래', '발달 단계', '단계가 낮', '단계가 높', '미숙', '퇴행'];
+  var DRAFT_KEY = 'tal-ai-pipeline-draft-v1';
+  var HANDOFF_REPORT = 'tal-pipeline-handoff-report-v15';
+  var HANDOFF_EXHIBIT = 'tal-pipeline-handoff-exhibit-v15';
+
+  var state = {
+    mode: '정규', childName: '', months: '', age: '만 6세', teacherName: '',
+    periodStart: '2026-07', periodEnd: '2026-12', sessions: 24,
+    sessionDate: '', round: 1, topic: '', material: '', memo: '', quote: '',
+    exhibitDate: '2027-07',
+    photos: [],
+    out: {
+      impression: '', summary: '', nextExpectation: '', teacherNote: '',
+      observations: [{ title: '', body: '', evidence: '' }, { title: '', body: '', evidence: '' }, { title: '', body: '', evidence: '' }],
+      docent: '', workTitle: '', workMaterial: '', workQuote: '', workDate: '',
+      exhibitTitle: '', exhibitPreface: ''
+    }
+  };
+
+  /* ---------- 공통 유틸 ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function msg(text, kind) { var el = $('#bdMsg'); el.textContent = text; el.className = 'bd-msg' + (kind ? ' ' + kind : ''); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 한글 받침 판별 — 조사(을/를, 이/가, 은/는, 으로/로) */
+  function hasBatchim(word) {
+    var s = String(word == null ? '' : word).replace(/\s+/g, '');
+    if (!s) return false;
+    var ch = s.charCodeAt(s.length - 1);
+    if (ch >= 0xAC00 && ch <= 0xD7A3) return (ch - 0xAC00) % 28 !== 0;
+    if (ch >= 0x30 && ch <= 0x39) return (ch === 0x30 || ch === 0x31 || ch === 0x33 || ch === 0x36 || ch === 0x37 || ch === 0x38);
+    return false;
+  }
+  function josa(w, withB, noB) { return String(w || '').trim() ? (hasBatchim(w) ? withB : noB) : ''; }
+  function josaRo(w) { /* 으로 / 로 (ㄹ 받침은 '로') */
+    var s = String(w || '').replace(/\s+/g, '');
+    if (!s) return '';
+    var ch = s.charCodeAt(s.length - 1);
+    if (ch >= 0xAC00 && ch <= 0xD7A3) { var j = (ch - 0xAC00) % 28; return (j === 0 || j === 8) ? '로' : '으로'; }
+    return '으로';
+  }
+  function stripEnd(s) { return String(s || '').trim().replace(/[.!?。]+$/, ''); }
+
+  /* 교사 메모(개조식·평서형)를 부드러운 존댓말로: …했다 → …했어요 */
+  function toPolite(s) {
+    var t = String(s || '').trim();
+    if (!t) return '';
+    if (/(요|습니다|니다|까)[.!?]?$/.test(t)) return t.replace(/[.]$/, '') + (/(요|습니다|니다|까)$/.test(t) ? '' : '');
+    var core = stripEnd(t);
+    var rules = [
+      [/했다$/, '했어요'], [/그렸다$/, '그렸어요'], [/그렸어$/, '그렸어요'], [/만들었다$/, '만들었어요'], [/붙였다$/, '붙였어요'],
+      [/말했다$/, '말했어요'], [/보았다$/, '보았어요'], [/웃었다$/, '웃었어요'], [/담았다$/, '담았어요'], [/남겼다$/, '남겼어요'],
+      [/그었다$/, '그었어요'], [/늘어놓았다$/, '늘어놓았어요'], [/모아 두었다$/, '모아 두었어요'], [/두었다$/, '두었어요'],
+      [/달았다$/, '달았어요'], [/달고$/, '달고'], [/심었다$/, '심었어요'], [/채웠다$/, '채웠어요'], [/더했다$/, '더했어요'],
+      [/놓았다$/, '놓았어요'], [/자리 잡게 했다$/, '자리 잡게 했어요'], [/자리잡게 했다$/, '자리 잡게 했어요'],
+      [/바꾸었다$/, '바꾸었어요'], [/바꿨다$/, '바꿨어요'], [/덮었다$/, '덮었어요'], [/흩뿌렸다$/, '흩뿌렸어요'], [/겹쳐 그렸다$/, '겹쳐 그렸어요'],
+      [/지켰다$/, '지켰어요'], [/세었다$/, '세었어요'], [/가리켰다$/, '가리켰어요'], [/짚었다$/, '짚었어요'], [/들려주었다$/, '들려주었어요'],
+      [/이다$/, '이에요'], [/았다$/, '았어요'], [/었다$/, '었어요'], [/였다$/, '였어요'], [/했다$/, '했어요']
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(core)) { core = core.replace(rules[i][0], rules[i][1]); return core + '.'; }
+    }
+    if (/[가-힣a-zA-Z0-9]$/.test(core) && !/[요다]$/.test(core)) return core + '어요.';
+    return t;
+  }
+
+  function splitSentences(s) {
+    return String(s || '').replace(/\r/g, '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean)
+      .reduce(function (acc, line) {
+        var parts = line.split(/(?<=[.!?。])\s+/).map(function (p) { return p.trim(); }).filter(Boolean);
+        return acc.concat(parts.length ? parts : [line]);
+      }, []);
+  }
+  function fmtDateKR(v) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))) return '';
+    var p = v.split('-');
+    return p[0] + '년 ' + parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+  }
+  function monthDot(v) { return /^\d{4}-\d{2}/.test(String(v || '')) ? String(v).slice(0, 7).replace('-', '.') : ''; }
+  function ageFromMonths(m) {
+    m = parseInt(m, 10);
+    if (!(m > 0)) return '';
+    var y = Math.floor(m / 12);
+    if (y <= 7) return '만 ' + Math.max(3, y) + '세';
+    var g = y - 7;
+    return g >= 1 && g <= 6 ? '초' + g : '';
+  }
+  function yearMonthNow() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  }
+
+  /* ---------- 사진 처리 (Canvas 리사이즈·압축) ---------- */
+  function processImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error('not image')); return; }
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var sw = im.naturalWidth || im.width, sh = im.naturalHeight || im.height;
+          if (!sw || !sh) throw new Error('empty');
+          var scale = Math.min(1, MAX_SIDE / Math.max(sw, sh));
+          var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#FCFBF7'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(im, 0, 0, w, h);
+          var out = cv.toDataURL('image/jpeg', JPEG_Q);
+          URL.revokeObjectURL(url);
+          resolve({ img: out, w: w, h: h, kb: Math.round(out.length * 0.75 / 1024) });
+        } catch (err) { try { URL.revokeObjectURL(url); } catch (e) {} reject(err); }
+      };
+      im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error('load')); };
+      im.src = url;
+    });
+  }
+
+  function renderPhotos() {
+    var host = $('#photosList');
+    if (!state.photos.length) { host.innerHTML = '<div class="pl-empty">아직 넣은 사진이 없습니다. 사진 없이도 초안을 만들 수 있어요.</div>'; return; }
+    host.innerHTML = state.photos.map(function (p, i) {
+      return '<div class="pl-photo" data-i="' + i + '">' +
+        '<img src="' + p.img + '" alt="작품 사진 ' + (i + 1) + '">' +
+        '<div class="pl-ph-n"><b>사진 ' + pad2(i + 1) + '</b><span>' + (p.kb ? '약 ' + p.kb + 'KB · ' + p.w + '×' + p.h : '') + '</span></div>' +
+        '<button type="button" data-act="del">삭제</button></div>';
+    }).join('');
+  }
+  $('#btnAddPhotos').addEventListener('click', function () { $('#f-files').click(); });
+  $('#f-files').addEventListener('change', function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+    var room = MAX_PHOTOS - state.photos.length;
+    if (room <= 0) { msg('작품 사진은 최대 ' + MAX_PHOTOS + '점까지 넣을 수 있습니다.', 'err'); return; }
+    var list = files.slice(0, room);
+    var skipped = files.length - list.length;
+    msg('사진을 줄여서 넣는 중… (' + list.length + '장)');
+    var chain = Promise.resolve();
+    list.forEach(function (f) {
+      chain = chain.then(function () {
+        return processImage(f).then(function (res) {
+          state.photos.push(res); renderPhotos(); syncJson(); saveDraft(); msg('사진 ' + state.photos.length + '점이 들어갔습니다.');
+        }, function () { msg('사진을 읽지 못했습니다: ' + f.name, 'err'); });
+      });
+    });
+    chain.then(function () { if (skipped > 0) msg('작품 사진은 최대 ' + MAX_PHOTOS + '점까지라 ' + skipped + '장은 넣지 않았습니다.', 'err'); });
+  });
+  $('#photosList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act="del"]'); if (!btn) return;
+    var i = parseInt(btn.closest('.pl-photo').getAttribute('data-i'), 10);
+    state.photos.splice(i, 1); renderPhotos(); syncJson(); saveDraft();
+  });
+
+  /* ---------- 입력 바인딩 ---------- */
+  function bindField(el) {
+    if (el.hasAttribute('data-k')) {
+      var k = el.getAttribute('data-k');
+      state[k] = el.type === 'number' ? (parseInt(el.value, 10) || 0) : el.value;
+      if (k === 'months') {
+        var ag = ageFromMonths(state.months);
+        if (ag) { state.age = ag; var sel = $('#f-age'); if (!Array.prototype.some.call(sel.options, function (o) { return o.value === ag || o.text === ag; })) { var op = document.createElement('option'); op.textContent = ag; sel.appendChild(op); } sel.value = ag; }
+        var d = new Date(); state.sessionDate = state.sessionDate || state.sessionDate;
+      }
+    } else if (el.hasAttribute('data-out')) {
+      state.out[el.getAttribute('data-out')] = el.value;
+    } else if (el.hasAttribute('data-obs-k')) {
+      var i = parseInt(el.getAttribute('data-obs'), 10);
+      state.out.observations[i][el.getAttribute('data-obs-k')] = el.value;
+    }
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (t.name === 'pl-mode') return;
+    if (t.hasAttribute('data-k') || t.hasAttribute('data-out') || t.hasAttribute('data-obs-k')) { bindField(t); afterEdit(); }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (t.name === 'pl-mode') { state.mode = t.value; refreshPrompt(); saveDraft(); return; }
+    if (t.id === 'f-deid') { if (t.checked) $('#chkDeidWrap').classList.remove('is-bad'); return; }
+    if (t.id === 'f-noscore') { if (t.checked) $('#chkNoScoreWrap').classList.remove('is-bad'); return; }
+    if (t.hasAttribute('data-k') || t.hasAttribute('data-out') || t.hasAttribute('data-obs-k')) { bindField(t); afterEdit(); }
+  });
+
+  var saveTimer = null;
+  function afterEdit() {
+    updateLint(); syncJson(); refreshPrompt();
+    clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400);
+  }
+
+  /* ---------- 템플릿 초안 ---------- */
+  function makeImpression() {
+    var topic = state.topic.trim(), mat = state.material.trim(), quote = state.quote.trim();
+    var s = splitSentences(state.memo);
+    var nm = state.childName.trim() || '아이';
+    var l1 = topic ? (state.mode === '체험' ? '오늘 체험수업에서 ' : '오늘은 ') + topic + josa(topic, '을', '를') + ' 그렸어요.'
+                   : (state.mode === '체험' ? '오늘 체험수업으로 미술 수업을 만났어요.' : '오늘은 미술 수업을 했어요.');
+    var l2 = s[0] ? toPolite(s[0]) : (mat ? mat + josaRo(mat) + ' ' + (topic ? topic + josa(topic, '을', '를') : '오늘의 주제를') + ' 담았어요.' : '그림에 오늘의 생각을 가득 담았어요.');
+    var l3 = quote ? '"' + quote + '"라고 말하며 그림에 이야기를 더했어요.' : (s[1] ? toPolite(s[1]) : (mat ? mat + josaRo(mat) + ' 자유롭게 표현했어요.' : '그림에 담긴 생각을 함께 나누었어요.'));
+    return [l1, l2, l3].join('\n');
+  }
+
+  function generateTemplate() {
+    var nm = state.childName.trim() || '아이';
+    var topic = state.topic.trim(), mat = state.material.trim(), quote = state.quote.trim();
+    var topicJ = topic + josa(topic, '을', '를');
+    var s = splitSentences(state.memo);
+    var m1 = s[0] ? toPolite(s[0]) : '';
+    var m2 = s[1] ? toPolite(s[1]) : '';
+    var sents = s.map(toPolite);
+    var dateKR = fmtDateKR(state.sessionDate);
+    var ym = state.sessionDate ? state.sessionDate.slice(0, 7) : (state.periodEnd || yearMonthNow());
+
+    state.out.impression = makeImpression();
+    state.out.summary = m1 ? ('오늘 ' + (topic ? topicJ + ' 그리며 ' : '수업에서 ') + m1) : (topic ? nm + '의 ' + topic + ' 그림에 오늘의 이야기가 담겼습니다.' : '');
+    state.out.observations[0] = { title: '표현 · 구성', body: m1 || (topic ? topic + josa(topic, '을', '를') + ' 화면 가운데에 크게 두고 표현했습니다.' : '화면 가운데에 그리고 싶은 것을 크게 두고 표현했습니다.'), evidence: (topic ? '주제: ' + topic : '') + (mat ? (topic ? ' · ' : '') + '재료: ' + mat : '') };
+    state.out.observations[1] = {
+      title: '재료 · 질감 탐색',
+      body: ((mat ? mat + josaRo(mat) + ' ' + (topic ? topicJ : '오늘의 주제를') + ' 표현했습니다.' : '') + (m2 ? ' ' + m2 : '')).trim() || (m1 ? '오른쪽 문장을 보고 재료를 쓰는 방식을 덧붙여 주세요.' : ''),
+      evidence: mat ? '사용 재료: ' + mat : ''
+    };
+    state.out.observations[2] = {
+      title: '이야기 · 아이의 말',
+      body: quote ? '"' + quote + '"라고 말하며 그림에 이야기를 더했습니다.' : (s[2] ? toPolite(s[2]) : '그림을 가리키며 좋아하는 부분을 손으로 짚어 보였습니다.'),
+      evidence: quote ? '아이 한마디: ' + quote : ''
+    };
+    state.out.nextExpectation = '다음 수업에서는 ' + (topic ? topic + '에서 이어지는 ' : '') + '새로운 재료와 장면으로 함께 표현해 볼 예정입니다.';
+    var p1 = (dateKR ? dateKR + ' ' : '') + (parseInt(state.round, 10) || 1) + '회차 수업에서 ' + (m1 || (topic ? topic + josa(topic, '을', '를') + ' 그렸습니다.' : '오늘의 주제를 그렸습니다.'));
+    var p2 = quote ? (nm + josa(nm, '은', '는') + ' "' + quote + '"라고 말했어요. 그림에 담긴 이야기를 말로 들려주었습니다.')
+                   : (m2 || ((mat ? mat + josaRo(mat) + ' ' : '') + '표현한 뒤 자신의 그림을 한참 바라보았습니다.'));
+    state.out.teacherNote = p1 + '\n' + p2;
+    state.out.docent = m1 || (mat ? mat + josaRo(mat) + ' ' + (topic ? topicJ : '오늘의 주제를') + ' 표현한 작품입니다.' : (topic ? topic + '을 담은 작품입니다.' : ''));
+    state.out.workTitle = state.out.workTitle || topic;
+    state.out.workMaterial = state.out.workMaterial || mat;
+    state.out.workQuote = state.out.workQuote || quote;
+    state.out.workDate = state.out.workDate || monthDot(ym);
+    state.out.exhibitTitle = state.out.exhibitTitle || (nm + '의 첫 번째 전시');
+    state.out.exhibitPreface = state.out.exhibitPreface || ((state.periodStart || '').replace('-', '.') + '부터 ' + (state.periodEnd || '').replace('-', '.') + '까지 이어 온 수업 중 ' + nm + josa(nm, '이', '가') + ' 직접 고른 작품입니다. 천천히 걸어 보세요.');
+    fillOutputInputs();
+    updateLint(); syncJson(); saveDraft();
+    msg('템플릿 초안을 만들었어요 — 아래에서 교사가 직접 읽고 고친 뒤 복사·전달해 주세요.', 'ok');
+  }
+
+  function fillOutputInputs() {
+    $$('[data-out]').forEach(function (el) { el.value = state.out[el.getAttribute('data-out')] || ''; });
+    $$('[data-obs-k]').forEach(function (el) {
+      var i = parseInt(el.getAttribute('data-obs'), 10);
+      el.value = (state.out.observations[i] && state.out.observations[i][el.getAttribute('data-obs-k')]) || '';
+    });
+    var ag = $('#f-age'); if (ag && state.age) ag.value = state.age;
+  }
+
+  /* ---------- AI 프롬프트 ---------- */
+  function buildPrompt() {
+    var nm = state.childName.trim() || '아이';
+    var topic = state.topic.trim() || '(미입력)';
+    var mat = state.material.trim() || '(미입력)';
+    var quote = state.quote.trim() || '(없음)';
+    var months = state.months ? state.months + '개월(만 ' + Math.floor((parseInt(state.months, 10) || 0) / 12) + '세)' : '(미입력)';
+    var dt = state.sessionDate || '(미입력)';
+    return [
+      '당신은 한국 방문미술 교실 「생각미술연구소」의 수업 기록 초안을 돕는 보조자입니다. 아래 수업 메모를 바탕으로 학부모에게 보낼 기록 초안을 JSON으로만 답하세요.',
+      '',
+      '[지켜야 할 규칙]',
+      '1. 학원법 제12조의2(유아 평가 금지): 점수·등급·순위·또래 비교·발달 판정·정상/지연·우수/부족·영재/천재 같은 평가 표현을 절대 쓰지 마세요.',
+      '2. 관찰한 사실과 아이가 한 말만 다정하고 담백한 존댓말(~어요/~습니다)로 적으세요. 없는 사실을 지어내지 말고, 메모에 없는 내용은 일반적인 표현으로만 쓰세요.',
+      '3. 아이는 가명(' + nm + ')으로만 부르고, 나이·개월수는 ' + months + '를 참고하되 발달 단계나 나이 비교는 하지 마세요.',
+      '4. 수업 소감(impression)은 카카오톡에 그대로 붙여넣을 3줄입니다. 줄바꿈은 정확히 2개(3개 문장)이며 제목·이모지·번호·불릿을 넣지 마세요.',
+      '5. 각 문장은 25~45자 정도로 짧고 자연스럽게 쓰세요. 과장된 칭찬(최고, 천재 등) 금지.',
+      '',
+      '[수업 정보]',
+      '- 수업 유형: ' + state.mode + ' 수업',
+      '- 날짜: ' + dt + ' / 회차: ' + (state.round || 1) + '회차',
+      '- 주제 키워드: ' + topic,
+      '- 사용 재료: ' + mat,
+      '- 아이 한마디: ' + quote,
+      '- 관찰 메모: ' + (state.memo.trim() || '(미입력)'),
+      '',
+      '[출력 형식 — 아래 키만 가진 JSON 객체 하나만 출력]',
+      '{',
+      '  "impression": "3줄 소감(줄바꿈 \\n 2개)",',
+      '  "summary": "선생님이 발견한 변화 한 줄(60~100자)",',
+      '  "observations": [',
+      '    {"title": "표현 · 구성 (12자 이내)", "body": "관찰한 사실 중심 2문장 이내", "evidence": "근거 한 줄(주제·재료 등, 40자 이내)"},',
+      '    {"title": "재료 · 질감 탐색 (12자 이내)", "body": "관찰한 사실 중심 2문장 이내", "evidence": "사용 재료"},',
+      '    {"title": "이야기 · 아이의 말 (12자 이내)", "body": "아이 발화나 이야기 중심 1~2문장", "evidence": "아이 한마디"}',
+      '  ],',
+      '  "teacherNote": "담당 선생님 관찰 노트 2문단(문단 사이 \\n\\n)",',
+      '  "nextExpectation": "다음 수업/시기 기대 모습 한 줄",',
+      '  "docent": "전시장 도슨트 한마디(관찰 한 줄, 60자 내외)",',
+      '  "exhibitPreface": "전시 서문 2문장 이내"',
+      '}'
+    ].join('\n');
+  }
+  function refreshPrompt() { var el = $('#promptText'); if (el) el.value = buildPrompt(); }
+
+  function copyText(text, okMsg, btn) {
+    function done() {
+      msg(okMsg || '복사했어요.', 'ok');
+      if (btn) { var old = btn.textContent; btn.classList.add('is-done'); btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.classList.remove('is-done'); btn.textContent = old; }, 1600); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { msg('복사하지 못했습니다 — 내용을 길게 눌러 직접 복사해 주세요.', 'err'); }
+    ta.remove();
+  }
+
+  function applyAiJson(text) {
+    var raw = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    var a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+    if (a < 0 || b <= a) { msg('AI 응답에서 JSON 객체를 찾지 못했습니다. { 로 시작해 } 로 끝나는 부분을 붙여넣어 주세요.', 'err'); return; }
+    var obj;
+    try { obj = JSON.parse(raw.slice(a, b + 1)); } catch (e) { msg('JSON을 읽지 못했습니다: ' + e.message, 'err'); return; }
+    var filled = [];
+    ['impression', 'summary', 'nextExpectation', 'teacherNote', 'docent', 'exhibitTitle', 'exhibitPreface', 'workTitle'].forEach(function (k) {
+      if (typeof obj[k] === 'string' && obj[k].trim()) { state.out[k] = obj[k].trim(); filled.push(k); }
+    });
+    if (Array.isArray(obj.observations)) {
+      for (var i = 0; i < 3 && i < obj.observations.length; i++) {
+        var o = obj.observations[i] || {};
+        if (typeof o.title === 'string') state.out.observations[i].title = o.title;
+        if (typeof o.body === 'string') state.out.observations[i].body = o.body;
+        if (typeof o.evidence === 'string') state.out.observations[i].evidence = o.evidence;
+      }
+      filled.push('observations');
+    }
+    if (!filled.length) { msg('AI 응답에 반영할 수 있는 키(impression, summary, observations 등)가 없습니다.', 'err'); return; }
+    if (!state.out.workTitle) state.out.workTitle = state.topic.trim();
+    if (!state.out.workMaterial) state.out.workMaterial = state.material.trim();
+    if (!state.out.workQuote) state.out.workQuote = state.quote.trim();
+    if (!state.out.workDate) state.out.workDate = monthDot(state.sessionDate);
+    fillOutputInputs(); updateLint(); syncJson(); saveDraft();
+    msg('AI 응답을 반영했습니다 (' + filled.join(', ') + '). 내용을 꼭 읽고 교사가 고쳐 주세요.', 'ok');
+  }
+
+  /* ---------- JSON 블록 · 전달 ---------- */
+  function payloadWorks(forExhibit) {
+    var o = state.out;
+    var title = (o.workTitle || state.topic || '오늘의 작품').trim();
+    var base = { title: title, material: (o.workMaterial || state.material).trim(), note: (o.docent || '').trim() };
+    if (forExhibit) { base.quote = (o.workQuote || state.quote || '').trim(); base.date = (o.workDate || monthDot(state.sessionDate) || '').trim(); }
+    var arr = [];
+    if (state.photos[0]) { base.img = state.photos[0].img; base.w = state.photos[0].w; base.h = state.photos[0].h; base.kb = state.photos[0].kb; }
+    arr.push(base);
+    for (var i = 1; i < state.photos.length; i++) {
+      var w = { img: state.photos[i].img, w: state.photos[i].w, h: state.photos[i].h, kb: state.photos[i].kb, title: title + ' ' + (i + 1), material: base.material, note: '' };
+      if (forExhibit) { w.quote = ''; w.date = base.date; }
+      arr.push(w);
+    }
+    return arr;
+  }
+  function buildReportPayload() {
+    var o = state.out;
+    var nm = state.childName.trim() || '아이';
+    return {
+      childName: nm,
+      age: state.age || ageFromMonths(state.months) || '만 6세',
+      periodStart: state.periodStart || '2026-07',
+      periodEnd: state.periodEnd || '2026-12',
+      sessions: parseInt(state.sessions, 10) || 1,
+      teacherName: state.teacherName.trim() || '담당 교사',
+      writtenMonth: (state.sessionDate ? state.sessionDate.slice(0, 7) : (state.periodEnd || yearMonthNow())),
+      summary: (o.summary || '').trim(),
+      nextExpectation: (o.nextExpectation || '').trim(),
+      teacherNote: (o.teacherNote || '').trim(),
+      observations: o.observations.map(function (x) { return { title: (x.title || '').trim(), body: (x.body || '').trim(), evidence: (x.evidence || '').trim() }; }),
+      works: payloadWorks(false)
+    };
+  }
+  function buildExhibitPayload() {
+    var o = state.out;
+    var nm = state.childName.trim() || '아이';
+    return {
+      childName: nm,
+      age: state.age || ageFromMonths(state.months) || '만 6세',
+      title: (o.exhibitTitle || '').trim() || (nm + '의 첫 번째 전시'),
+      periodStart: state.periodStart || '2026-07',
+      periodEnd: state.periodEnd || '2027-06',
+      sessions: parseInt(state.sessions, 10) || 1,
+      exhibitDate: state.exhibitDate || '2027-07',
+      shareUrl: '',
+      preface: (o.exhibitPreface || '').trim(),
+      region: '천안 · 아산',
+      works: payloadWorks(true)
+    };
+  }
+  function syncJson() {
+    var r = $('#jsonReport'), e = $('#jsonExhibit');
+    if (r) r.value = JSON.stringify(buildReportPayload(), null, 2);
+    if (e) e.value = JSON.stringify(buildExhibitPayload(), null, 2);
+  }
+
+  function allText() {
+    var o = state.out, out = [o.impression, o.summary, o.nextExpectation, o.teacherNote, o.docent, o.exhibitTitle, o.exhibitPreface, o.workTitle, o.workMaterial, o.workQuote];
+    o.observations.forEach(function (x) { out.push(x.title, x.body, x.evidence); });
+    return out.join('\n');
+  }
+  function lintHits() {
+    var txt = allText(), hits = [];
+    BAD_WORDS.forEach(function (w) { if (txt.indexOf(w) >= 0 && hits.indexOf(w) < 0) hits.push(w); });
+    return hits;
+  }
+  function updateLint() {
+    var box = $('#lintBox'), hits = lintHits();
+    if (!box) return;
+    if (!allText().trim()) { box.className = 'bd-lint'; box.innerHTML = '<b>표현 점검</b> — 초안을 만들면 자동으로 점검합니다.'; return; }
+    if (hits.length) { box.className = 'bd-lint is-warn'; box.innerHTML = '<b>표현 점검</b> — 점수·등급·비교·판정으로 읽힐 수 있는 표현이 보입니다: ' + hits.map(function (h) { return '‘' + esc(h) + '’'; }).join(', ') + '. 관찰 중심 표현으로 바꿔 주세요.'; }
+    else { box.className = 'bd-lint'; box.innerHTML = '<b>표현 점검</b> — 점수·등급·비교·판정 표현이 보이지 않습니다.'; }
+  }
+  function readyToSend() {
+    var miss = [];
+    if (!state.childName.trim()) miss.push('아이 이름');
+    if (!state.topic.trim()) miss.push('주제 키워드');
+    if (!allText().trim()) miss.push('초안(템플릿으로 만들기 또는 직접 입력)');
+    if (!$('#f-deid').checked) miss.push('비식별화 확인 체크');
+    if (!$('#f-noscore').checked) miss.push('교사 검수 확인 체크');
+    return miss;
+  }
+  function guardSend() {
+    var miss = readyToSend();
+    $('#chkDeidWrap').classList.toggle('is-bad', !$('#f-deid').checked);
+    $('#chkNoScoreWrap').classList.toggle('is-bad', !$('#f-noscore').checked);
+    if (miss.length) { msg('아직 비어 있거나 확인이 필요합니다: ' + miss.join(', '), 'err'); return false; }
+    var hits = lintHits();
+    if (hits.length) { msg('표현 점검에 걸린 말이 있어 보낼 수 없습니다: ' + hits.join(', ') + ' — 관찰 중심 표현으로 고쳐 주세요.', 'err'); return false; }
+    return true;
+  }
+
+  function handoff(kind) {
+    if (!guardSend()) return;
+    var payload = kind === 'exhibit' ? buildExhibitPayload() : buildReportPayload();
+    var key = kind === 'exhibit' ? HANDOFF_EXHIBIT : HANDOFF_REPORT;
+    try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) { msg('브라우저 저장 공간을 쓰지 못했습니다: ' + e.message, 'err'); return; }
+    location.href = (kind === 'exhibit' ? 'exhibition-builder.html?v=20261223v15&import=exhibit' : 'report-builder.html?v=20261223v15&import=report');
+  }
+
+  /* ---------- 저장·불러오기 ---------- */
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return false;
+      Object.keys(state).forEach(function (k) { if (d[k] != null) state[k] = d[k]; });
+      if (!Array.isArray(state.photos)) state.photos = [];
+      if (!state.out || typeof state.out !== 'object') return false;
+      fillInputsFromState();
+      return true;
+    } catch (e) { return false; }
+  }
+  function fillInputsFromState() {
+    $$('[data-k]').forEach(function (el) {
+      var k = el.getAttribute('data-k');
+      if (k === 'age') { if (state.age && !Array.prototype.some.call(el.options, function (o) { return o.value === state.age || o.text === state.age; })) { var op = document.createElement('option'); op.textContent = state.age; el.appendChild(op); } el.value = state.age; return; }
+      el.value = state[k] == null ? '' : state[k];
+    });
+    $$('input[name="pl-mode"]').forEach(function (r) { r.checked = (r.value === state.mode); });
+    fillOutputInputs(); renderPhotos(); refreshPrompt(); updateLint(); syncJson();
+  }
+  function resetAll() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    state.childName = ''; state.months = ''; state.age = '만 6세'; state.teacherName = '';
+    state.periodStart = '2026-07'; state.periodEnd = '2026-12'; state.sessions = 24; state.mode = '정규';
+    state.sessionDate = ''; state.round = 1; state.topic = ''; state.material = ''; state.memo = ''; state.quote = ''; state.exhibitDate = '2027-07'; state.photos = [];
+    state.out = { impression: '', summary: '', nextExpectation: '', teacherNote: '', observations: [{ title: '', body: '', evidence: '' }, { title: '', body: '', evidence: '' }, { title: '', body: '', evidence: '' }], docent: '', workTitle: '', workMaterial: '', workQuote: '', workDate: '', exhibitTitle: '', exhibitPreface: '' };
+    $('#f-deid').checked = false; $('#f-noscore').checked = false; $('#aiResponse').value = '';
+    fillInputsFromState(); msg('새로 시작합니다 — 입력 칸이 비워졌어요.');
+  }
+  function downloadJson() {
+    var data = { tool: 'ai-pipeline', version: 15, savedAt: new Date().toISOString(), state: state };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    var nm = (state.childName || '아이').trim().replace(/[\\/:*?"<>|\s]+/g, '');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '생각미술연구소_수업파이프라인_' + nm + '_' + (state.sessionDate || state.periodEnd || 'data') + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+    msg('내려받았어요: ' + a.download, 'ok');
+  }
+  function importJsonText(text) {
+    var raw = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { msg('JSON을 읽지 못했습니다: ' + e.message, 'err'); return; }
+    var st = d && d.state ? d.state : d;
+    if (!st || typeof st !== 'object' || (!st.out && !st.childName)) { msg('파이프라인 JSON 형식이 아닙니다.', 'err'); return; }
+    Object.keys(state).forEach(function (k) { if (st[k] != null) state[k] = st[k]; });
+    if (!Array.isArray(state.photos)) state.photos = [];
+    fillInputsFromState(); saveDraft();
+    msg('JSON을 불러왔어요 — 내용을 확인하고 이어서 쓰세요.', 'ok');
+  }
+
+  /* ---------- 버튼 ---------- */
+  $('#btnGenerate').addEventListener('click', generateTemplate);
+  $('#btnGenerate2').addEventListener('click', generateTemplate);
+  $('#btnCopyPrompt').addEventListener('click', function () { refreshPrompt(); copyText($('#promptText').value, 'AI 프롬프트를 복사했어요 — ChatGPT·Claude·Gemini에 붙여넣어 주세요.', this); });
+  $('#btnApplyAi').addEventListener('click', function () { applyAiJson($('#aiResponse').value); });
+  $('#btnCopyImpression').addEventListener('click', function () { if (!state.out.impression.trim()) { msg('먼저 수업 소감 3줄을 만들어 주세요.', 'err'); return; } copyText(state.out.impression, '수업 소감 3줄을 복사했어요 — 카톡에 그대로 붙여넣으세요.', this); });
+  $('#btnCopyImpression2').addEventListener('click', function () { if (!state.out.impression.trim()) { msg('먼저 초안을 만들어 주세요.', 'err'); return; } copyText(state.out.impression, '수업 소감 3줄을 복사했어요 — 카톡에 그대로 붙여넣으세요.', this); });
+  $('#btnCopyReportJson').addEventListener('click', function () { syncJson(); copyText($('#jsonReport').value, '성장 리포트 JSON을 복사했어요.', this); });
+  $('#btnCopyExhibitJson').addEventListener('click', function () { syncJson(); copyText($('#jsonExhibit').value, '전시장 JSON을 복사했어요.', this); });
+  $('#btnSendReport').addEventListener('click', function () { handoff('report'); });
+  $('#btnSendExhibit').addEventListener('click', function () { handoff('exhibit'); });
+  $('#btnDownloadJson').addEventListener('click', downloadJson);
+  $('#btnImportJson').addEventListener('click', function () { $('#f-import').click(); });
+  $('#f-import').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { importJsonText(String(rd.result || '')); }; rd.onerror = function () { msg('파일을 읽지 못했습니다.', 'err'); }; rd.readAsText(f, 'utf-8');
+  });
+  $('#btnReset').addEventListener('click', resetAll);
+  $('#f-deid').addEventListener('change', function () { if (this.checked) $('#chkDeidWrap').classList.remove('is-bad'); });
+  $('#f-noscore').addEventListener('change', function () { if (this.checked) $('#chkNoScoreWrap').classList.remove('is-bad'); });
+
+  /* ---------- 시작 ---------- */
+  var restored = loadDraft();
+  if (!restored) { refreshPrompt(); syncJson(); updateLint(); renderPhotos(); }
+  else msg('이 브라우저에 저장해 둔 초안을 불러왔어요. 새로 시작하려면 맨 아래 ‘새로 시작’을 누르세요.');
+  window.__pipeline = { state: state, generate: generateTemplate, buildReportPayload: buildReportPayload, buildExhibitPayload: buildExhibitPayload, lintHits: lintHits, applyAiJson: applyAiJson, importJsonText: importJsonText };
+})();
+</script>
+</body>
+</html>
