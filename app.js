@@ -1,5 +1,5 @@
 /* =========================================================================
-   THINK ART LAB (구 ATELIER VON) — interactions (v11 · 2026-12-21 3D 온라인 전시장 샘플 exhibition-sample.html 연결 · 공통 로직 변경 없음 · v10 2026-12-21 · v9 2026-12-21)
+   THINK ART LAB (구 ATELIER VON) — interactions (v12 · 2026-12-22 리포트·3D 전시장 v12 반영 · 공통 로직 변경 없음 · v11 2026-12-21 · v10 2026-12-21)
    - header state, mobile CTA, back-to-top
    - hero film with poster-first fallback, mobile drawer (scroll lock / Esc / scrim / focus trap)
    - scroll reveal, FAQ, curriculum stage jump

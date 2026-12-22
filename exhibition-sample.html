@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>서아의 첫 번째 전시 — 3D 온라인 전시장 (가상 샘플) | 생각미술연구소</title>
-<meta name="description" content="가상의 샘플입니다. 만 6세 김서아 어린이의 1년(48회) 작품 8점을 3D 온라인 전시장에 걸어 감상하는 샘플입니다. 가상 샘플 · 실제 원생 전시 아님.">
+<meta name="description" content="가상의 샘플입니다. 만 6세 김서아 어린이의 1년(48회) 작품 중 서아가 직접 고른 여덟 점을 3D 온라인 전시장에 걸어 감상하는 샘플입니다. 가상 샘플 · 실제 원생 전시 아님.">
 <meta name="theme-color" content="#F7F4ED">
 <link rel="canonical" href="https://jeonseungwan22-web.github.io/atelier-von/exhibition-sample.html">
 <meta property="og:site_name" content="생각미술연구소 (THINK ART LAB)">
@@ -27,11 +27,16 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261221v11">
+<link rel="stylesheet" href="styles.css?v=20261222v12">
 <style>
 /* =========================================================================
-   3D 온라인 전시장 샘플 (exhibition-sample.html) — v11 · 2026-12-21
-   • CSS 3D 원근 갤러리(8각 원통형 전시실) — 외부 3D 라이브러리·CDN 없이 100% 동작
+   3D 온라인 전시장 샘플 (exhibition-sample.html) — v12 · 2026-12-22
+   v12 반영 (3사 AI 자문): '서아가 직접 고른 여덟 점' 전시 서문, 3D/2D 간단히 보기 모드(모바일·모션 감소 기본 2D),
+   3D·2D 전환해도 같은 DOM・WORKS 데이터 하나를 사용, 처음의 그림과 마지막 그림 엔딩(01↔08) · 다시 보기,
+   05번 도슨트에서 6개월 성장 리포트로 연결, 방명록 질문 칩·샘플 응원 문구 정리, 모바일 터치 타깃(화살표 48px·
+   모바일 미니맵 숨김·안전 영역), 도슨트 현재 카드 중앙 스크롤, 포인터 취소/놓친 해제 보강, aria-atomic,
+   공유 문구·QR 안내 정리, 인쇄용 전시 도록 요약(@media print).
+   • v11 유지: CSS 3D 원통형 8각 전시실 — 외부 3D 라이브러리·CDN 없이 100% 동작
    • 작품 8점: 좌우 화살표·스와이프·드래그·키보드·미니맵·도슨트 목록으로 이동
    • 작품 클릭 → 확대 도슨트 모달 / QR 초대장 모달(로컬 QR 생성) / 가족 방명록(localStorage)
    공통 헤더·드로어·푸터·버튼·모달·동의 박스는 styles.css 공통 규칙을 그대로 씁니다.
@@ -209,17 +214,66 @@
 .ex-cta-actions .link-arrow{color:var(--ivory);border-bottom-color:var(--line-light)}
 .ex-cta-actions .link-arrow:hover{border-bottom-color:var(--ivory)}
 
+/* ---- v12: 보기 모드 (3D 전시장 / 2D 간단히 보기) ---- */
+.ex-modebar{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;margin:0 0 12px;background:var(--ivory);border:1px solid var(--line)}
+.ex-mode{min-height:44px;padding:10px 18px;font-size:.82rem;letter-spacing:.02em;color:var(--ink-50);background:transparent;border:1px solid transparent;border-radius:1px;transition:background .3s var(--ease),color .3s var(--ease)}
+.ex-mode:hover{color:var(--ink)}
+.ex-mode[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
+.ex-viewer[data-mode="flat"] .ex-stage{height:auto;min-height:0;overflow:visible;border:0;background:transparent;perspective:none;cursor:default;touch-action:auto}
+.ex-viewer[data-mode="flat"] .ex-room{position:relative;inset:auto;transform:none!important;transform-style:flat;transition:none}
+.ex-viewer[data-mode="flat"] .ex-floor,.ex-viewer[data-mode="flat"] .ex-ceil,.ex-viewer[data-mode="flat"] .ex-mini,.ex-viewer[data-mode="flat"] .ex-arrow,.ex-viewer[data-mode="flat"] .ex-vignette,.ex-viewer[data-mode="flat"] .ex-count{display:none}
+.ex-viewer[data-mode="flat"] .ex-panel{position:relative;left:auto;top:auto;margin:0 auto;width:100%;max-width:460px;height:auto;transform:none!important;background:transparent;box-shadow:none;display:none}
+.ex-viewer[data-mode="flat"] .ex-panel.is-active{display:flex}
+.ex-viewer[data-mode="flat"] .ex-panel::after{display:none}
+.ex-viewer[data-mode="flat"] .ex-frame{width:100%}
+.ex-viewer[data-mode="flat"] .ex-mat{width:100%;height:auto;aspect-ratio:4/3}
+.ex-viewer[data-mode="flat"] .ex-mat img{width:100%;height:100%;object-fit:contain}
+.ex-viewer[data-mode="flat"] .ex-plaque{width:100%}
+.ex-viewer[data-mode="flat"] .ex-ai{right:20px;top:20px}
+
+/* ---- v12: 전시 서문 ---- */
+.ex-preface{margin:0 0 clamp(14px,2vw,22px);padding:clamp(18px,2.4vw,26px);background:var(--sage-pale);border:1px solid rgba(78,91,74,.12);border-left:3px solid var(--sage-deep)}
+.ex-preface-k{display:block;font-size:.64rem;letter-spacing:.16em;color:var(--sage-deep);font-weight:600}
+.ex-preface p{margin-top:6px;font-family:var(--kr-serif);font-size:clamp(1.02rem,1.6vw,1.22rem);line-height:1.8;letter-spacing:-.02em;color:#344031;word-break:keep-all}
+
+/* ---- v12: 처음의 그림과 마지막 그림 ---- */
+.ex-ending{margin-top:clamp(24px,3.4vw,40px);padding:clamp(20px,2.8vw,34px);background:var(--paper);border:1px solid var(--line-soft);border-top:2px solid var(--terra)}
+.ex-ending h3{margin-top:4px;font-family:var(--kr-serif);font-size:clamp(1.16rem,1.9vw,1.5rem);font-weight:400;letter-spacing:-.03em;line-height:1.4}
+.ex-ending > p{margin-top:10px;font-size:.86rem;line-height:1.9;color:var(--ink-70);word-break:keep-all}
+.ex-ending-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2vw,22px);align-items:center;margin-top:18px}
+.ex-ending-pair figure{position:relative;margin:0;background:var(--cream);border:1px solid var(--line-soft)}
+.ex-ending-pair img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ex-ending-pair figcaption{padding:10px 12px;font-size:.76rem;line-height:1.6;color:var(--ink-50);background:var(--paper);border-top:1px solid var(--line-soft)}
+.ex-ending-pair figcaption b{display:block;color:var(--ink);font-weight:500;font-size:.86rem}
+.ex-ending-ar{font-family:var(--serif);font-size:1.6rem;color:var(--terra-deep)}
+.ex-ending-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px}
+.ex-ending-actions .btn{min-height:46px}
+
+/* ---- v12: 방명록 질문 칩 · 도슨트 리포트 링크 ---- */
+.ex-gb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ex-gb-chips-k{display:block;width:100%;font-size:.68rem;color:var(--ink-50)}
+.ex-gb-chip-btn{min-height:38px;padding:7px 12px;font-size:.76rem;color:var(--ink-70);background:var(--ivory);border:1px solid var(--line);border-radius:100px}
+.ex-gb-chip-btn:hover{border-color:var(--ink);color:var(--ink)}
+.ex-dm-link{margin-top:14px}
+.ex-dm-link a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.8rem;color:var(--ink-70);border-bottom:1px solid var(--line);text-decoration:none}
+.ex-dm-link a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---- v12: 인쇄용 도록(화면 숨김) ---- */
+.ex-print-archive,.ex-print-mark{display:none}
+
 @media (max-width:900px){
   .ex-inv-layout,.ex-guest-grid,.ex-dm{grid-template-columns:1fr}
   .ex-gb-form{position:static}
   .ex-invite{max-width:430px}
+  .ex-ending-pair{grid-template-columns:1fr;gap:10px}
+  .ex-ending-ar{justify-self:center;line-height:1;transform:rotate(90deg)}
 }
 @media (max-width:820px){
   .ex-stage{--pw:340px;--ph:430px;--fw:292px;--fh:342px;--r:420px;--dolly:255px;--persp:700px;height:clamp(400px,112vw,470px)}
   .ex-ribbon-badge{margin-left:0}
-  .ex-arrow{width:42px;height:42px}
-  .ex-arrow--prev{left:8px}
-  .ex-arrow--next{right:8px}
+  .ex-arrow{width:48px;height:48px}
+  .ex-arrow--prev{left:6px}
+  .ex-arrow--next{right:6px}
   .ex-mini{gap:2px;padding:4px 6px}
   .ex-mini button{width:20px;height:20px;font-size:.54rem}
   .ex-plaque{padding:8px 10px;gap:8px}
@@ -238,9 +292,38 @@
   .ex-cta .btn{width:100%}
   .ex-gb-form .btn{width:100%}
   .ex-inv-actions .btn{flex:1 1 100%}
+  .ex-mini{display:none}
+  .ex-ending-actions .btn{width:100%}
+  .ex-modebar{width:100%}
+  .ex-mode{flex:1 1 0;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
   .ex-room{transition:none}
+}
+
+/* ---- v12: 인쇄 / PDF 저장 — 3D 대신 전시 도록 요약 ---------------------- */
+@media print{
+  .site-head,.drawer,.drawer-scrim,.m-cta,.to-top,.page-foot,.site-foot,.modal,.toast,.skip,
+  .ex-viewer,.ex-modebar,.ex-head-actions,.ex-inv-actions,.ex-gb-form,.ex-cta,.ex-ending-actions,.ex-docent,.ex-hint{display:none!important}
+  body,.page-exhibit{background:#fff}
+  body{padding-top:16px!important;padding-bottom:24px!important}
+  .page-exhibit .wrap{max-width:100%;padding:0 6mm}
+  .page-exhibit .sec{padding:10px 0}
+  .reveal{opacity:1!important;transform:none!important}
+  .ex-print-mark{display:block;position:fixed;top:0;left:0;right:0;text-align:right;font-size:7pt;letter-spacing:.02em;color:#555;padding:2px 12px;background:#fff;z-index:99}
+  .ex-print-archive{display:block;margin-top:8mm}
+  .ex-print-archive h2{font-size:15pt;line-height:1.4}
+  .ex-pa-lead{margin-top:4px;font-size:8.5pt;line-height:1.7;color:#444}
+  .ex-pa-list{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin-top:5mm}
+  .ex-pa-item{display:grid;grid-template-columns:28mm 1fr;gap:4mm;break-inside:avoid;border-bottom:1px solid #ccc;padding-bottom:4mm}
+  .ex-pa-item img{width:28mm;height:auto;display:block;border:1px solid #ccc}
+  .ex-pa-item h3{font-size:10.5pt;line-height:1.4}
+  .ex-pa-item p{font-size:8pt;line-height:1.55;margin-top:2px;color:#333}
+  .ex-pa-note{margin-top:4mm;font-size:7.5pt;line-height:1.6;color:#555}
+  .ex-ending,.ex-invite,.ex-gb-item,.ex-preface{break-inside:avoid}
+  .ex-ending-pair{grid-template-columns:1fr auto 1fr!important}
+  .ex-ending-ar{transform:none!important}
+  h2,h3{break-after:avoid}
 }
 </style>
 <noscript><style>.reveal,.art{opacity:1!important;transform:none!important}</style></noscript>
@@ -326,7 +409,7 @@
   <ul class="ex-meta" aria-label="전시 정보">
     <li>만 6세 · 김서아 어린이</li>
     <li>2026.07 – 2027.06 · 48회 수업</li>
-    <li>1년의 작품 8점</li>
+    <li>48회 수업 중 서아가 고른 8점</li>
     <li>천안 · 아산</li>
   </ul>
 
@@ -336,7 +419,7 @@
   </div>
 
   <div class="ex-head-actions">
-    <button class="btn btn-dark" id="openInviteTop" type="button">QR 초대장 보기 <span class="arr" aria-hidden="true">→</span></button>
+    <button class="btn btn-dark" id="openInviteTop" type="button">가족에게 전시장 초대하기 <span class="arr" aria-hidden="true">→</span></button>
     <a class="link-arrow" href="report-sample.html">6개월 성장 리포트 샘플로 돌아가기 <span aria-hidden="true">→</span></a>
   </div>
 </header>
@@ -347,10 +430,20 @@
     <header class="sub-head reveal">
       <span class="eyebrow"><span class="no">01</span> 3D Gallery</span>
       <h2 class="display-s" id="exGalleryHeading">걸어 들어오는<br>3D 온라인 전시장</h2>
-      <p>1년 동안 서아가 그리고 만든 작품 여덟 점을 3D 전시실 벽면에 걸었습니다. 좌우 화살표·스와이프·드래그로 걸어 다니며 감상하고, 작품을 누르면 도슨트의 이야기가 열립니다.</p>
+      <p>1년 동안 서아가 그리고 만든 작품 중 서아가 직접 고른 여덟 점을 3D 전시실 벽면에 걸었습니다. 좌우 화살표·스와이프·드래그로 걸어 다니며 감상하고, 작품을 누르면 도슨트의 이야기가 열립니다.</p>
     </header>
 
-    <div class="ex-viewer reveal" id="exViewer">
+    <blockquote class="ex-preface reveal">
+      <span class="ex-preface-k">전시 서문</span>
+      <p>1년 동안 서아는 매주 한 장씩 그렸어요. 그중에서 서아가 직접 여덟 점을 골랐습니다.<br>천천히 걸어 보세요.</p>
+    </blockquote>
+
+    <div class="ex-modebar reveal" role="group" aria-label="전시장 보기 방식">
+      <button class="ex-mode" type="button" data-mode="3d" aria-pressed="true">3D 전시장</button>
+      <button class="ex-mode" type="button" data-mode="flat" aria-pressed="false">2D 간단히 보기</button>
+    </div>
+
+    <div class="ex-viewer reveal" id="exViewer" data-mode="3d">
       <div class="ex-stage" id="exStage" role="group" tabindex="0" aria-roledescription="3D 전시장 뷰어" aria-label="서아의 3D 온라인 전시장. 좌우 화살표, 스와이프, 아래 도슨트 목록으로 작품 사이를 이동합니다.">
         <div class="ex-room" id="exRoom">
           <div class="ex-floor" aria-hidden="true"></div>
@@ -359,7 +452,7 @@
           <!-- 01 -->
           <article class="ex-panel" data-i="0" style="--a:0deg">
             <button class="ex-frame" type="button" data-open="0" aria-label="1번 작품 우리 가족 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/report-before.jpg" width="960" height="720" alt="동그라미 얼굴 셋과 작은 해를 크레파스로 그린 1개월차 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/report-before.jpg" width="960" height="720" alt="동그라미 얼굴 셋과 작은 해를 크레파스로 그린 1개월차 예시 작품" loading="eager" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>01</span><b>우리 가족</b><em>2026.07</em></div>
@@ -367,7 +460,7 @@
           <!-- 02 -->
           <article class="ex-panel" data-i="1" style="--a:45deg">
             <button class="ex-frame" type="button" data-open="1" aria-label="2번 작품 MY FAMILY — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/report-work.jpg" width="960" height="800" alt="MY FAMILY라고 쓴 위에 가족 셋과 하트를 그린 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/report-work.jpg" width="960" height="800" alt="MY FAMILY라고 쓴 위에 가족 셋과 하트를 그린 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>02</span><b>MY FAMILY</b><em>2026.09</em></div>
@@ -375,7 +468,7 @@
           <!-- 03 -->
           <article class="ex-panel" data-i="2" style="--a:90deg">
             <button class="ex-frame" type="button" data-open="2" aria-label="3번 작품 손도장 하트 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/work-05.jpg" width="859" height="1074" alt="주황색 손도장 두 개와 가운데 빨간 하트를 찍은 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/work-05.jpg" width="859" height="1074" alt="주황색 손도장 두 개와 가운데 빨간 하트를 찍은 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>03</span><b>손도장 하트</b><em>2026.10</em></div>
@@ -383,7 +476,7 @@
           <!-- 04 -->
           <article class="ex-panel is-far" data-i="3" style="--a:135deg">
             <button class="ex-frame" type="button" data-open="3" aria-label="4번 작품 아빠 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/work-08.jpg" width="1000" height="1250" alt="Father라고 쓰고 빨간 옷을 입은 아빠를 사인펜으로 그린 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/work-08.jpg" width="1000" height="1250" alt="Father라고 쓰고 빨간 옷을 입은 아빠를 사인펜으로 그린 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>04</span><b>아빠</b><em>2026.11</em></div>
@@ -391,7 +484,7 @@
           <!-- 05 -->
           <article class="ex-panel is-far" data-i="4" style="--a:180deg">
             <button class="ex-frame" type="button" data-open="4" aria-label="5번 작품 우리 동네 우리 가족 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/report-after.jpg" width="960" height="720" alt="가족 셋이 손을 잡고 집과 고양이, 나무, 꽃, 구름, 해를 그린 6개월차 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/report-after.jpg" width="960" height="720" alt="가족 셋이 손을 잡고 집과 고양이, 나무, 꽃, 구름, 해를 그린 6개월차 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>05</span><b>우리 동네 우리 가족</b><em>2026.12</em></div>
@@ -399,7 +492,7 @@
           <!-- 06 -->
           <article class="ex-panel is-far" data-i="5" style="--a:225deg">
             <button class="ex-frame" type="button" data-open="5" aria-label="6번 작품 분필 정원 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/work-06.jpg" width="1200" height="800" alt="바닥에 분필로 꽃과 나비, 해를 크게 그린 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/work-06.jpg" width="1200" height="800" alt="바닥에 분필로 꽃과 나비, 해를 크게 그린 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>06</span><b>분필 정원</b><em>2027.02</em></div>
@@ -407,7 +500,7 @@
           <!-- 07 -->
           <article class="ex-panel" data-i="6" style="--a:270deg">
             <button class="ex-frame" type="button" data-open="6" aria-label="7번 작품 말과 공주 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/work-02.jpg" width="1000" height="1250" alt="알록달록한 갈기의 말과 빨간 옷을 입은 공주를 그린 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/work-02.jpg" width="1000" height="1250" alt="알록달록한 갈기의 말과 빨간 옷을 입은 공주를 그린 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>07</span><b>말과 공주</b><em>2027.04</em></div>
@@ -415,7 +508,7 @@
           <!-- 08 -->
           <article class="ex-panel" data-i="7" style="--a:315deg">
             <button class="ex-frame" type="button" data-open="7" aria-label="8번 작품 보라 꽃과 웃는 얼굴 — 확대 도슨트 보기">
-              <span class="ex-mat"><img src="assets/work-03.jpg" width="1000" height="1250" alt="보라색 꽃과 웃는 얼굴을 사인펜으로 그린 예시 작품" decoding="async"></span>
+              <span class="ex-mat"><img src="assets/work-03.jpg" width="1000" height="1250" alt="보라색 꽃과 웃는 얼굴을 사인펜으로 그린 예시 작품" loading="lazy" decoding="async"></span>
               <span class="ex-ai">AI 예시</span>
             </button>
             <div class="ex-plaque"><span>08</span><b>보라 꽃과 웃는 얼굴</b><em>2027.06</em></div>
@@ -446,7 +539,7 @@
       </div>
 
       <div class="ex-nowbar">
-        <div class="ex-now" aria-live="polite">
+        <div class="ex-now" aria-live="polite" aria-atomic="true">
           <span class="ex-now-k" id="exNowK">01 · 2026.07 · 1개월차 · 1회차</span>
           <b id="exNowT">우리 가족</b>
           <span class="ex-now-m" id="exNowM">크레파스 3색 · 8절 도화지</span>
@@ -464,7 +557,31 @@
         <li><button class="ex-doc" type="button" data-go="6" aria-current="false"><img src="assets/work-02.jpg" width="42" height="42" alt="" decoding="async"><span><small>07 · 2027.04</small><b>말과 공주</b></span></button></li>
         <li><button class="ex-doc" type="button" data-go="7" aria-current="false"><img src="assets/work-03.jpg" width="42" height="42" alt="" decoding="async"><span><small>08 · 2027.06</small><b>보라 꽃과 웃는 얼굴</b></span></button></li>
       </ol>
-      <p class="ex-hint">좌우 화살표·스와이프·드래그로 작품 사이를 걸어 보세요. 위 미니맵(1–8)이나 아래 도슨트 목록으로 바로 이동할 수 있고, 작품을 누르면 큰 도슨트가 열립니다. (키보드 ← → 지원)</p>
+      <p class="ex-hint">좌우 화살표·스와이프·드래그로 작품 사이를 걸어 보세요. 위 미니맵(1–8)이나 아래 도슨트 목록으로 바로 이동할 수 있고, 작품을 누르면 큰 도슨트가 열립니다. (키보드 ← → 지원) 휴대폰에서는 ‘2D 간단히 보기’로도 편하게 볼 수 있어요.</p>
+    </div>
+
+    <!-- v12: 처음의 그림과 마지막 그림 (1년의 엔딩 시트) -->
+    <div class="ex-ending reveal" id="exEnding">
+      <span class="eyebrow"><span class="no">Ending</span> 1년 전 첫 장, 그리고 지금</span>
+      <h3>처음의 그림과 마지막 그림</h3>
+      <p>2026년 7월, 서아가 처음으로 가족을 그렸습니다. 그리고 1년 뒤, 서아는 보라색 꽃과 웃는 얼굴을 그림에 담았습니다. 두 작품 사이에는 1년 동안의 수업과 새로운 재료, 여러 가지 이야기와 작은 시도들이 쌓여 있습니다.</p>
+      <div class="ex-ending-pair">
+        <figure>
+          <span class="ex-ai">AI 예시</span>
+          <img src="assets/report-before.jpg" width="960" height="720" alt="동그라미 얼굴 셋과 작은 해를 크레파스로 그린 첫 작품, 우리 가족" loading="lazy" decoding="async">
+          <figcaption><b>처음 · 우리 가족</b>2026.07 · 1개월차</figcaption>
+        </figure>
+        <span class="ex-ending-ar" aria-hidden="true">→</span>
+        <figure>
+          <span class="ex-ai">AI 예시</span>
+          <img src="assets/work-03.jpg" width="1000" height="1250" alt="보라색 꽃과 웃는 얼굴을 사인펜으로 그린 마지막 작품" loading="lazy" decoding="async">
+          <figcaption><b>마지막 · 보라 꽃과 웃는 얼굴</b>2027.06 · 12개월차</figcaption>
+        </figure>
+      </div>
+      <div class="ex-ending-actions">
+        <button class="btn btn-line" id="exReplay" type="button">처음부터 다시 보기</button>
+        <a class="link-arrow" href="#guestbook">가족 방명록에 한 줄 남기기 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -481,11 +598,11 @@
       <div class="ex-inv-copy reveal">
         <p>조부모님, 이모, 삼촌께 링크 하나만 보내면 됩니다. 초대장의 QR을 찍거나 링크를 열면 3D 전시장이 바로 열립니다.</p>
         <ul class="ex-inv-notes">
-          <li><b>QR로 열기</b>스마트폰 카메라로 초대장의 QR을 비춰 주세요.</li>
+          <li><b>QR로 열기</b>인쇄한 초대장이나 다른 화면의 QR을 카메라로 찍어 주세요. 같은 폰이라면 ‘초대 링크 복사’를 이용해 주세요.</li>
           <li><b>링크로 보내기</b>‘초대 링크 복사’를 눌러 메신저에 붙여넣습니다. 캐시용 주소 꼬리표(?v=…)는 빼고 전달됩니다.</li>
           <li><b>가족 방명록</b>전시장에 들어온 가족은 아래 방명록에 한 줄 응원을 남길 수 있습니다.</li>
         </ul>
-        <button class="btn btn-dark ex-inv-open" id="openInviteSection" type="button">QR 초대장 보기 <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-dark ex-inv-open" id="openInviteSection" type="button">가족에게 전시장 초대하기 <span class="arr" aria-hidden="true">→</span></button>
       </div>
 
       <div class="reveal" data-d="1">
@@ -493,10 +610,10 @@
           <div class="ex-inv-top"><span>THINK ART LAB</span><span class="ex-inv-badge">가상 샘플</span></div>
           <p class="ex-inv-k">초대합니다</p>
           <h3 class="ex-inv-t">서아의 첫 번째 전시</h3>
-          <p class="ex-inv-sub">2026.07 – 2027.06 · 48회 수업의 기록<br>서아가 그리고 만든 여덟 점</p>
+          <p class="ex-inv-sub">2026.07 – 2027.06 · 48회 수업의 기록<br>서아가 직접 고른 여덟 점</p>
           <p class="ex-inv-date"><span>2027.07</span><span>온라인 3D 전시장</span></p>
           <div class="ex-inv-qr" id="inviteQr"></div>
-          <p class="ex-inv-qrn">스마트폰 카메라로 QR을 찍어 주세요</p>
+          <p class="ex-inv-qrn">QR은 인쇄한 초대장이나 다른 화면에서 찍어 주세요. 같은 폰이면 링크를 복사해 주세요.</p>
           <div class="ex-inv-actions">
             <button class="btn btn-dark" type="button" data-copy-link>초대 링크 복사</button>
             <button class="btn btn-line" type="button" data-share-link>공유하기</button>
@@ -522,7 +639,7 @@
         <ul class="ex-gb-list" id="gbList" aria-live="polite">
           <li class="ex-gb-item"><div class="ex-gb-head"><span class="ex-gb-name">할머니</span><span class="ex-gb-chip">가상 샘플</span></div><p class="ex-gb-msg">서아야, 우리 서아가 가족을 이렇게 그렸네. 할머니도 보러 갈게.</p></li>
           <li class="ex-gb-item"><div class="ex-gb-head"><span class="ex-gb-name">엄마</span><span class="ex-gb-chip">가상 샘플</span></div><p class="ex-gb-msg">첫 장부터 한 장씩 다 모아 두었어. 우리 서아의 첫 전시, 정말 멋져.</p></li>
-          <li class="ex-gb-item"><div class="ex-gb-head"><span class="ex-gb-name">아빠</span><span class="ex-gb-chip">가상 샘플</span></div><p class="ex-gb-msg">말 갈기가 제일 멋있다. 다음엔 같이 말 그려 보자.</p></li>
+          <li class="ex-gb-item"><div class="ex-gb-head"><span class="ex-gb-name">아빠</span><span class="ex-gb-chip">가상 샘플</span></div><p class="ex-gb-msg">말 갈기 색이 정말 다양하네. 다음엔 같이 말 그려 보자.</p></li>
         </ul>
         <p class="ex-gb-count" id="gbCount">응원 3개 · 그중 내가 남긴 응원 0개</p>
       </div>
@@ -531,9 +648,15 @@
         <span class="ex-gb-k">한 줄 응원 남기기</span>
         <label class="ex-gb-field"><span>이름 (선택)</span><input id="gbName" name="gbName" type="text" maxlength="12" autocomplete="off" placeholder="예: 할머니"></label>
         <label class="ex-gb-field"><span>응원 한마디</span><input id="gbMsg" name="gbMsg" type="text" maxlength="60" autocomplete="off" placeholder="서아야, 첫 전시 축하해!"></label>
+        <div class="ex-gb-chips" role="group" aria-label="응원 문장 예시">
+          <span class="ex-gb-chips-k">이런 한 줄은 어때요? 누르면 위 칸에 들어가요.</span>
+          <button type="button" class="ex-gb-chip-btn" data-gb-chip="이건 어떻게 그렸어?">이건 어떻게 그렸어?</button>
+          <button type="button" class="ex-gb-chip-btn" data-gb-chip="여기 누가 살아?">여기 누가 살아?</button>
+          <button type="button" class="ex-gb-chip-btn" data-gb-chip="다음엔 뭘 그리고 싶어?">다음엔 뭘 그리고 싶어?</button>
+        </div>
         <p class="ex-gb-err" id="gbErr" hidden role="alert"></p>
         <button class="btn btn-dark" type="submit">응원 남기기 <span class="arr" aria-hidden="true">→</span></button>
-        <p class="ex-gb-note">남긴 응원은 이 브라우저(기기)에만 저장되는 체험용입니다. 다른 사람에게는 보이지 않으며, ‘지우기’로 언제든 지울 수 있습니다.</p>
+        <p class="ex-gb-note">이 방명록은 샘플 체험이에요. 남긴 응원은 지금 쓰는 이 브라우저(기기)에만 저장되고, 다른 가족이나 선생님에게는 전달되지 않습니다. ‘지우기’로 언제든 지울 수 있습니다.</p>
       </form>
     </div>
   </div>
@@ -582,6 +705,15 @@
       </a>
     </nav>
   </div>
+</section>
+
+<div class="ex-print-mark" aria-hidden="true">가상 샘플 · 실제 원생 전시 아님 · AI 예시 이미지 — 생각미술연구소</div>
+<!-- ============================ v12: 인쇄 전용 전시 도록 요약(화면 숨김) ============================ -->
+<section class="ex-print-archive" id="exPrintArchive" aria-label="인쇄용 전시 도록 요약">
+  <h2>서아의 첫 번째 전시 — 인쇄 도록</h2>
+  <p class="ex-pa-lead">2026.07 – 2027.06 · 48회 수업 · 서아가 직접 고른 여덟 점 (화면의 3D 전시장 대신 작품과 글을 쪽으로 정리했습니다.)</p>
+  <div class="ex-pa-list" id="exPaList"></div>
+  <p class="ex-pa-note">가상 샘플 · 실제 원생 전시 아님 · AI 예시 이미지 — 생각미술연구소 THINK ART LAB · 천안 · 아산 · 정규 5세–초6 · 문의 jeonseungwan22-web.github.io/atelier-von/contact.html</p>
 </section>
 
 </main>
@@ -644,7 +776,7 @@
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261221v11" defer></script>
+<script src="app.js?v=20261222v12" defer></script>
 <script>
 (function () {
   'use strict';
@@ -677,7 +809,8 @@
       img: 'assets/report-after.jpg', w: 960, h: 720,
       alt: '가족 셋이 손을 잡고 집과 고양이, 나무, 꽃, 구름, 해를 그린 6개월차 예시 작품',
       quote: '비 오는 날 하늘이다.',
-      note: '손을 잇는 선을 길게 그어 가족이 서로 손을 잡게 했고, 집·고양이·나무·꽃·구름이 한 장면에 자리를 잡았습니다.' },
+      note: '손을 잇는 선을 길게 그어 가족이 서로 손을 잡게 했고, 집·고양이·나무·꽃·구름이 한 장면에 자리를 잡았습니다.',
+      report: 'report-sample.html#compare' },
     { no: '06', title: '분필 정원', date: '2027.02', round: '8개월차 · 31회차', material: '분필 · 넓은 바닥',
       img: 'assets/work-06.jpg', w: 1200, h: 800,
       alt: '바닥에 분필로 꽃과 나비, 해를 크게 그린 예시 작품',
@@ -743,7 +876,7 @@
     if (navigator.share) {
       navigator.share({
         title: '서아의 첫 번째 전시 — 3D 온라인 전시장 (가상 샘플) | 생각미술연구소',
-        text: '서아의 1년 작품 8점을 담은 3D 온라인 전시장 샘플에 초대합니다.',
+        text: '서아의 첫 번째 전시에 초대해요 🎨 서아가 직접 고른 그림 여덟 점이에요. 구경하시고 한마디만 남겨 주세요. (가상 샘플)',
         url: url
       }).catch(function (err) {
         if (!err || err.name !== 'AbortError') copyLink(url);
@@ -968,10 +1101,10 @@
         '<div class="ex-inv-top"><span>THINK ART LAB</span><span class="ex-inv-badge">가상 샘플</span></div>' +
         '<p class="ex-inv-k">초대합니다</p>' +
         '<h2 class="ex-inv-t" id="modalHeading">서아의 첫 번째 전시</h2>' +
-        '<p class="ex-inv-sub">2026.07 – 2027.06 · 48회 수업의 기록<br>서아가 그리고 만든 여덟 점</p>' +
+        '<p class="ex-inv-sub">2026.07 – 2027.06 · 48회 수업의 기록<br>서아가 직접 고른 여덟 점</p>' +
         '<p class="ex-inv-date"><span>2027.07</span><span>온라인 3D 전시장</span></p>' +
         '<div class="ex-inv-qr" id="qrModal"></div>' +
-        '<p class="ex-inv-qrn">스마트폰 카메라로 QR을 찍어 주세요</p>' +
+        '<p class="ex-inv-qrn">QR은 인쇄한 초대장이나 다른 화면에서 찍어 주세요. 같은 폰이면 링크를 복사해 주세요.</p>' +
         '<div class="ex-inv-actions"><button class="btn btn-dark" type="button" data-copy-link>초대 링크 복사</button><button class="btn btn-line" type="button" data-share-link>공유하기</button></div>' +
         '<p class="ex-inv-foot">생각미술연구소 THINK ART LAB · 가상 샘플 · 실제 원생 전시 아님</p>' +
       '</article></div>';
@@ -993,6 +1126,7 @@
         '<p class="ex-dm-mat">사용 재료 · ' + esc(w.material) + '</p>' +
         '<blockquote class="ex-dm-quote"><b>서아의 한마디</b><p class="ex-dm-q">“' + esc(w.quote) + '”</p></blockquote>' +
         '<p class="ex-dm-note"><b>선생님의 관찰 한 줄</b>' + esc(w.note) + '</p>' +
+        (w.report ? '<p class="ex-dm-link"><a href="' + w.report + '">6개월 성장 리포트에서 이 작품의 관찰 보기 <span aria-hidden="true">→</span></a></p>' : '') +
         '<div class="ex-dm-nav"><button type="button" data-dm-prev>← 이전 작품</button><span class="ex-dm-num">' + w.no + ' / 08</span><button type="button" data-dm-next>다음 작품 →</button></div>' +
       '</div></article>');
     if (focusSel) {
@@ -1015,8 +1149,16 @@
   var nowM = document.getElementById('exNowM');
   var countNo = document.getElementById('exCountNo');
   var idx = 0, step = 0;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function syncDocent(i) {
+    if (!docBtns.length || !docBtns[i] || !docBtns[i].scrollIntoView) return;
+    try {
+      docBtns[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    } catch (e) {}
+  }
 
   function update() {
     panels.forEach(function (p) {
@@ -1037,6 +1179,7 @@
     if (nowT) nowT.textContent = w.title;
     if (nowM) nowM.textContent = w.material;
     if (countNo) countNo.textContent = w.no;
+    syncDocent(idx);
   }
 
   function go(target) {
@@ -1128,6 +1271,15 @@
       if (suppressClick) { e.stopPropagation(); e.preventDefault(); }
     }, true);
     stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    /* v12: 손가락이 영역 밖에서 떨어지거나 브라우저가 세로 스크롤을 가져간 경우도 확실히 정리 */
+    window.addEventListener('pointerup', function (e) { if (dragging) dragEnd(e.clientX, e.clientY); });
+    window.addEventListener('pointercancel', function () {
+      if (!dragging) return;
+      dragging = false;
+      if (stage) stage.classList.remove('is-dragging');
+      if (room) room.style.setProperty('--drag', '0deg');
+      pointerId = null;
+    });
   }
 
   /* ======================================================================
@@ -1137,7 +1289,7 @@
   var GB_SAMPLES = [
     { n: '할머니', m: '서아야, 우리 서아가 가족을 이렇게 그렸네. 할머니도 보러 갈게.' },
     { n: '엄마', m: '첫 장부터 한 장씩 다 모아 두었어. 우리 서아의 첫 전시, 정말 멋져.' },
-    { n: '아빠', m: '말 갈기가 제일 멋있다. 다음엔 같이 말 그려 보자.' }
+    { n: '아빠', m: '말 갈기 색이 정말 다양하네. 다음엔 같이 말 그려 보자.' }
   ];
   var gbMine = (function () {
     try {
@@ -1192,6 +1344,17 @@
     if (e.target.closest('[data-share-link]')) { e.preventDefault(); sharePage(); return; }
     if (e.target.closest('[data-dm-prev]')) { e.preventDefault(); go(idx - 1); openDocent(idx, '.ex-dm-nav [data-dm-prev]'); return; }
     if (e.target.closest('[data-dm-next]')) { e.preventDefault(); go(idx + 1); openDocent(idx, '.ex-dm-nav [data-dm-next]'); return; }
+    var chipBtn = e.target.closest('[data-gb-chip]');
+    if (chipBtn) {
+      e.preventDefault();
+      var chipEl = document.getElementById('gbMsg');
+      if (chipEl) {
+        chipEl.value = chipBtn.getAttribute('data-gb-chip') || '';
+        chipEl.focus();
+        if (chipEl.setSelectionRange) chipEl.setSelectionRange(chipEl.value.length, chipEl.value.length);
+      }
+      return;
+    }
     var del = e.target.closest('[data-gb-del]');
     if (del) {
       e.preventDefault();
@@ -1210,6 +1373,54 @@
   if (openTop) openTop.addEventListener('click', openInvite);
   if (openSec) openSec.addEventListener('click', openInvite);
 
+  /* ======================================================================
+     v12: 보기 모드 (3D 전시장 ↔ 2D 간단히 보기)
+     같은 DOM·WORKS 데이터만 쓰고 표시는 CSS가 맡습니다. 모바일·모션 감소는 2D로 시작.
+     ====================================================================== */
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.ex-mode'));
+  function setMode(mode) {
+    if (!viewer) return;
+    var m = mode === 'flat' ? 'flat' : '3d';
+    viewer.setAttribute('data-mode', m);
+    modeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false');
+    });
+  }
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+  });
+  (function () {
+    var small = !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches);
+    setMode((reduceMotion || small) ? 'flat' : '3d');
+  })();
+
+  var replayBtn = document.getElementById('exReplay');
+  if (replayBtn) replayBtn.addEventListener('click', function () {
+    go(0);
+    if (stage && stage.scrollIntoView) {
+      try { stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+    }
+  });
+
+  /* ======================================================================
+     v12: 인쇄용 전시 도록 — 화면의 WORKS 데이터와 같은 내용으로 생성
+     ====================================================================== */
+  (function buildPrintArchive() {
+    var host = document.getElementById('exPaList');
+    if (!host) return;
+    var html = '';
+    WORKS.forEach(function (w) {
+      html += '<article class="ex-pa-item">' +
+        '<img src="' + w.img + '" width="' + w.w + '" height="' + w.h + '" alt="' + esc(w.alt) + '" loading="lazy" decoding="async">' +
+        '<div><h3>' + w.no + ' · ' + esc(w.title) + ' <small>(' + w.date + ' · ' + w.round + ')</small></h3>' +
+        '<p>재료 · ' + esc(w.material) + '</p>' +
+        '<p>“' + esc(w.quote) + '”</p>' +
+        '<p>' + esc(w.note) + '</p></div>' +
+      '</article>';
+    });
+    host.innerHTML = html;
+  })();
+
   /* 초기화 */
   gbRender();
   update();
@@ -1225,7 +1436,9 @@
     qrEncode: qrEncode,
     qrSvg: qrSvg,
     openDocent: openDocent,
-    openInvite: openInvite
+    openInvite: openInvite,
+    setMode: setMode,
+    mode: function () { return viewer ? viewer.getAttribute('data-mode') : null; }
   };
 })();
 </script>
