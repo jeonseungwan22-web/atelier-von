@@ -1531,10 +1531,14 @@ b,strong{font-weight:600}
   }
 
   function render(data) {
-    state = data || {};
-    state.childName = String(state.childName || '').trim() || '아이';
-    state.sessions = parseInt(state.sessions, 10) || 0;
-    state.title = String(state.title || '').trim() || (state.childName + '의 첫 번째 전시');
+    /* 들어온 데이터 객체를 직접 고치지 않도록 얕은 복사본으로 상태를 만듭니다.
+       (생성기 미리보기에서 같은 객체를 계속 넘기므로 원본을 바꾸면 기본 전시 제목이 굳어 버립니다.) */
+    var d = {}, k;
+    for (k in (data || {})) { if (Object.prototype.hasOwnProperty.call(data, k)) d[k] = data[k]; }
+    d.childName = String(d.childName || '').trim() || '아이';
+    d.sessions = parseInt(d.sessions, 10) || 0;
+    d.title = String(d.title || '').trim() || (d.childName + '의 첫 번째 전시');
+    state = d;
     buildWorks(state);
     var root = document.getElementById('exRoot');
     if (!root) return;
