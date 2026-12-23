@@ -13,6 +13,91 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ------------------------------------------------------------ UTM attribution · visit log · intake mirror (v18 · 2026-12-23) */
+  var AV_API_URL = 'https://script.google.com/macros/s/AKfycbw4RDxx7OUwGYTomN2v_kGvlGWkw39mtYEF2c1urXx2KvUQGUaO2ZmPnpqTNnLp8C-Idw/exec';
+  var AV_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var AV_ATTR_KEY = 'av_utm_attr_v1';
+  var AV_SID_KEY = 'av_visit_sid_v1';
+  var AV_LOGGED_KEY = 'av_visit_logged_v1';
+  function avUuid() {
+    try {
+      var a = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(a);
+      var s = ''; for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+      return s;
+    } catch (e) { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+  }
+  function avUrlUtm() {
+    var p = new URLSearchParams(location.search || ''); var o = {};
+    AV_UTM_KEYS.forEach(function (k) { if (p.get(k)) o[k] = String(p.get(k)).slice(0, 80); });
+    return o;
+  }
+  var AV_ATTR = (function () {
+    var cur = avUrlUtm(); var stored = null;
+    try { stored = JSON.parse(localStorage.getItem(AV_ATTR_KEY) || 'null'); } catch (e) {}
+    if (cur.utm_source || cur.utm_content) {
+      var a = {
+        source: String(cur.utm_source || '').toLowerCase(), medium: String(cur.utm_medium || '').toLowerCase(),
+        campaign: cur.utm_campaign || '', content: String(cur.utm_content || '').toUpperCase(),
+        landing: location.pathname, raw: String(location.search || '').replace(/^\?/, '').slice(0, 300), ts: Date.now()
+      };
+      try { localStorage.setItem(AV_ATTR_KEY, JSON.stringify(a)); } catch (e) {}
+      return a;
+    }
+    if (stored && stored.ts && (Date.now() - stored.ts) < 30 * 24 * 3600 * 1000) return stored;
+    return { source: 'direct', medium: '', campaign: '', content: '', landing: '', raw: '', ts: 0 };
+  })();
+  function avUtmQuery() {
+    var parts = ['utm_source=' + encodeURIComponent(AV_ATTR.source || 'direct')];
+    if (AV_ATTR.medium) parts.push('utm_medium=' + encodeURIComponent(AV_ATTR.medium));
+    if (AV_ATTR.campaign) parts.push('utm_campaign=' + encodeURIComponent(AV_ATTR.campaign));
+    if (AV_ATTR.content) parts.push('utm_content=' + encodeURIComponent(AV_ATTR.content));
+    return parts.join('&');
+  }
+  function avPost(payload) {
+    try {
+      fetch(AV_API_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(function () {});
+    } catch (e) {}
+  }
+  function avSid() {
+    var sid = '';
+    try { sid = sessionStorage.getItem(AV_SID_KEY) || ''; } catch (e) {}
+    if (!sid) { sid = 'V' + Date.now().toString(36) + avUuid(); try { sessionStorage.setItem(AV_SID_KEY, sid); } catch (e) {} }
+    return sid;
+  }
+  function avLogVisit() {
+    try {
+      var path = location.pathname.replace(/^.*\//, '/');
+      if (path === '/' || path === '') path = '/index.html';
+      if (path !== '/index.html' && path !== '/contact.html') return;
+      if (!AV_ATTR || AV_ATTR.source === 'direct') return;
+      var sid = avSid();
+      var logged = [];
+      try { logged = JSON.parse(sessionStorage.getItem(AV_LOGGED_KEY) || '[]'); } catch (e) {}
+      if (logged.indexOf(path) >= 0) return;
+      logged.push(path); try { sessionStorage.setItem(AV_LOGGED_KEY, JSON.stringify(logged)); } catch (e) {}
+      var isNew = sessionStorage.getItem('av_visit_started') !== '1';
+      try { sessionStorage.setItem('av_visit_started', '1'); } catch (e) {}
+      var e2e = /[?&]e2e=1/.test(location.search || '');
+      avPost({ action: 'logVisit', payload: {
+        eventId: sid.slice(0, 24) + '-' + (path === '/index.html' ? 'IDX' : 'CNT'),
+        sessionId: sid.slice(0, 40), page: path,
+        utm_source: AV_ATTR.source, utm_medium: AV_ATTR.medium, utm_campaign: AV_ATTR.campaign, utm_content: AV_ATTR.content,
+        referrer: document.referrer || 'direct', newSession: isNew, note: e2e ? 'E2E검증' : ''
+      }});
+    } catch (e) {}
+  }
+  function avSendInquiry(payload, ref) {
+    var d = new Date(); function p2(n) { return n < 10 ? '0' + n : '' + n; }
+    var ts = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+    avPost({ action: 'ingestInquiry', payload: {
+      ref: ref, ts: ts, name: payload.guardian_name, phone: payload.phone, age: payload.child_age, region: payload.region,
+      program: payload.program, message: payload.message,
+      utm_source: AV_ATTR.source, utm_medium: AV_ATTR.medium, utm_campaign: AV_ATTR.campaign, utm_content: AV_ATTR.content,
+      utmRaw: AV_ATTR.raw, page: location.pathname
+    }});
+  }
+  avLogVisit();
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -650,9 +735,7 @@
     return true;
   }
   function getUtm() {
-    var params = new URLSearchParams(location.search || '');
-    var u = params.get('utm_source') || params.get('utm_medium') || '';
-    if (u) return u.slice(0, 60);
+    if (AV_ATTR && AV_ATTR.source) return String(AV_ATTR.source).slice(0, 60);
     try { if (document.referrer) return 'referral'; } catch (e) {}
     return 'direct';
   }
@@ -716,7 +799,7 @@
     if (payload.program) params.set(GF_ENTRY.program, payload.program);
     if (payload.message) params.set(GF_ENTRY.message, payload.message);
     params.set(GF_ENTRY.privacy_consent, GF_CONSENT_VALUE);
-    params.set(GF_ENTRY.source, [payload.source_page, payload.source_path, payload.utm_source, location.href].join(' / ').slice(0, 500));
+    params.set(GF_ENTRY.source, [payload.source_page, payload.source_path, avUtmQuery(), location.href].join(' / ').slice(0, 500));
 
     submitting = true;
     btnSubmit.disabled = true;
@@ -726,6 +809,7 @@
 
     fetch(GF_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: params })
       .then(function () {
+        try { avSendInquiry(payload, ref); } catch (err) {}
         var rec = {
           ts: Date.now(), phone: digits, program: payload.program, ref: ref,
           guardian_name: payload.guardian_name, child_age: payload.child_age,

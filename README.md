@@ -797,3 +797,21 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
 - 라이브: https://jeonseungwan22-web.github.io/atelier-von/index.html?v=20261223v17
 - 커밋: `e2afad8`(17개 HTML·styles.css·counsel.*·README v17 본 반영) → `acdaeea`(README 해시) → `10d11b3`(리포트 생성기 도입 문단·AI 파이프라인 안내 보완)
 - 드라이브 아카이브 `v17_브레이닝6사고·5~9세집중` + `00_홈페이지_버전_변경이력` 누적.
+
+## 2026-12-23 · 18차 — 광고·UTM 추적 · 유입 문의 DB · 관리자 인트라넷 (v18, `admin.html`)
+
+- **`admin.html` 신설** — 광고·UTM·유입 문의·ROAS 관리자 전용 인트라넷(`<meta name="robots" content="noindex, nofollow, noarchive">`).
+  - **ID + PIN 로그인**: 브라우저에서 `SHA-256('h1:'+ID+':'+PIN)` → challenge nonce 서명(`proof = SHA-256(nonce + '|' + 저장해시)`)으로 서버 검증. PIN·해시는 HTML/응답에 포함하지 않음, 5회 실패 시 15분 잠금, 세션 8시간(`sessionStorage`).
+  - **성과 대시보드**: 총 광고비·노출·클릭·CTR·CPC·방문·문의·CPA·체험 전환·정규 등록·예상/실제 매출·ROAS, 채널별·소재별 성과표와 막대 그래프, 일별 추이, 최근 유입 문의·최근 방문(UTM), 자동집계 검산(16항목).
+  - **문의 관리**: 검색(접수번호·이름·연락처·지역·소재·메모), 채널/소재ID/상태 필터, 행 클릭 상세 드로어(상태·담당교사·체험일시·상담메모 저장), CSV 다운로드(UTF-8 BOM).
+  - **광고 소재 · UTM**: 8종 소재 썸네일(`assets/ads-v2/*.jpg`)·UTM 4종·랜딩 URL 원클릭 복사·새 소재 추가(UTM 링크 자동 생성).
+  - **광고비 · 클릭 입력**: 날짜·채널·소재ID 업서트(직접 입력), CSV 일괄 업로드(양식 다운로드), Meta Marketing API·네이버 검색광고 API 동기화 모듈 호출(키 미설정 시 건너뜀).
+  - **사용자 · 설정**: 내 계정·PIN 변경·연결 상태.
+- **`app.js` UTM 귀속 추적(v18)** — 모든 공개 페이지에서 `utm_source/medium/campaign/content`를 캡처해 `localStorage`(30일)에 보관.
+  - `index.html`·`contact.html`에 UTM으로 랜딩하면 세션당 페이지별 1회 `방문_UTM_로그`로 자동 전송(신규 세션 구분).
+  - 문의 폼: 기존 Google Forms 전송은 그대로 두고, `유입경로/페이지` 문자열에 `utm_source=…` 쿼리를 추가. 제출 성공 시 `문의_유입DB`로 즉시 미러 기록(접수번호 중복 차단).
+  - 다른 페이지의 `app.js?v=` 캐시 문자열도 `20261223v18`로 갱신(로직 변경은 `app.js`·`admin.html`만).
+- **연동 구조**: Apps Script Web App(`생각미술연구소 광고·UTM 인트라넷 API`) ↔ Google Sheet `34_생각미술연구소_광고소재_UTM_인트라넷DB`
+  (`광고소재_마스터`·`문의_유입DB`·`사용자`·`대시보드_요약`·`일별_광고지출_성과`·`방문_UTM_로그`·`등록_결제`·`변경로그`).
+  기존 Google Form 응답 시트(`1GbN9…`)는 15분 주기 `syncLegacy`로 보정 이관. 스프레드시트 ID·PIN 해시·광고 API 토큰은 공개 페이지에 없음.
+- **검증**: 로컬·라이브 Playwright 1280×900·390×844 — 로그인, 탭 전환, 필터, 상세 저장, 광고비 저장, 콘솔 오류 0, 가로 넘침 0px.
