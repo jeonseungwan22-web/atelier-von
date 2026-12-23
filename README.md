@@ -795,4 +795,5 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
 - 로컬·라이브 Playwright Chromium(390×844 · 1280×900): 전체 17개 HTML 콘솔·페이지 오류 **0**, 가로 넘침 **0px**, HTTP 200. `report-builder` 미리보기에 여섯 흐름·다음 두 달 방향 렌더 확인, `ai-pipeline` 템플릿 초안→`nextDirection`·`flows` JSON 확인, `counsel` 연령 선택→슬라이드 정상.
 - 검수 스크립트·결과·스크린샷: 핸드오프 `🎨-생각미술연구소-브레이닝-6사고-5-9세-집중-반영/reports/{local,live}/`
 - 라이브: https://jeonseungwan22-web.github.io/atelier-von/index.html?v=20261223v17
+- 커밋: `e2afad8` (17개 HTML·styles.css·counsel.*·README v17 반영)
 - 드라이브 아카이브 `v17_브레이닝6사고·5~9세집중` + `00_홈페이지_버전_변경이력` 누적.
