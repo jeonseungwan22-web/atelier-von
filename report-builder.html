@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261223v15">
+<link rel="stylesheet" href="styles.css?v=20261223v17">
 <style>
 /* =========================================================================
    생각미술연구소 — 제작 도구 UI (report-builder.html / exhibition-builder.html 공통)
@@ -127,6 +127,12 @@ body.bd{background:var(--ivory)}
   .bd-msg{flex:1 1 100%;order:-1}
   .bd-top-tag{display:none}
 }
+
+/* ---- v17 생성기: 생각 흐름 선택 칩 ---- */
+.bd-flows{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.bd-flow{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;background:var(--ivory,#F7F4ED);border:1px solid var(--line-soft,rgba(41,43,40,.09));font-size:.8rem;line-height:1.4;cursor:pointer}
+.bd-flow input{width:16px;height:16px;margin:0}
+.bd-flow.is-on{background:var(--sage-pale,#E7EBE2);border-color:var(--sage-deep,#4E5B4A)}
 </style>
 </head>
 <body class="is-sub bd">
@@ -138,8 +144,8 @@ body.bd{background:var(--ivory)}
     <span class="bd-tag">교사·원장용 제작 도구</span>
     <nav class="bd-top-links" aria-label="관련 링크">
       <a href="report-sample.html">샘플 리포트 보기</a>
-      <a href="exhibition-builder.html?v=20261223v15">3D 전시장 생성기</a>
-      <a href="ai-pipeline.html?v=20261223v15">AI 보조 파이프라인</a>
+      <a href="exhibition-builder.html?v=20261223v17">3D 전시장 생성기</a>
+      <a href="ai-pipeline.html?v=20261223v17">AI 보조 파이프라인</a>
       <a href="notes.html">기록 안내</a>
     </nav>
   </div>
@@ -224,6 +230,19 @@ body.bd{background:var(--ivory)}
             <label class="bd-f"><span class="bd-l">근거 한 줄 <small>선택</small></span><input class="bd-in" type="text" maxlength="90" data-obs-k="evidence"></label>
           </div>
         </details>
+        <label class="bd-f" for="f-nextdir"><span class="bd-l">다음 두 달 방향 한 줄 <small>두 달마다 보내는 정기 피드백 · 점수·등급 대신</small></span>
+          <textarea class="bd-ta" id="f-nextdir" maxlength="200" rows="2" data-k="nextDirection" placeholder="예: 요즘은 관찰·상상을 즐기고 있어요. 다음 두 달은 연결(내 경험 담기) 놀이로 넓혀 볼게요"></textarea></label>
+        <div class="bd-f">
+          <span class="bd-l">요즘 즐겨 보인 생각 흐름 <small>선택 · 여러 개 고를 수 있어요</small></span>
+          <div class="bd-flows" role="group" aria-label="여섯 가지 생각 흐름">
+            <label class="bd-flow"><input type="checkbox" data-flow="관찰"> 관찰 · 자세히 보기</label>
+            <label class="bd-flow"><input type="checkbox" data-flow="질문"> 질문 · 왜 그럴까?</label>
+            <label class="bd-flow"><input type="checkbox" data-flow="연결"> 연결 · 내 경험 잇기</label>
+            <label class="bd-flow"><input type="checkbox" data-flow="상상"> 상상 · 바꿔 보기</label>
+            <label class="bd-flow"><input type="checkbox" data-flow="선택"> 선택 · 재료·구도 고르기</label>
+            <label class="bd-flow"><input type="checkbox" data-flow="표현"> 표현 · 나답게 완성하기</label>
+          </div>
+        </div>
         <label class="bd-f" for="f-next"><span class="bd-l">다음 시기 기대 모습 <small>04 ‘다음 6개월의 여정’ 도입 문단</small></span>
           <textarea class="bd-ta" id="f-next" maxlength="300" rows="2" data-k="nextExpectation" placeholder="예: 다음 6개월 수업에서 함께 해 볼 것은 장면과 입체, 그리고 1년의 전시입니다."></textarea></label>
       </section>
@@ -809,6 +828,23 @@ b,strong{font-weight:600}
   .rp-work{break-inside:avoid}
   .rp-foot{display:none!important}
 }
+
+/* ---- v17 결과물: 여섯 가지 생각 흐름 + 다음 두 달 방향 ---- */
+.rp-think .think6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin-top:clamp(20px,2.8vw,32px);background:var(--line,rgba(41,43,40,.16));border:1px solid var(--line,rgba(41,43,40,.16));padding:0;list-style:none}
+.rp-think .think6 li{background:var(--ivory,#F7F4ED);padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;min-width:0}
+.rp-think .t6-no{font-family:var(--serif);font-style:italic;font-size:.82rem;line-height:1;color:var(--terra-deep,#AE6A50)}
+.rp-think .think6 b{margin-top:10px;font-family:var(--kr-serif);font-weight:400;font-size:clamp(1.02rem,1.35vw,1.22rem);letter-spacing:-.03em;line-height:1.3}
+.rp-think .think6 em{display:block;margin-top:3px;font-style:normal;font-size:.7rem;color:var(--sage-deep,#4E5B4A);line-height:1.5}
+.rp-think .think6 p{margin-top:8px;font-size:.78rem;line-height:1.75;color:var(--ink-70,#4C4F48);word-break:keep-all}
+.rp-think .think6 li.is-now{background:var(--sage-pale,#E7EBE2)}
+.rp-think .t6-tag{display:inline-flex;align-self:flex-start;margin-top:10px;padding:3px 9px;border-radius:100px;font-size:.64rem;line-height:1.5;background:var(--sage-deep,#4E5B4A);color:var(--ivory,#F7F4ED)}
+.rp-direction{margin-top:clamp(22px,3vw,32px);padding:clamp(20px,2.6vw,30px);background:var(--sage-pale,#E7EBE2);border:1px solid rgba(78,91,74,.12);border-left:3px solid var(--sage-deep,#4E5B4A)}
+.rp-direction-k{display:block;font-size:.66rem;letter-spacing:.12em;color:var(--sage-deep,#4E5B4A);font-weight:600}
+.rp-direction p{margin-top:8px;font-family:var(--kr-serif);font-size:clamp(1.02rem,1.7vw,1.34rem);line-height:1.62;letter-spacing:-.02em;color:#344031;word-break:keep-all}
+.rp-think-note{margin-top:14px;font-size:.76rem;line-height:1.8;color:var(--ink-50,#6E7168);word-break:keep-all}
+@media (max-width:980px){.rp-think .think6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.rp-think .think6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.rp-think .think6{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}.rp-direction{break-inside:avoid}}
 </script>
 <script type="text/plain" id="tplRuntime">(function () {
   'use strict';
@@ -981,6 +1017,35 @@ b,strong{font-weight:600}
     var nextLead = nextExp
       ? nl2br(nextExp)
       : '다음 6개월 수업에서 함께 해 볼 것은 장면과 입체, 그리고 전시입니다.';
+    /* ---------- 02.5 여섯 가지 생각 흐름 + 다음 두 달 방향 (v17) ---------- */
+    var FLOWS = [
+      ['관찰', '자세히 보기', '사물을 오래 들여다보며, 지나쳤던 결을 발견합니다.'],
+      ['질문', '왜 그럴까?', '정답을 찾기보다, 궁금한 것을 자기 말로 묻습니다.'],
+      ['연결', '내 경험 잇기', '본 것과 내 기억, 내 마음을 이어 붙입니다.'],
+      ['상상', '바꿔 보기', '‘만약에…’ 하며 다른 모습과 상황을 떠올립니다.'],
+      ['선택', '재료·구도 고르기', '무엇으로, 어떻게 담을지 스스로 고릅니다.'],
+      ['표현', '나답게 완성하기', '고른 방법으로 끝까지, 자기만의 작품을 완성합니다.']
+    ];
+    var flows = Array.isArray(d.flows) ? d.flows : [];
+    var nextDirection = String(d.nextDirection || '').trim() || '요즘 즐겨 보인 흐름을 살펴, 다음 두 달은 어떤 흐름으로 넓혀 볼지 한 줄로 적어 주세요.';
+    var thinkBlock = '<section class="sec rp-think" id="think6" aria-labelledby="thinkHeading">' +
+      '<div class="wrap">' +
+        '<header class="sub-head">' +
+          '<span class="eyebrow"><span class="no">02.5</span> 여섯 가지 생각 흐름</span>' +
+          '<h2 class="display-s" id="thinkHeading">그림보다 먼저,<br>생각이 자라는 여섯 가지 흐름</h2>' +
+          '<p>생각미술연구소는 한 번의 수업 안에서 아이가 여섯 가지 생각의 흐름을 오간다고 봅니다. ' + esc(name) + josa(name, '이', '가') + ' 요즘 즐겨 보인 흐름에 표시해 두었습니다.</p>' +
+        '</header>' +
+        '<ol class="think6 think6--report">' +
+        FLOWS.map(function (f) {
+          var on = flows.indexOf(f[0]) >= 0;
+          return '<li' + (on ? ' class="is-now"' : '') + '><span class="t6-no">' + pad2(FLOWS.indexOf(f) + 1) + '</span><b>' + f[0] + '</b><em>' + f[1] + '</em><p>' + f[2] + '</p>' + (on ? '<span class="t6-tag">요즘 즐겨요</span>' : '') + '</li>';
+        }).join('') +
+        '</ol>' +
+        '<aside class="rp-direction" aria-label="다음 두 달 방향"><span class="rp-direction-k">두 달마다 드리는 한 줄 · 다음 두 달 방향</span><p>“' + esc(nextDirection) + '”</p></aside>' +
+        '<p class="rp-think-note">아이의 모습은 ‘함께 해보기 → 따라 해보기 → 스스로 즐기기’처럼 말로만 전해 드립니다. 숫자로 나눈 단계도, 등급도 매기지 않습니다.</p>' +
+      '</div>' +
+    '</section>' +
+    '';
     var thumbA = n ? '<span class="rp-ex-fr"><img src="' + first.img + '" alt="" loading="lazy"></span>' : '';
     var thumbB = n > 1 ? '<span class="rp-ex-fr mid"><img src="' + last.img + '" alt="" loading="lazy"></span>' : (n ? '<span class="rp-ex-fr mid"><img src="' + first.img + '" alt="" loading="lazy"></span>' : '');
 
@@ -1048,6 +1113,8 @@ b,strong{font-weight:600}
     worksBlock +
 
     pointsBlock +
+
+    thinkBlock +
 
     '<section class="sec rp-growth" id="growth" aria-labelledby="growthHeading">' +
       '<div class="wrap">' +
@@ -1188,7 +1255,7 @@ b,strong{font-weight:600}
       '<div class="wrap rp-foot-in">' +
         '<span class="rp-foot-brand">THINK ART LAB<span>생각미술연구소</span></span>' +
         '<p>생각하는 아이가, 자신만의 세상을 그립니다. · 천안 · 아산 — 1:1 방문 창작미술</p>' +
-        '<p class="rp-foot-legal">저희는 소중한 아이들의 얼굴을 광고로 사용하지 않습니다. · 정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>' +
+        '<p class="rp-foot-legal">저희는 소중한 아이들의 얼굴을 광고로 사용하지 않습니다. · 5~9세(유아~초2) 집중 · 체험수업은 유료(1회 체험비 별도)</p>' +
       '</div>' +
     '</footer>' +
 
@@ -1256,13 +1323,13 @@ b,strong{font-weight:600}
   var PAGE_CSS = $('#tplPageCss').textContent;
   var RUNTIME = $('#tplRuntime').textContent;
   var MAX_WORKS = 8, MAX_SIDE = 1200, JPEG_Q = 0.8;
-  var pendingWorks = [], HANDOFF_KEY = 'tal-pipeline-handoff-report-v15';
+  var pendingWorks = [], HANDOFF_KEY = 'tal-pipeline-handoff-report-v17';
   var BAD_WORDS = ['점수', '등급', '우수', '상위', '하위', '뒤처', '부족', '1등', '일등', '꼴찌', '영재', '천재', '정상', '지연', '판정', '서열', '또래보다', '최고', '최하', '제일 잘'];
 
   var state = {
     childName: '', age: '만 6세', periodStart: '2026-07', periodEnd: '2026-12', sessions: 24,
     teacherName: '', writtenMonth: '2026-12',
-    summary: '', nextExpectation: '', teacherNote: '',
+    summary: '', nextExpectation: '', nextDirection: '', flows: [], teacherNote: '',
     observations: [{ title: '', body: '', evidence: '' }, { title: '', body: '', evidence: '' }, { title: '', body: '', evidence: '' }],
     works: []
   };
@@ -1386,7 +1453,7 @@ b,strong{font-weight:600}
   }
 
   function collectText() {
-    var out = [state.summary, state.nextExpectation, state.teacherNote];
+    var out = [state.summary, state.nextExpectation, state.nextDirection, state.teacherNote];
     state.observations.forEach(function (o) { out.push(o.title, o.body, o.evidence); });
     state.works.forEach(function (w) { out.push(w.title, w.material, w.note); });
     return out.join('\n');
@@ -1450,6 +1517,15 @@ b,strong{font-weight:600}
   form.addEventListener('input', onField);
   form.addEventListener('change', function (e) {
     onField(e);
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-flow')) {
+      var fv = e.target.getAttribute('data-flow');
+      var ix = state.flows.indexOf(fv);
+      if (e.target.checked && ix < 0) state.flows.push(fv);
+      if (!e.target.checked && ix >= 0) state.flows.splice(ix, 1);
+      var fl = e.target.closest('.bd-flow'); if (fl) fl.classList.toggle('is-on', e.target.checked);
+      schedule();
+      return;
+    }
     if (e.target && e.target.id === 'f-deid') $('#chkDeidWrap').classList.remove('is-bad');
     if (e.target && e.target.id === 'f-noscore') $('#chkNoScoreWrap').classList.remove('is-bad');
   });
@@ -1561,12 +1637,18 @@ b,strong{font-weight:600}
       var i = parseInt(el.closest('[data-obs]').getAttribute('data-obs'), 10);
       el.value = (state.observations[i] && state.observations[i][el.getAttribute('data-obs-k')]) || '';
     });
+    $$('[data-flow]').forEach(function (el) {
+      var on = state.flows.indexOf(el.getAttribute('data-flow')) >= 0;
+      el.checked = on;
+      var lab = el.closest('.bd-flow'); if (lab) lab.classList.toggle('is-on', on);
+    });
   }
   function applyImportData(payload) {
-    ['childName', 'age', 'periodStart', 'periodEnd', 'teacherName', 'writtenMonth', 'summary', 'nextExpectation', 'teacherNote'].forEach(function (k) {
+    ['childName', 'age', 'periodStart', 'periodEnd', 'teacherName', 'writtenMonth', 'summary', 'nextExpectation', 'nextDirection', 'teacherNote'].forEach(function (k) {
       if (payload[k] !== undefined && payload[k] !== null && String(payload[k]).trim() !== '') state[k] = payload[k];
     });
     if (parseInt(payload.sessions, 10) > 0) state.sessions = parseInt(payload.sessions, 10);
+    if (Array.isArray(payload.flows)) state.flows = payload.flows.slice();
     if (Array.isArray(payload.observations)) {
       for (var i = 0; i < 3; i++) {
         var o = payload.observations[i] || {};
@@ -1601,7 +1683,7 @@ b,strong{font-weight:600}
       if (rawImp) { applyImportData(JSON.parse(rawImp)); localStorage.removeItem(HANDOFF_KEY); }
       else msg('넘어온 AI 파이프라인 데이터가 없습니다. ai-pipeline.html에서 ‘성장 리포트 생성기로 보내기’를 다시 눌러 주세요.', 'err');
     } catch (errImp) { msg('파이프라인 데이터를 읽지 못했습니다: ' + errImp.message, 'err'); }
-    try { history.replaceState(null, '', location.pathname + '?v=20261223v15'); } catch (errHist) {}
+    try { history.replaceState(null, '', location.pathname + '?v=20261223v17'); } catch (errHist) {}
   }
 })();
 </script>

@@ -27,21 +27,21 @@
   /* ────────────────────────────── 데이터 ────────────────────────────── */
   var AGES = {
     a: {
-      key: 'a', label: '5–7세', min: 40, tag: '40분 · 오감 탐색',
+      key: 'a', label: '5–7세', min: 40, minText: '40', time: '40분', tag: '40분 · 오감 탐색',
       goal: '재료를 만지고 색과 형태를 발견하며 ‘내가 만들었다’는 성취감을 쌓습니다. 손끝의 감각을 먼저 열어 두고, 무엇을 만들지 아이가 고릅니다.',
       act: '내가 좋아하는 것들로 만드는 작은 섬',
       chips: [['크레파스·마커', '#E08A4C'], ['물감', '#5B8FB5'], ['점토', '#B96A4E'], ['색종이', '#8FA57E'], ['자연물', '#7C8A4C']]
     },
     b: {
-      key: 'b', label: '초1–4', min: 50, tag: '50분 · 표현의 자신감',
-      goal: '초1–2는 떠오른 생각을 한 장면으로 구성하는 데, 초3–4는 대상을 오래 관찰하고 질문하며 왜 그렇게 그렸는지 말하는 데 무게를 둡니다.',
-      act: '주말에 있었던 일 한 장면 · 좋아하는 물건 연구하기',
+      key: 'b', label: '8–9세 · 초1–2', min: 50, minText: '50', time: '50분', tag: '50분 · 표현의 자신감',
+      goal: '8~9세(초1~2)는 떠오른 생각을 한 장면으로 구성하고, 질문하고 연결하며 자기 표현을 자신 있게 펼칩니다. 여섯 가지 생각 흐름을 오가며 재료와 구도를 스스로 고릅니다.',
+      act: '주말에 있었던 일 한 장면 · 좋아하는 물건 관찰하기',
       chips: [['수채화·아크릴', '#5B8FB5'], ['색연필', '#C9A24B'], ['오일파스텔', '#9A6FA0'], ['콜라주', '#8FA57E'], ['소묘 연필', '#4C4F48']]
     },
     c: {
-      key: 'c', label: '초5–6', min: 60, tag: '60분 · 프로젝트',
-      goal: '한 시간에 한 작품을 끝내기보다, 계획을 세우고 여러 차례에 걸쳐 작품을 완성합니다. 자기 작품을 자기 언어로 설명하는 힘으로 이어집니다.',
-      act: '내가 바라는 미래의 마을 — 2~4회 연속 프로젝트',
+      key: 'c', label: '초3–6', min: 60, minText: '50~60', time: '50~60분', tag: '기존생 심화 · 형제 예외 · 50~60분',
+      goal: '9세 초과(초3~6)는 기존에 다니던 원생의 심화 과정이거나 형제·자매가 함께 신청하는 경우에만 안내합니다. 관찰과 질문을 넓히고, 계획을 세워 여러 차례에 걸쳐 작품을 완성합니다.',
+      act: '좋아하는 물건 연구하기 · 내가 바라는 미래의 마을 — 연속 프로젝트',
       chips: [['아크릴·캔버스', '#3F5D7A'], ['목탄', '#232520'], ['혼합 매체', '#B98A3E'], ['대형 도화지', '#C9BFA8']]
     }
   };
@@ -222,7 +222,7 @@
     var nm = displayName();
     var cvName = $('#cvName'); if (cvName) cvName.textContent = (nm ? nm + ' ' : '아이 ') + '맞춤 리뷰 · 정규 수업 안내';
     var deckWho = $('#deckWho'); if (deckWho) deckWho.textContent = nm || '아이';
-    var cvAge = $('#cvAge'); if (cvAge) cvAge.textContent = ageOf() ? ageOf().label + ' ' + ageOf().min + '분' : '연령별';
+    var cvAge = $('#cvAge'); if (cvAge) cvAge.textContent = ageOf() ? ageOf().label + ' ' + (ageOf().time || ageOf().min + '분') : '연령별';
   }
 
   function renderReview() {
@@ -277,10 +277,10 @@
     if (!lead) return;
     var a = ageOf();
     lead.textContent = a
-      ? '체험수업에서 써 본 1:1 생각 루틴을 정규 수업에서는 ' + a.label + ' ' + a.min + '분 · 주 1회(월 4회)로 반복하며 깊이를 더합니다.'
+      ? '체험수업에서 써 본 1:1 생각 루틴을 정규 수업에서는 ' + a.label + ' ' + (a.time || a.min + '분') + ' · 주 1회(월 4회)로 반복하며 깊이를 더합니다.'
       : '체험수업에서 써 본 1:1 생각 루틴을 정규 수업에서는 주 1회(월 4회)로 반복하며 깊이를 더합니다.';
     if (c4) c4.textContent = a
-      ? '정규 수업 ' + a.min + '분 동안 한 작품을 끝까지 완성하기'
+      ? '정규 수업 ' + (a.time || a.min + '분') + ' 동안 한 작품을 끝까지 완성하기'
       : '정규 수업 시간 동안 한 작품을 끝까지 완성하기';
     if (note) note.textContent = '수업은 주 1회(월 4회)가 기본이고, 4주·8주 흐름은 아이의 페이스에 맞춰 조정합니다. 4세도 체험수업을 신청할 수 있으며, 시작 시기와 수업 시간은 상담 후 보호자와 함께 정합니다.';
   }
@@ -288,8 +288,8 @@
   function renderAgeSlide() {
     var a = ageOf() || AGES.a;
     var title = $('#curTitle'); if (title) title.textContent = a.label + ' 맞춤 정규 커리큘럼';
-    var lead = $('#curLead'); if (lead) lead.textContent = '지금 손의 힘과 집중 시간에 맞춰 수업 시간과 재료의 깊이를 정합니다. ' + a.label + ' 수업은 ' + a.min + '분 · 주 1회(월 4회)입니다.';
-    var min = $('#curMin'); if (min) min.textContent = a.min;
+    var lead = $('#curLead'); if (lead) lead.textContent = '지금 손의 힘과 집중 시간에 맞춰 수업 시간과 재료의 깊이를 정합니다. ' + a.label + ' 수업은 ' + (a.time || a.min + '분') + ' · 주 1회(월 4회)입니다. 여섯 가지 생각 흐름을 오가며, ‘함께 해보기 → 따라 해보기 → 스스로 즐기기’처럼 말로만 전해 드립니다.';
+    var min = $('#curMin'); if (min) min.textContent = a.minText || a.min;
     var tag = $('#curTag'); if (tag) tag.textContent = a.tag;
     var goal = $('#curGoal'); if (goal) goal.textContent = a.goal;
     var act = $('#curAct'); if (act) act.textContent = a.act;
@@ -317,7 +317,7 @@
     var keys = STRENGTH_ORDER.filter(function (k) { return state.strengths.indexOf(k) >= 0; });
     var ints = INTEREST_ORDER.filter(function (k) { return state.interests.indexOf(k) >= 0; });
     var rows = [
-      ['아이', (nm ? nm + ' · ' : '') + (a ? a.label + ' (' + a.min + '분)' : ''), nm || a],
+      ['아이', (nm ? nm + ' · ' : '') + (a ? a.label + ' (' + (a.time || a.min + '분') + ')' : ''), nm || a],
       ['오늘의 강점', keys.map(function (k) { return STRENGTHS[k].label || k; }).join(', '), keys.length]
     ];
     // 강점 라벨은 카드 문구가 아니라 짧은 이름을 쓴다

@@ -334,3 +334,9 @@ body.deck-open{overflow:hidden !important}
 .out-link span{display:inline-block;transition:transform .35s var(--ease)}
 .out-link:hover{color:var(--ink);border-color:var(--ink)}
 .out-link:hover span{transform:translateX(3px)}
+
+/* ---- v17 (2026-12-23) 두 달마다 다음 두 달 방향 ---- */
+.cs-dir{margin-top:clamp(16px,2.4vw,24px);padding:clamp(16px,2.2vw,22px);background:var(--sage-pale,#E7EBE2);border:1px solid rgba(78,91,74,.14);border-left:3px solid var(--sage-deep,#4E5B4A)}
+.cs-dir-k{display:block;font-size:.64rem;letter-spacing:.12em;color:var(--sage-deep,#4E5B4A);font-weight:600}
+.cs-dir p{margin-top:6px;font-size:.86rem;line-height:1.8;color:var(--ink-70,#4C4F48);word-break:keep-all}
+.cs-dir b{color:var(--ink,#292B28);font-weight:600;margin-right:6px}

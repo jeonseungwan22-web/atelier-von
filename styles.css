@@ -1818,3 +1818,60 @@ body.is-sub .site-head .wordmark .wm-en{color:var(--ink-50)}
 .os-link span{display:inline-block;transition:transform .35s var(--ease)}
 .os-link:hover{color:var(--ink);border-color:var(--ink)}
 .os-link:hover span{transform:translateX(4px)}
+
+
+/* =========================================================================
+   v17 (2026-12-23) — 브레이닝 6사고 프레임(서술형) · 5~9세(유아~초2) 집중
+   ※ v1~v16 규칙은 지우지 않고 아래 v17 규칙을 덧붙여 누적합니다.
+   ========================================================================= */
+
+/* ---- 공감 훅 + 여섯 가지 생각 흐름 ---- */
+.sec-empathy{background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.em-quote{max-width:840px;margin:0 auto;text-align:center}
+.em-quote .display-s{margin-top:10px}
+.em-lead{margin-top:18px;font-size:.95rem;line-height:1.95;color:var(--ink-70);word-break:keep-all}
+.em-lead b{color:var(--ink);font-weight:600}
+.think6-head{margin-top:clamp(40px,5vw,64px);text-align:center}
+.think6-head .sec-lead{margin:12px auto 0;max-width:660px;font-size:.9rem;line-height:1.9;color:var(--ink-70);word-break:keep-all}
+.think6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin-top:clamp(20px,2.8vw,32px);background:var(--line);border:1px solid var(--line);padding:0;list-style:none}
+.think6 li{background:var(--ivory);padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;min-width:0}
+.t6-no{font-family:var(--serif);font-style:italic;font-size:.82rem;line-height:1;color:var(--terra-deep)}
+.think6 b{margin-top:10px;font-family:var(--kr-serif);font-weight:400;font-size:clamp(1.02rem,1.35vw,1.22rem);letter-spacing:-.03em;line-height:1.3}
+.think6 em{display:block;margin-top:3px;font-style:normal;font-size:.7rem;letter-spacing:.01em;color:var(--sage-deep);line-height:1.5}
+.think6 p{margin-top:8px;font-size:.78rem;line-height:1.75;color:var(--ink-70);word-break:keep-all}
+.think6-note{margin-top:16px;font-size:.78rem;line-height:1.8;color:var(--ink-50);word-break:keep-all}
+.think6-note b{color:var(--ink-70);font-weight:500}
+@media (max-width:980px){.think6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.think6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- 교육과정: 집중/심화 표시 ---- */
+.stage-flag{display:inline-flex;align-items:center;margin-left:8px;padding:4px 10px;border-radius:100px;font-size:.66rem;letter-spacing:.02em;line-height:1.3;vertical-align:middle;white-space:nowrap}
+.stage-flag--focus{background:var(--sage-pale);color:var(--sage-deep);border:1px solid rgba(78,91,74,.18)}
+.stage-flag--deep{background:var(--cream);color:var(--terra-deep);border:1px solid rgba(201,130,104,.3)}
+.stage-note{margin-top:12px;padding:10px 12px;background:var(--ivory);border-left:2px solid var(--sage-deep);font-size:.78rem;line-height:1.75;color:var(--ink-70);word-break:keep-all}
+.sj-chip .sj-flag{display:block;font-size:.62rem;letter-spacing:.01em;color:var(--terra-deep)}
+
+/* ---- 기록: 두 달마다 다음 두 달 방향 ---- */
+.output-extra{
+  margin-top:clamp(14px,2vw,22px);padding:clamp(18px,2.4vw,26px);
+  background:var(--sage-pale);border:1px solid rgba(78,91,74,.14);border-left:3px solid var(--sage-deep);
+  display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:clamp(12px,2vw,28px);align-items:start;
+}
+.oe-k{display:block;font-size:.66rem;letter-spacing:.12em;color:var(--sage-deep);font-weight:600}
+.oe-t{margin-top:4px;font-family:var(--kr-serif);font-weight:400;font-size:clamp(1.04rem,1.5vw,1.24rem);letter-spacing:-.03em;line-height:1.45;color:var(--ink)}
+.output-extra p{font-size:.85rem;line-height:1.85;color:#3B4638;word-break:keep-all}
+.output-extra q{display:block;margin-top:8px;font-family:var(--kr-serif);font-size:clamp(.98rem,1.4vw,1.12rem);line-height:1.6;color:var(--ink);quotes:"“" "”"}
+@media (max-width:760px){.output-extra{grid-template-columns:1fr}}
+
+/* ---- 리포트: 여섯 흐름 표시 + 다음 두 달 방향 ---- */
+.think6 li.is-now{background:var(--sage-pale)}
+.think6 li.is-next{background:var(--paper)}
+.t6-tag{display:inline-flex;align-self:flex-start;margin-top:10px;padding:3px 9px;border-radius:100px;font-size:.64rem;letter-spacing:.02em;line-height:1.5}
+.think6 li.is-now .t6-tag{background:var(--sage-deep);color:var(--ivory)}
+.think6 li.is-next .t6-tag{border:1px solid var(--terra);color:var(--terra-deep)}
+.rp-direction{margin-top:clamp(22px,3vw,32px);padding:clamp(20px,2.6vw,30px);background:var(--sage-pale);border:1px solid rgba(78,91,74,.12);border-left:3px solid var(--sage-deep)}
+.rp-direction-k{display:block;font-size:.66rem;letter-spacing:.12em;color:var(--sage-deep);font-weight:600}
+.rp-direction p{margin-top:8px;font-family:var(--kr-serif);font-size:clamp(1.02rem,1.7vw,1.34rem);line-height:1.62;letter-spacing:-.02em;color:#344031;word-break:keep-all}
+.rp-think-note{margin-top:14px;font-size:.76rem;line-height:1.8;color:var(--ink-50);word-break:keep-all}
+
+.think6-more{margin-top:10px}

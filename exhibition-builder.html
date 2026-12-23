@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261223v15">
+<link rel="stylesheet" href="styles.css?v=20261223v17">
 <style>
 /* =========================================================================
    생각미술연구소 — 제작 도구 UI (report-builder.html / exhibition-builder.html 공통)
@@ -138,8 +138,8 @@ body.bd{background:var(--ivory)}
     <span class="bd-tag">교사·원장용 제작 도구</span>
     <nav class="bd-top-links" aria-label="관련 링크">
       <a href="exhibition-sample.html">샘플 전시장 보기</a>
-      <a href="report-builder.html?v=20261223v15">성장 리포트 생성기</a>
-      <a href="ai-pipeline.html?v=20261223v15">AI 보조 파이프라인</a>
+      <a href="report-builder.html?v=20261223v17">성장 리포트 생성기</a>
+      <a href="ai-pipeline.html?v=20261223v17">AI 보조 파이프라인</a>
       <a href="notes.html">기록 안내</a>
     </nav>
   </div>
@@ -1322,7 +1322,7 @@ b,strong{font-weight:600}
       '<div class="wrap ex-foot-in">' +
         '<span class="ex-foot-brand">THINK ART LAB<span>생각미술연구소</span></span>' +
         '<p>생각하는 아이가, 자신만의 세상을 그립니다. · 천안 · 아산 — 1:1 방문 창작미술</p>' +
-        '<p class="ex-foot-legal">저희는 소중한 아이들의 얼굴을 광고로 사용하지 않습니다. · 정규 5세–초6 · 체험수업은 유료(1회 체험비 별도)</p>' +
+        '<p class="ex-foot-legal">저희는 소중한 아이들의 얼굴을 광고로 사용하지 않습니다. · 5~9세(유아~초2) 집중 · 체험수업은 유료(1회 체험비 별도)</p>' +
       '</div>' +
     '</footer>' +
 
@@ -1331,7 +1331,7 @@ b,strong{font-weight:600}
       '<h2>' + esc(title) + ' — 인쇄 도록</h2>' +
       '<p class="ex-pa-lead">' + esc(period) + ' · ' + d.sessions + '회 수업 · ' + esc(name) + josa(name, '이', '가') + ' 직접 고른 ' + n + '점 (화면의 3D 전시장 대신 작품과 글을 쪽으로 정리했습니다.)</p>' +
       '<div class="ex-pa-list" id="exPaList">' + printItems + '</div>' +
-      '<p class="ex-pa-note">생각미술연구소 THINK ART LAB · 천안 · 아산 · 정규 5세–초6 · jeonseungwan22-web.github.io/atelier-von</p>' +
+      '<p class="ex-pa-note">생각미술연구소 THINK ART LAB · 천안 · 아산 · 5~9세(유아~초2) 집중 · jeonseungwan22-web.github.io/atelier-von</p>' +
     '</section>';
   }
 
@@ -1919,7 +1919,7 @@ b,strong{font-weight:600}
       if (rawImp) { applyImportData(JSON.parse(rawImp)); localStorage.removeItem(HANDOFF_KEY); }
       else msg('넘어온 AI 파이프라인 데이터가 없습니다. ai-pipeline.html에서 ‘3D 전시장 생성기로 보내기’를 다시 눌러 주세요.', 'err');
     } catch (errImp) { msg('파이프라인 데이터를 읽지 못했습니다: ' + errImp.message, 'err'); }
-    try { history.replaceState(null, '', location.pathname + '?v=20261223v15'); } catch (errHist) {}
+    try { history.replaceState(null, '', location.pathname + '?v=20261223v17'); } catch (errHist) {}
   }
 })();
 </script>
