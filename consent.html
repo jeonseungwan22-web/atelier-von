@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전자 동의서 — 아동 그림·개인정보 AI 처리 법정대리인 사전 서면 동의서 | 생각미술연구소 THINK ART LAB</title>
+<meta name="description" content="생각미술연구소(THINK ART LAB) 정규 수업 아동의 법정대리인(보호자) 전자 서면 동의서. 보호자·아동 정보, 필수 동의(개인정보 수집·이용·초상권 원칙), 선택 동의(AI 보조 처리·국외 이전·홈페이지·전시 게시), 수기 서명, 학부모 보관용 요약 이미지·인쇄(PDF)와 운영자 확인용 텍스트 복사를 제공합니다. 입력 내용은 서버로 전송되지 않습니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hahmlet:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261223v16">
+<style>
+/* =========================================================================
+   생각미술연구소 — 전자 동의서 (consent.html) v16 (2026-12-23)
+   v3 동의서(22_아동_개인정보_AI처리_동의서_v3) 기준 · 클라이언트 완결형
+   ========================================================================= */
+body.cs-page{background:var(--ivory);font-size:16px}
+
+/* --- top bar --- */
+.cs-top{position:sticky;top:0;z-index:60;background:rgba(247,244,237,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.cs-top-in{max-width:880px;margin:0 auto;padding:8px var(--pad);display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.cs-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--kr-serif);font-size:1rem;letter-spacing:-.01em}
+.cs-brand img{width:28px;height:28px}
+.cs-brand small{font-family:var(--serif);font-size:.62rem;letter-spacing:.2em;color:var(--ink-50);margin-left:2px}
+.cs-tag{font-size:.66rem;letter-spacing:.06em;color:var(--terra-deep);border:1px solid rgba(201,130,104,.45);border-radius:100px;padding:4px 10px;white-space:nowrap}
+.cs-top-link{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;font-size:.78rem;color:var(--ink-70);border-bottom:1px solid transparent}
+.cs-top-link:hover{color:var(--ink);border-color:var(--ink)}
+
+.cs-main{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,44px) var(--pad) calc(150px + env(safe-area-inset-bottom))}
+.cs-hero .display-s{margin-top:10px}
+.cs-ver{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.66rem;font-weight:400;letter-spacing:.02em;color:var(--ink-50);vertical-align:middle;border:1px solid var(--line);border-radius:100px;padding:3px 9px}
+.cs-lead{margin-top:14px;font-size:.94rem;line-height:1.85;color:var(--ink-70)}
+.cs-summary{margin-top:16px;display:grid;gap:6px}
+.cs-summary li{position:relative;padding-left:16px;font-size:.9rem;line-height:1.7;color:var(--ink)}
+.cs-summary li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--terra-deep)}
+.cs-note{margin-top:16px;padding:12px 14px;background:var(--sage-pale);border-left:2px solid var(--sage-deep);color:var(--sage-deep);font-size:.82rem;line-height:1.75}
+.cs-note b{font-weight:600}
+.cs-warn{margin-top:14px;padding:12px 14px;background:#F9EDE7;border-left:2px solid var(--terra-deep);color:#7E4630;font-size:.82rem;line-height:1.75}
+.cs-warn b{font-weight:600}
+
+/* --- form cards --- */
+.cs-form{display:grid;gap:clamp(12px,2vw,18px);margin-top:clamp(20px,3vw,30px)}
+.cs-card{background:var(--paper);border:1px solid var(--line-soft);border-top:2px solid var(--ink);padding:clamp(16px,2.4vw,24px);min-width:0}
+.cs-card--soft{border-top-color:var(--sage-deep)}
+.cs-card-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.cs-n{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--terra-deep)}
+.cs-card-t{font-family:var(--kr-serif);font-size:1.14rem;font-weight:500;letter-spacing:-.02em;line-height:1.4}
+.cs-card-t small{font-family:var(--sans);font-size:.7rem;font-weight:400;color:var(--ink-50);margin-left:6px;letter-spacing:0}
+.cs-card-s{margin-top:4px;font-size:.8rem;line-height:1.7;color:var(--ink-50)}
+
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cs-f{display:grid;gap:5px;min-width:0}
+.cs-f--full{grid-column:1/-1}
+.cs-l{font-size:.8rem;color:var(--ink-70);line-height:1.5;font-weight:500}
+.cs-l em{font-style:normal;color:var(--terra-deep);margin-left:2px}
+.cs-l small{font-weight:400;color:var(--ink-50);margin-left:4px}
+.cs-in,.cs-sel{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:2px}
+.cs-in::placeholder{color:var(--ink-30)}
+.cs-in:focus-visible,.cs-sel:focus-visible{outline:2px solid var(--terra-deep);outline-offset:1px}
+.cs-in.is-bad,.cs-sel.is-bad{border-color:var(--terra-deep);background:#FBF1EC}
+.cs-hint{font-size:.72rem;line-height:1.6;color:var(--ink-50)}
+.cs-radio{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.cs-radio label{flex:1 1 140px;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;background:var(--ivory);border:1px solid var(--line);cursor:pointer;font-size:.86rem}
+.cs-radio input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.cs-radio label:has(input:checked){border-color:var(--ink);background:var(--paper)}
+
+/* --- consent rows --- */
+.cs-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.cs-section:first-of-type{margin-top:14px}
+.cs-section-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cs-section-t{font-size:.92rem;font-weight:600;line-height:1.5}
+.cs-badge{display:inline-block;font-size:.66rem;letter-spacing:.04em;border-radius:100px;padding:2px 8px;white-space:nowrap}
+.cs-badge--req{background:var(--ink);color:var(--ivory)}
+.cs-badge--opt{background:var(--sage-pale);color:var(--sage-deep)}
+.cs-badge--lock{background:var(--cream);color:var(--ink-50);border:1px solid var(--line)}
+
+.cs-check{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:11px 12px;background:var(--ivory);border:1px solid var(--line-soft);cursor:pointer}
+.cs-check input{width:24px;height:24px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+.cs-check-body{min-width:0;font-size:.86rem;line-height:1.68;color:var(--ink)}
+.cs-check-body b{font-weight:600}
+.cs-check-body .cs-sub{display:block;margin-top:3px;font-size:.76rem;color:var(--ink-50);line-height:1.6}
+.cs-check.is-bad{border-color:var(--terra-deep);background:#FBF1EC}
+.cs-check.is-locked{opacity:.72;cursor:default}
+.cs-check.is-locked input{accent-color:var(--ink-30)}
+
+/* --- tables --- */
+.cs-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.78rem;line-height:1.6;background:var(--paper)}
+.cs-table th,.cs-table td{border:1px solid var(--line-soft);padding:7px 9px;text-align:left;vertical-align:top}
+.cs-table th{background:var(--cream);font-weight:600;color:var(--ink-70);white-space:nowrap}
+.cs-table td:first-child{color:var(--ink-70);white-space:nowrap}
+.cs-table .is-todo{color:var(--terra-deep)}
+.cs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.cs-details{margin-top:12px;border:1px solid var(--line-soft);background:var(--ivory)}
+.cs-details summary{display:flex;align-items:center;min-height:48px;padding:8px 12px;cursor:pointer;font-size:.82rem;color:var(--ink);list-style:none;gap:8px}
+.cs-details summary::-webkit-details-marker{display:none}
+.cs-details summary::after{content:"+";margin-left:auto;color:var(--ink-50);font-size:1rem}
+.cs-details[open] summary::after{content:"−"}
+.cs-details .cs-details-body{padding:0 12px 12px}
+.cs-three{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cs-three li{font-size:.84rem;line-height:1.7;color:var(--ink)}
+.cs-three li b{color:var(--ink)}
+
+/* --- signature --- */
+.cs-sig-wrap{margin-top:12px}
+.cs-sig-pad{position:relative;background:var(--paper);border:1px dashed var(--ink-30);border-radius:2px;min-height:200px}
+.cs-sig-pad.is-bad{border-color:var(--terra-deep);background:#FBF1EC}
+.cs-sig-pad canvas{display:block;width:100%;height:200px;touch-action:none;cursor:crosshair}
+.cs-sig-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.82rem;color:var(--ink-30);pointer-events:none}
+.cs-sig-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.cs-sig-bar .cs-hint{margin-right:auto}
+.cs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 16px;font:inherit;font-size:.86rem;font-weight:500;border-radius:2px;cursor:pointer;transition:transform .12s ease-out,opacity .15s}
+.cs-btn:active{transform:scale(.97)}
+.cs-btn--line{background:transparent;border:1px solid var(--line);color:var(--ink-70)}
+.cs-btn--line:hover{border-color:var(--ink);color:var(--ink)}
+.cs-btn--dark{background:var(--ink);color:var(--ivory);border:1px solid var(--ink)}
+.cs-btn--terra{background:var(--terra-deep);color:#FFF;border:1px solid var(--terra-deep)}
+.cs-btn[disabled]{opacity:.45;cursor:default}
+
+/* --- sticky action bar --- */
+.cs-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(252,251,247,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+.cs-bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cs-bar-status{margin-right:auto;font-size:.78rem;line-height:1.5;color:var(--ink-70);min-width:0}
+.cs-bar-status b{color:var(--ink);font-weight:600}
+.cs-bar .cs-btn{min-height:48px}
+
+/* --- error list --- */
+.cs-errors{margin-top:12px;padding:12px 14px;background:#F9EDE7;border-left:2px solid var(--terra-deep);color:#7E4630;font-size:.82rem;line-height:1.7}
+.cs-errors ul{margin:6px 0 0;padding-left:18px;list-style:disc}
+
+/* --- result --- */
+.cs-result{margin-top:clamp(20px,3vw,30px);background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--sage-deep);padding:clamp(16px,2.4vw,26px)}
+.cs-result-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cs-result-t{font-family:var(--kr-serif);font-size:1.3rem;font-weight:500;letter-spacing:-.02em}
+.cs-result-ok{margin-top:6px;font-size:.84rem;line-height:1.7;color:var(--sage-deep)}
+.cs-result-body{margin-top:14px;display:grid;gap:10px}
+.cs-result-text{white-space:pre-wrap;word-break:break-word;background:var(--ivory);border:1px solid var(--line-soft);padding:12px 14px;font-size:.8rem;line-height:1.75;color:var(--ink);font-family:inherit}
+.cs-result-sig{margin-top:10px;background:var(--paper);border:1px solid var(--line-soft);padding:8px;max-width:320px}
+.cs-result-sig img{width:100%;height:auto;display:block}
+.cs-result-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.cs-result-actions .cs-btn{flex:1 1 200px}
+.cs-result-note{margin-top:10px;font-size:.74rem;line-height:1.65;color:var(--ink-50)}
+
+/* --- footer --- */
+.cs-foot{border-top:1px solid var(--line-soft);padding:22px var(--pad) calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:.72rem;line-height:1.8;color:var(--ink-50)}
+.cs-foot a{color:var(--ink-70);text-decoration:underline;text-underline-offset:2px}
+
+/* --- toast --- */
+.cs-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:90;background:var(--ink);color:var(--ivory);padding:10px 16px;border-radius:2px;font-size:.8rem;line-height:1.5;max-width:min(92vw,420px);opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out}
+.cs-toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  .cs-grid{grid-template-columns:1fr}
+  .cs-brand small{display:none}
+  .cs-bar-status{flex:1 1 100%}
+  .cs-bar .cs-btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .cs-btn,.cs-toast{transition:none}
+}
+@media print{
+  body.cs-page{background:#fff}
+  .cs-top,.cs-form,.cs-bar,.cs-hero,.cs-foot,.cs-toast,.cs-result-actions,.cs-result-note,.cs-errors{display:none !important}
+  .cs-main{padding:0;max-width:none}
+  .cs-result{margin:0;border:0;padding:0;display:block !important}
+  .cs-result[hidden]{display:none !important}
+  .cs-result-text{background:#fff;border:1px solid #ccc;font-size:10pt}
+  .cs-result-sig{border:1px solid #ccc}
+  .cs-sig-img-print{display:block !important}
+}
+</style>
+</head>
+<body class="cs-page" data-page="consent">
+<a class="skip" href="#csMain">본문으로 바로가기</a>
+
+<header class="cs-top">
+  <div class="cs-top-in">
+    <a class="cs-brand" href="index.html" aria-label="생각미술연구소 홈">
+      <img src="assets/brand/think-art-mark-dark.png" width="28" height="28" alt="" aria-hidden="true">
+      <span>생각미술연구소</span><small>THINK ART LAB</small>
+    </a>
+    <span class="cs-tag">전자 동의서 · v3 기준</span>
+    <a class="cs-top-link" href="contact.html">상담 문의</a>
+  </div>
+</header>
+
+<main class="cs-main" id="csMain">
+  <section class="cs-hero">
+    <p class="eyebrow"><span class="no">01</span>아동 그림 · 개인정보 AI 처리</p>
+    <h1 class="display-s">법정대리인 사전 서면 동의서<span class="cs-ver">v3 · 2026.12.23</span></h1>
+    <p class="cs-lead">생각미술연구소(THINK ART LAB) 정규 수업(등록 후) 아동의 법정대리인(보호자)께서 작성하시는 전자 동의서입니다. 아래 내용을 확인하시고, 필수 항목과 서명을 마친 뒤 <b>운영자 확인용 텍스트</b>를 복사해 담당 선생님 카카오톡으로 보내 주세요.</p>
+    <ul class="cs-summary">
+      <li><b>얼굴이 담긴 사진은 찍지 않고, AI에도 보내지 않습니다.</b> 작품과 손·뒷모습만 촬영합니다.</li>
+      <li>AI는 <b>관찰 성장 기록의 초안</b>만 만들고, 모든 문장은 <b>담당 선생님이 직접 읽고 고친 뒤</b> 보내드립니다.</li>
+      <li>AI 처리가 싫으시면 <b>동의하지 않으셔도 됩니다.</b> 선생님이 직접 기록하고, 수업과 수업 소감 3줄은 그대로 드립니다.</li>
+      <li>동의를 거두거나 삭제를 원하시면 <b>담당 선생님 카카오톡(또는 문자)에 한 줄</b>만 보내 주세요.</li>
+    </ul>
+    <div class="cs-note"><b>안전한 작성 안내</b> — 이 페이지에서 입력·서명하신 내용은 <b>어떤 서버로도 전송되지 않고</b> 지금 쓰시는 기기(브라우저) 안에서만 처리됩니다. 페이지를 닫으면 입력 내용은 남지 않으니, 작성 후 <b>요약 이미지 저장</b> 또는 <b>인쇄·PDF</b>로 보관하시고 <b>운영자 확인용 텍스트</b>를 복사해 카카오톡으로 보내 주세요.</div>
+    <div class="cs-warn" id="csStateNotice" hidden><b>운영 상태 안내</b> — AI 보조 처리·국외 이전의 수탁자와 국가가 확정되기 전에는 AI 관련 선택 동의(①②③)를 받지 않습니다. 이 항목은 <b>확정 후 이 페이지에서 열립니다.</b> 빈 고지 항목으로 서명을 받지 않습니다.</div>
+  </section>
+
+  <form class="cs-form" id="csForm" novalidate autocomplete="off">
+    <!-- 1. 보호자 · 아동 기본 정보 -->
+    <section class="cs-card" aria-labelledby="csH1">
+      <div class="cs-card-h"><span class="cs-n">1</span><h2 class="cs-card-t" id="csH1">보호자 · 아동 기본 정보</h2></div>
+      <p class="cs-card-s">수업 배정과 동의 기록 확인에 쓰입니다. 아이 이름은 기록·AI 전송 시 첫 글자 또는 가명 ‘○○이’로 표기합니다.</p>
+      <div class="cs-grid">
+        <div class="cs-f">
+          <label class="cs-l" for="csChildName">아이 이름 <em>*</em></label>
+          <input class="cs-in" id="csChildName" name="childName" type="text" maxlength="20" placeholder="예: 김서아" autocomplete="off">
+        </div>
+        <div class="cs-f">
+          <label class="cs-l" for="csChildBirth">아이 생년월일 <em>*</em></label>
+          <input class="cs-in" id="csChildBirth" name="childBirth" type="date">
+        </div>
+        <div class="cs-f">
+          <label class="cs-l" for="csGuardianName">법정대리인 성명 <em>*</em></label>
+          <input class="cs-in" id="csGuardianName" name="guardianName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="off">
+        </div>
+        <div class="cs-f">
+          <label class="cs-l" for="csRelation">아이와의 관계 <em>*</em></label>
+          <select class="cs-sel" id="csRelation" name="relation">
+            <option value="">선택해 주세요</option>
+            <option value="부">부 (아버지)</option>
+            <option value="모">모 (어머니)</option>
+            <option value="기타">기타 (조부모 등)</option>
+          </select>
+        </div>
+        <div class="cs-f" id="csRelationOtherWrap" hidden>
+          <label class="cs-l" for="csRelationOther">관계 직접 입력 <em>*</em></label>
+          <input class="cs-in" id="csRelationOther" name="relationOther" type="text" maxlength="20" placeholder="예: 조모">
+        </div>
+        <div class="cs-f">
+          <label class="cs-l" for="csPhone">법정대리인 휴대전화 <em>*</em></label>
+          <input class="cs-in" id="csPhone" name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+        </div>
+        <div class="cs-f">
+          <label class="cs-l" for="csDate">동의일 <em>*</em></label>
+          <input class="cs-in" id="csDate" name="date" type="date">
+        </div>
+        <div class="cs-f cs-f--full">
+          <span class="cs-l">법정대리인 확인 방법 <em>*</em><small>개인정보 보호법 제22조의2</small></span>
+          <div class="cs-radio" role="radiogroup" aria-label="법정대리인 확인 방법">
+            <label><input type="radio" name="method" value="대면"> 대면 확인</label>
+            <label><input type="radio" name="method" value="비대면 인증문자"> 비대면 (인증문자)</label>
+          </div>
+          <p class="cs-hint">대면은 대면 자리에서 성함·관계를 확인하고 서명받은 경우, 비대면은 휴대전화 인증문자로 본인 확인 후 서명한 경우입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 필수 동의 -->
+    <section class="cs-card" aria-labelledby="csH2">
+      <div class="cs-card-h"><span class="cs-n">2</span><h2 class="cs-card-t" id="csH2">필수 동의 <small>수업 운영에 필요</small></h2></div>
+      <p class="cs-card-s">동의하지 않으시면 수업을 시작할 수 없습니다. 아래 두 항목은 수업 운영과 기록을 위한 최소한의 동의입니다.</p>
+
+      <div class="cs-section">
+        <div class="cs-section-h"><h3 class="cs-section-t">개인정보 수집·이용</h3><span class="cs-badge cs-badge--req">필수</span></div>
+        <div class="cs-scroll">
+          <table class="cs-table">
+            <thead><tr><th>항목</th><th>내용</th><th>기간</th></tr></thead>
+            <tbody>
+              <tr><td>아이 이름·나이</td><td>수업 배정·기록 구분. 기록과 AI 전송에는 성명 대신 첫 글자 또는 가명 ‘○○이’로 표기</td><td>퇴회 후 1년</td></tr>
+              <tr><td>보호자 성명·연락처</td><td>일정 안내, 기록 발송</td><td>퇴회 후 1년</td></tr>
+              <tr><td>출결·수납 기록</td><td>정산·환불·세무</td><td>관계 법령이 정한 기간</td></tr>
+              <tr><td>교사 관찰 메모, 수업 소감 3줄, 관찰 성장 기록 원문</td><td>기록·리포트 작성</td><td>퇴회 후 1년 (6개월 성장 리포트 원문은 3년)</td></tr>
+              <tr><td>작품·손·뒷모습 사진</td><td>기록·리포트·작품 아카이브</td><td>원본 퇴회 후 6개월, 보정물 퇴회 후 1년</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <label class="cs-check" data-check="reqPrivacy">
+          <input type="checkbox" id="csReqPrivacy" name="reqPrivacy">
+          <span class="cs-check-body"><b>위 항목·목적·기간을 확인하고, 수업 운영을 위해 개인정보 수집·이용에 동의합니다.</b><span class="cs-sub">얼굴이 담긴 사진은 수집 항목에 없습니다. 만 14세 미만 아동의 개인정보 처리에는 법정대리인의 동의가 필요합니다(개인정보 보호법 제22조의2).</span></span>
+        </label>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-h"><h3 class="cs-section-t">초상권 원칙 — 동의 여부와 관계없이 적용</h3><span class="cs-badge cs-badge--req">필수 확인</span></div>
+        <ol class="cs-three" style="margin-top:10px">
+          <li><b>1.</b> 작품과 손·뒷모습만 촬영합니다.</li>
+          <li><b>2.</b> 얼굴이 담긴 사진은 <b>동의 여부와 관계없이 모두 모자이크</b> 처리합니다.</li>
+          <li><b>3.</b> 작품·뒷모습 사진도 <b>별도 동의를 받은 경우에만</b> 홈페이지·전시에 게시합니다.</li>
+        </ol>
+        <label class="cs-check" data-check="reqPortrait">
+          <input type="checkbox" id="csReqPortrait" name="reqPortrait">
+          <span class="cs-check-body"><b>위 초상권 원칙(3문장)을 확인했습니다.</b><span class="cs-sub">얼굴이 담긴 사진은 어떤 경우에도 외부 AI에 보내지 않으며, 얼굴을 모자이크한 사진도 홈페이지·전시·홍보에는 쓰지 않습니다.</span></span>
+        </label>
+      </div>
+
+      <details class="cs-details">
+        <summary>왜 이 동의서를 받나요? · 학원법 제12조의2 준수 안내</summary>
+        <div class="cs-details-body">
+          <ul class="cs-three">
+            <li>· 만 14세 미만 아동의 개인정보를 처리하려면 법정대리인의 동의가 필요합니다(개인정보 보호법 제22조의2).</li>
+            <li>· 교사의 관찰 메모로 기록 초안을 만들 때 외부 AI 서비스를 이용할 수 있습니다. 개인정보 보호법 제26조(처리 위탁)와 제28조의8(국외 이전)에 따라 미리 알리고 <b>선택 동의</b>를 받습니다.</li>
+            <li>· 「학원의 설립·운영 및 과외교습에 관한 법률」 제12조의2는 유아를 대상으로 <b>모집이나 수준별 배정을 목적으로 하는 시험·평가</b>를 금지합니다. 생각미술연구소는 아이를 진단하거나 평가하지 않습니다. 점수·등급·순위·합격·불합격·또래 비교·발달 판정을 쓰지 않습니다. 이 동의서로 만드는 것은 <b>관찰 성장 기록</b>(수업에서 아이가 보인 행동과 그 변화를 선생님이 서술한 글)뿐입니다.</li>
+            <li>· 관찰 성장 기록의 초안을 작성하는 과정에서 생성형 AI 기술을 활용할 수 있습니다. AI는 기록 작성을 보조하며, 최종 내용은 담당 선생님이 확인하고 수정합니다.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. 선택 동의 -->
+    <section class="cs-card cs-card--soft" aria-labelledby="csH3">
+      <div class="cs-card-h"><span class="cs-n">3</span><h2 class="cs-card-t" id="csH3">선택 동의 <small>동의하지 않아도 수업과 기본 기록은 그대로</small></h2></div>
+      <p class="cs-card-s">동의하지 않으시면 그 항목은 처리하지 않습니다. 선생님이 직접 쓴 수업 소감 3줄·관찰 성장 기록·6개월 성장 리포트는 같은 내용으로 드립니다.</p>
+
+      <div class="cs-section">
+        <div class="cs-section-h"><h3 class="cs-section-t">AI 보조 처리 · 국외 이전 · 작품 이미지 전송</h3><span class="cs-badge cs-badge--opt">선택</span><span class="cs-badge cs-badge--lock" id="csAiLockBadge">수탁자·국가 확정 후 개방</span></div>
+        <div class="cs-scroll">
+          <table class="cs-table" id="csAiDisclosure">
+            <tbody>
+              <tr><td>이전받는 자</td><td class="is-todo" data-ai="recipient">확정 후 게시 (법인명·연락처·개인정보 담당 부서)</td></tr>
+              <tr><td>이전 국가</td><td class="is-todo" data-ai="country">확정 후 게시</td></tr>
+              <tr><td>이전 시기·방법</td><td data-ai="timing">수업 후 선생님이 기록 초안을 정리할 때, 암호화된 API 호출(HTTPS)로 보냄</td></tr>
+              <tr><td>이전 항목</td><td data-ai="items">가명 ‘○○이’, 나이(세), 교사 관찰 메모, 수업 주제·재료. 작품 이미지는 작품 이미지 전송에 따로 동의하신 경우에만</td></tr>
+              <tr><td>이전 목적</td><td data-ai="purpose">관찰 성장 기록 문장 초안 작성, (동의 시) 작품 이미지 밝기·색 보정</td></tr>
+              <tr><td>수탁자 보유·파기 기간</td><td class="is-todo" data-ai="retention">확정 후 게시 (수탁자 약관·계약에서 정한 기간 확인 후)</td></tr>
+              <tr><td>재위탁(하위 처리)</td><td class="is-todo" data-ai="subprocessor">확정 후 게시 (수탁자 하위 처리자 목록 확인 후)</td></tr>
+              <tr><td>거부 방법·효과</td><td>아래 ①·②를 체크하지 않거나 카톡·문자로 “○○이 AI 처리 거부” 한 줄. 접수 뒤 영업일 1일 안에 확인, 즉시 AI 전송 중단. <b>수업과 기본 기록에 아무 불이익이 없습니다.</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <label class="cs-check is-locked" data-check="optAi" id="csOptAiLabel">
+          <input type="checkbox" id="csOptAi" name="optAi">
+          <span class="cs-check-body"><b>① AI 보조 처리</b> — 가명 메모로 관찰 성장 기록·월간 기록·6개월 성장 리포트의 문장 초안 만들기. 거부하면 선생님이 직접 기록합니다.<span class="cs-sub">AI에 보내지 않는 것: 아이 실명, 보호자 이름·연락처, 학교·유치원 이름, 주소, 얼굴·손·뒷모습 사진, 가정 이야기.</span></span>
+        </label>
+        <label class="cs-check is-locked" data-check="optTransfer" id="csOptTransferLabel">
+          <input type="checkbox" id="csOptTransfer" name="optTransfer">
+          <span class="cs-check-body"><b>② AI 서비스 국외 이전</b> — 위 표의 국가·이전받는 자에게 가명 텍스트를 전송하는 것에 동의합니다. 거부하면 AI 보조 처리를 하지 않습니다.</span>
+        </label>
+        <label class="cs-check is-locked" data-check="optArtAi" id="csOptArtAiLabel">
+          <input type="checkbox" id="csOptArtAi" name="optArtAi">
+          <span class="cs-check-body"><b>③ 작품 이미지 AI 전송</b> — 작품 이미지를 AI에 보내 밝기·색만 보정하는 것에 동의합니다(원본은 그대로 보관). 거부하면 자동 보정을 하지 않습니다.</span>
+        </label>
+        <details class="cs-details">
+          <summary>AI가 하는 일과 하지 않는 일</summary>
+          <div class="cs-details-body">
+            <div class="cs-scroll">
+              <table class="cs-table">
+                <tbody>
+                  <tr><th>하는 일</th><td>선생님이 적은 5칸 메모를 정리해 관찰 성장 기록 문장 초안을 만듭니다. 작품 이미지 보정은 ③에 동의하신 경우에 한해 밝기·색만 조정합니다.</td></tr>
+                  <tr><th>사람이 하는 일</th><td>모든 문장은 담당 선생님이 읽고 고친 뒤 보냅니다. AI가 만든 문장을 그대로 보내지 않습니다.</td></tr>
+                  <tr><th>하지 않는 일</th><td>아이의 발달 수준·성향·재능을 진단·평가하지 않습니다. 점수·등급·순위·합격·불합격·반 배정·발달 판정·진단명을 쓰지 않습니다.</td></tr>
+                  <tr><th>쓰이는 곳</th><td>① 수업 후 관찰 성장 기록 ② 월간 성장 기록 ③ 6개월 성장 리포트 ④ 반기 작품집(신청한 경우) ⑤ 다음 수업 설계 ⑥ 연말 3D 온라인 전시(작품·뒷모습, ⑤에 동의한 경우)</td></tr>
+                  <tr><th>쓰지 않는 곳</th><td>등록 전(체험수업) 모집·분반을 위한 평가, 동의 전 광고·홍보, 얼굴 사진, 아이 실명·학교·주소</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-section-h"><h3 class="cs-section-t">그 밖의 선택 항목</h3><span class="cs-badge cs-badge--opt">선택</span></div>
+        <label class="cs-check is-locked" data-check="optVoice" id="csOptVoiceLabel">
+          <input type="checkbox" id="csOptVoice" name="optVoice" disabled>
+          <span class="cs-check-body"><b>④ 교사 음성 메모</b> — 선생님이 수업 뒤 남긴 음성을 글로 옮겨 메모로 쓰기(변환 후 7일 이내 삭제). <b>현재 운용하지 않습니다.</b><span class="cs-sub">현재 운용하지 않으므로 이 항목은 받지 않습니다.</span></span>
+        </label>
+        <label class="cs-check" data-check="optPublish">
+          <input type="checkbox" id="csOptPublish" name="optPublish">
+          <span class="cs-check-body"><b>⑤ 홈페이지 · 연말 3D 온라인 전시 게시</b> — 작품·뒷모습 사진을 홈페이지와 연말 3D 온라인 전시에 올리는 것에 동의합니다. 거부해도 수업·기록·리포트에는 지장이 없습니다.<span class="cs-sub">작품·뒷모습 사진만, 별도 동의가 있을 때만 게시합니다. 아이 이름·학교·유치원 이름·주소는 게시물에 쓰지 않습니다.</span></span>
+        </label>
+      </div>
+
+      <details class="cs-details">
+        <summary>보관 기간 · 보호자의 권리(철회·삭제)</summary>
+        <div class="cs-details-body">
+          <div class="cs-scroll">
+            <table class="cs-table">
+              <thead><tr><th>기록</th><th>기간</th><th>기산일</th></tr></thead>
+              <tbody>
+                <tr><td>관찰 성장 기록 원문(매 수업·월간)</td><td>퇴회 후 1년</td><td>퇴회일</td></tr>
+                <tr><td>6개월 성장 리포트 원문</td><td>퇴회 후 3년</td><td>퇴회일</td></tr>
+                <tr><td>그림·사진 원본</td><td>퇴회 후 6개월</td><td>퇴회일</td></tr>
+                <tr><td>AI 보정물</td><td>퇴회 후 1년</td><td>퇴회일</td></tr>
+                <tr><td>교사 음성 메모</td><td>텍스트 변환 후 7일 이내</td><td>변환일</td></tr>
+                <tr><td>AI 전송 로그(보낸 날짜·항목만)</td><td>6개월</td><td>전송일</td></tr>
+                <tr><td>이 동의서 원본</td><td>1년 뒤 재확인, 마지막 동의 후 3년</td><td>작성일·재확인일</td></tr>
+                <tr><td>홈페이지·전시 게시물</td><td>동의 철회 또는 게시 목적이 끝날 때까지</td><td>철회일·종료일</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="cs-three" style="margin-top:10px">
+            <li>· <b>철회·삭제 방법은 하나입니다.</b> 담당 선생님에게 카카오톡(또는 문자)으로 “○○이 동의 철회 / 삭제 요청합니다” 한 줄을 보내면 됩니다.</li>
+            <li>· 접수 → 영업일 기준 1일 안에 수신 확인 → <b>7일 이내</b> AI 전송 중단·게시물 내림·보관 기록·사진 삭제(종이는 분쇄) → 결과 문자 안내.</li>
+            <li>· <b>외부 AI 업체에 이미 전송된 내용</b>은 업체 약관에 따른 보관 기간이 지난 뒤 삭제됩니다. 우리는 전송 중단과 삭제 요청을 하고, 업체 쪽 삭제가 확인되면 함께 알려드립니다.</li>
+            <li>· 1년마다 다시 확인합니다. 연락이 닿지 않아 갱신하지 못하면 그때부터 AI 처리와 홈페이지·전시 게시를 멈추고, 선생님이 직접 기록하는 방식만 유지합니다.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. 서명 -->
+    <section class="cs-card" aria-labelledby="csH4">
+      <div class="cs-card-h"><span class="cs-n">4</span><h2 class="cs-card-t" id="csH4">법정대리인 서명</h2></div>
+      <p class="cs-card-s">아래 서명 칸에 손가락 또는 마우스로 서명해 주세요. 아이는 서명하지 않습니다. 서명은 이 기기 안에서만 요약 이미지·PDF에 담기며 서버로 전송되지 않습니다.</p>
+      <div class="cs-sig-wrap">
+        <div class="cs-sig-pad" id="csSigPad">
+          <canvas id="csSigCanvas" aria-label="법정대리인 서명 패드"></canvas>
+          <div class="cs-sig-placeholder" id="csSigPlaceholder">여기에 손가락으로 서명해 주세요</div>
+        </div>
+        <div class="cs-sig-bar">
+          <span class="cs-hint">서명 패드에 글씨가 보이면 정상입니다.</span>
+          <button class="cs-btn cs-btn--line" type="button" id="csSigClear">서명 지우기</button>
+        </div>
+      </div>
+      <label class="cs-check" data-check="confirmFinal">
+        <input type="checkbox" id="csConfirmFinal" name="confirmFinal">
+        <span class="cs-check-body"><b>위 내용을 모두 확인했고, 법정대리인으로서 이 동의서에 서명합니다.</b></span>
+      </label>
+      <div class="cs-errors" id="csErrors" hidden role="alert" aria-live="assertive"></div>
+    </section>
+  </form>
+
+  <!-- 결과 -->
+  <section class="cs-result" id="csResult" hidden aria-live="polite">
+    <div class="cs-result-h"><span class="cs-n">✓</span><h2 class="cs-result-t">전자 동의서 작성 완료</h2></div>
+    <p class="cs-result-ok">아래 <b>운영자 확인용 텍스트</b>를 복사해 담당 선생님 카카오톡으로 보내 주세요. 보관용으로 <b>요약 이미지 저장</b> 또는 <b>인쇄·PDF 저장</b>도 남겨 두시길 권합니다.</p>
+    <div class="cs-result-body">
+      <pre class="cs-result-text" id="csSummaryText"></pre>
+      <div class="cs-result-sig" id="csResultSig"><img id="csSigPreview" alt="법정대리인 서명"></div>
+    </div>
+    <div class="cs-result-actions">
+      <button class="cs-btn cs-btn--dark" type="button" id="csBtnCopy">운영자 확인용 텍스트 복사</button>
+      <button class="cs-btn cs-btn--terra" type="button" id="csBtnImg">요약 이미지 저장 (PNG)</button>
+      <button class="cs-btn cs-btn--line" type="button" id="csBtnPrint">인쇄 · PDF 저장</button>
+      <button class="cs-btn cs-btn--line" type="button" id="csBtnEdit">다시 수정</button>
+    </div>
+    <p class="cs-result-note">이 페이지의 내용은 서버로 전송되지 않았습니다. 카카오톡으로 보내실 때는 ① 운영자 확인용 텍스트에 이어 ② 요약 이미지(또는 PDF)를 함께 보내 주세요. 접수 후 영업일 기준 1일 안에 확인 문자를 드립니다.</p>
+  </section>
+</main>
+
+<footer class="cs-foot">
+  <p>생각미술연구소 THINK ART LAB · 1:1 방문 창작미술 · 천안 · 아산</p>
+  <p>이 전자 동의서는 <a href="index.html">공식 홈페이지</a>의 안내와 개인정보 처리방침 초안을 바탕으로 하며, 정식 오픈 전 법률 검토 후 확정본을 게시합니다.</p>
+</footer>
+
+<div class="cs-bar" id="csBar" role="region" aria-label="작성 상태">
+  <div class="cs-bar-in">
+    <p class="cs-bar-status" id="csBarStatus">필수 0/2 · 서명 전</p>
+    <button class="cs-btn cs-btn--dark" type="button" id="csBtnSubmit">동의 완료 확인</button>
+  </div>
+</div>
+<div class="cs-toast" id="csToast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     운영자 설정 — AI 수탁자·국가가 확정되면 아래 값을 채우고
+     confirmed: true 로 바꾸면 AI 선택 동의(①②③)가 열립니다.
+     확정 전에는 빈 고지 항목으로 서명을 받지 않습니다.
+     ============================================================ */
+  var AI_DISCLOSURE = {
+    confirmed: false,
+    recipient: '확정 후 게시 (법인명·연락처·개인정보 담당 부서)',
+    country: '확정 후 게시',
+    timing: '수업 후 선생님이 기록 초안을 정리할 때, 암호화된 API 호출(HTTPS)로 보냄',
+    items: '가명 ‘○○이’, 나이(세), 교사 관찰 메모, 수업 주제·재료. 작품 이미지는 작품 이미지 전송에 따로 동의하신 경우에만',
+    purpose: '관찰 성장 기록 문장 초안 작성, (동의 시) 작품 이미지 밝기·색 보정',
+    retention: '확정 후 게시 (수탁자 약관·계약에서 정한 기간 확인 후)',
+    subprocessor: '확정 후 게시 (수탁자 하위 처리자 목록 확인 후)'
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('csForm');
+  var result = $('csResult');
+  var toastEl = $('csToast');
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 2600);
+  }
+
+  function todayISO(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  $('csDate').value = todayISO();
+
+  /* ---------- AI 고지 표 렌더 ---------- */
+  (function initAi(){
+    var cells = document.querySelectorAll('#csAiDisclosure [data-ai]');
+    cells.forEach(function(td){
+      var k = td.getAttribute('data-ai');
+      if (AI_DISCLOSURE[k]) td.textContent = AI_DISCLOSURE[k];
+      td.classList.toggle('is-todo', !AI_DISCLOSURE.confirmed && ['recipient','country','retention','subprocessor'].indexOf(k) !== -1);
+    });
+    var lock = !AI_DISCLOSURE.confirmed;
+    $('csStateNotice').hidden = !lock;
+    $('csAiLockBadge').hidden = !lock;
+    ['csOptAi','csOptTransfer','csOptArtAi'].forEach(function(id){
+      var el = $(id);
+      el.disabled = lock;
+      el.closest('.cs-check').classList.toggle('is-locked', lock);
+    });
+  })();
+
+  /* ---------- 관계 '기타' 표시 ---------- */
+  var relSel = $('csRelation'), relOtherWrap = $('csRelationOtherWrap');
+  relSel.addEventListener('change', function(){
+    var other = relSel.value === '기타';
+    relOtherWrap.hidden = !other;
+    if (!other) $('csRelationOther').value = '';
+  });
+
+  /* ---------- 휴대전화 자동 하이픈 ---------- */
+  $('csPhone').addEventListener('input', function(){
+    var v = this.value.replace(/[^0-9]/g, '').slice(0, 11);
+    if (v.length > 7) v = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7);
+    else if (v.length > 3) v = v.slice(0,3) + '-' + v.slice(3);
+    this.value = v;
+  });
+
+  /* ============================================================
+     서명 패드
+     ============================================================ */
+  var pad = $('csSigPad');
+  var canvas = $('csSigCanvas');
+  var ctx = canvas.getContext('2d');
+  var sigEmpty = true;
+  var drawing = false;
+  var lastX = 0, lastY = 0;
+
+  function setupCanvas(){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var w = Math.max(200, Math.round(rect.width));
+    var h = 200;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#292B28';
+    ctx.lineWidth = 2.6;
+    sigEmpty = true;
+    $('csSigPlaceholder').hidden = false;
+  }
+  setupCanvas();
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      if (!sigEmpty) return; // 서명 중 깨지지 않도록 비어 있을 때만 재설정
+      setupCanvas();
+    }, 200);
+  });
+
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function start(e){
+    if (drawing) return;
+    drawing = true;
+    pad.classList.remove('is-bad');
+    var p = pos(e);
+    lastX = p.x; lastY = p.y;
+    if (sigEmpty){
+      sigEmpty = false;
+      $('csSigPlaceholder').hidden = true;
+    }
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + 0.01, p.y + 0.01);
+    ctx.stroke();
+    if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+    e.preventDefault();
+  }
+  function move(e){
+    if (!drawing) return;
+    var p = pos(e);
+    var mid = { x: (lastX + p.x) / 2, y: (lastY + p.y) / 2 };
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.quadraticCurveTo(lastX, lastY, mid.x, mid.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    lastX = p.x; lastY = p.y;
+    e.preventDefault();
+  }
+  function end(e){
+    if (!drawing) return;
+    drawing = false;
+    if (e && e.pointerId !== undefined && canvas.releasePointerCapture) {
+      try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    updateStatus();
+  }
+  canvas.addEventListener('pointerdown', start);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('pointerleave', end);
+  canvas.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive: false });
+
+  $('csSigClear').addEventListener('click', function(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    setupCanvas();
+    updateStatus();
+  });
+
+  /* ---------- 상태 바 ---------- */
+  var reqIds = ['csReqPrivacy','csReqPortrait','csConfirmFinal'];
+  function isSigned(){ return !sigEmpty; }
+  function updateStatus(){
+    var req = 0;
+    if ($('csReqPrivacy').checked) req++;
+    if ($('csReqPortrait').checked) req++;
+    var total = 2;
+    var txt = '필수 ' + req + '/' + total + ' · ' + (isSigned() ? '서명 완료' : '서명 전');
+    if (!$('csConfirmFinal').checked) txt += ' · 최종 확인 전';
+    $('csBarStatus').textContent = txt;
+    $('csBarStatus').setAttribute('data-req', req + '/' + total + '|' + (isSigned() ? '1' : '0') + '|' + ($('csConfirmFinal').checked ? '1' : '0'));
+  }
+  ['csReqPrivacy','csReqPortrait','csConfirmFinal','csOptAi','csOptTransfer','csOptArtAi','csOptPublish'].forEach(function(id){
+    $(id).addEventListener('change', updateStatus);
+  });
+  updateStatus();
+
+  /* ---------- 검증 ---------- */
+  function markBad(el, bad){
+    if (el) el.classList.toggle('is-bad', !!bad);
+  }
+  function validate(){
+    var errs = [];
+    var badEls = [];
+
+    function need(id, msg){
+      var el = $(id);
+      var empty = !el.value || !el.value.trim();
+      markBad(el, empty);
+      if (empty){ errs.push(msg); badEls.push(el); }
+      return !empty;
+    }
+    need('csChildName', '아이 이름을 입력해 주세요.');
+    need('csChildBirth', '아이 생년월일을 선택해 주세요.');
+    if (need('csGuardianName', '법정대리인 성명을 입력해 주세요.')) {
+      if ($('csGuardianName').value.trim().length < 2) {
+        errs.push('법정대리인 성명을 정확히 입력해 주세요.');
+        markBad($('csGuardianName'), true); badEls.push($('csGuardianName'));
+      }
+    }
+    if (!relSel.value){
+      errs.push('아이와의 관계를 선택해 주세요.');
+      markBad(relSel, true); badEls.push(relSel);
+    } else if (relSel.value === '기타' && !$('csRelationOther').value.trim()){
+      errs.push('관계를 직접 입력해 주세요.');
+      markBad($('csRelationOther'), true); badEls.push($('csRelationOther'));
+    } else {
+      markBad(relSel, false); markBad($('csRelationOther'), false);
+    }
+    var phone = $('csPhone').value.replace(/[^0-9]/g, '');
+    if (!/^01[0-9]{8,9}$/.test(phone)){
+      errs.push('휴대전화 번호를 정확히 입력해 주세요(예: 010-1234-5678).');
+      markBad($('csPhone'), true); badEls.push($('csPhone'));
+    } else markBad($('csPhone'), false);
+    if (!$('csDate').value){
+      errs.push('동의일을 선택해 주세요.');
+      markBad($('csDate'), true); badEls.push($('csDate'));
+    } else markBad($('csDate'), false);
+    var method = form.querySelector('input[name="method"]:checked');
+    if (!method){
+      errs.push('법정대리인 확인 방법을 선택해 주세요.');
+      badEls.push(form.querySelector('.cs-radio'));
+    }
+
+    var reqPrivacy = $('csReqPrivacy'), reqPortrait = $('csReqPortrait'), confirmFinal = $('csConfirmFinal');
+    [[reqPrivacy, '필수 동의 — 개인정보 수집·이용에 동의해 주세요.'],
+     [reqPortrait, '필수 동의 — 초상권 원칙(3문장) 확인에 체크해 주세요.'],
+     [confirmFinal, '최종 확인 — 내용을 확인하고 서명한다는 항목에 체크해 주세요.']].forEach(function(pair){
+       var el = pair[0], msg = pair[1];
+       var box = el.closest('.cs-check');
+       if (!el.checked){ errs.push(msg); box.classList.add('is-bad'); badEls.push(el); }
+       else box.classList.remove('is-bad');
+     });
+
+    if (!isSigned()){
+      errs.push('서명 패드에 법정대리인 서명을 해 주세요.');
+      pad.classList.add('is-bad'); badEls.push(canvas);
+    } else pad.classList.remove('is-bad');
+
+    return { errs: errs, badEls: badEls };
+  }
+
+  function showErrors(errs){
+    var box = $('csErrors');
+    if (!errs.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<b>확인이 필요한 항목이 ' + errs.length + '개 있습니다.</b><ul>' + errs.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+
+  /* ---------- 요약 텍스트 ---------- */
+  var submitted = null;
+
+  function collect(){
+    var method = form.querySelector('input[name="method"]:checked');
+    var rel = relSel.value === '기타' ? ('기타(' + $('csRelationOther').value.trim() + ')') : relSel.value;
+    var now = new Date();
+    var stamp = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    var opts = [];
+    opts.push(['① AI 보조 처리', $('csOptAi').checked]);
+    opts.push(['② AI 서비스 국외 이전', $('csOptTransfer').checked]);
+    opts.push(['③ 작품 이미지 AI 전송', $('csOptArtAi').checked]);
+    opts.push(['④ 교사 음성 메모(현재 미운용)', false]);
+    opts.push(['⑤ 홈페이지·연말 3D 전시 게시', $('csOptPublish').checked]);
+    return {
+      childName: $('csChildName').value.trim(),
+      childBirth: $('csChildBirth').value,
+      guardianName: $('csGuardianName').value.trim(),
+      relation: rel,
+      phone: $('csPhone').value.trim(),
+      date: $('csDate').value,
+      method: method ? method.value : '',
+      reqPrivacy: $('csReqPrivacy').checked,
+      reqPortrait: $('csReqPortrait').checked,
+      opts: opts,
+      aiConfirmed: AI_DISCLOSURE.confirmed,
+      stamp: stamp,
+      sigData: canvas.toDataURL('image/png')
+    };
+  }
+
+  function summaryText(d){
+    var lines = [];
+    lines.push('[생각미술연구소 전자 동의서 v3 · 운영자 확인용]');
+    lines.push('동의일: ' + d.date + ' (작성 ' + d.stamp + ')');
+    lines.push('아이: ' + d.childName + ' (생년월일 ' + d.childBirth + ')');
+    lines.push('법정대리인: ' + d.relation + ' ' + d.guardianName + ' · ' + d.phone);
+    lines.push('법정대리인 확인 방법: ' + d.method);
+    lines.push('');
+    lines.push('[필수 동의]');
+    lines.push((d.reqPrivacy ? '☑' : '☐') + ' 개인정보 수집·이용 (수업 운영)');
+    lines.push((d.reqPortrait ? '☑' : '☐') + ' 초상권 원칙 3문장 확인');
+    lines.push('');
+    lines.push('[선택 동의]');
+    d.opts.forEach(function(o){ lines.push((o[1] ? '☑' : '☐') + ' ' + o[0]); });
+    lines.push('');
+    lines.push('AI 수탁자·국가 고지 상태: ' + (d.aiConfirmed ? '게시됨' : '미확정 — AI 선택 동의 미개방'));
+    lines.push('서명: 서명 패드에 작성됨 (서명 이미지는 요약 이미지·PDF로 함께 보내 주세요)');
+    lines.push('');
+    lines.push('※ 이 텍스트는 기기 안에서 만들어졌으며 서버로 전송되지 않았습니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- 제출 ---------- */
+  function submit(){
+    var v = validate();
+    showErrors(v.errs);
+    if (v.errs.length){
+      var first = v.badEls[0];
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
+      else if (first && first.focus) first.focus();
+      toast('확인이 필요한 항목을 먼저 채워 주세요.');
+      return;
+    }
+    submitted = collect();
+    $('csSummaryText').textContent = summaryText(submitted);
+    $('csSigPreview').src = submitted.sigData;
+    result.hidden = false;
+    $('csBtnSubmit').textContent = '작성 완료 ✓';
+    $('csBtnSubmit').disabled = true;
+    result.scrollIntoView({ behavior:'smooth', block:'start' });
+    toast('동의서가 완성되었습니다. 운영자 확인용 텍스트를 복사해 주세요.');
+  }
+  $('csBtnSubmit').addEventListener('click', submit);
+  $('csForm').addEventListener('submit', function(e){ e.preventDefault(); submit(); });
+
+  /* ---------- 복사 ---------- */
+  function doCopy(){
+    if (!submitted) return;
+    var text = summaryText(submitted);
+    function ok(){ toast('복사되었습니다. 담당 선생님 카카오톡에 붙여넣어 보내 주세요.'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (done) ok(); else toast('복사가 제한되었습니다. 화면의 텍스트를 길게 눌러 복사해 주세요.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+  }
+  $('csBtnCopy').addEventListener('click', doCopy);
+
+  /* ---------- 요약 이미지 (PNG) ---------- */
+  function wrapLines(c, text, x, y, maxW, lineH){
+    var words = text.split(' ');
+    var line = '';
+    for (var i = 0; i < words.length; i++){
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (c.measureText(test).width > maxW && line){
+        c.fillText(line, x, y); y += lineH; line = words[i];
+      } else line = test;
+    }
+    if (line){ c.fillText(line, x, y); y += lineH; }
+    return y;
+  }
+
+  function buildSummaryCanvas(d, sigImg){
+    var W = 1080, padX = 72, y = 0;
+    var tmp = document.createElement('canvas');
+    tmp.width = W; tmp.height = 10;
+    var tc = tmp.getContext('2d');
+    var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    var BODY = '30px ' + FONT, SMALL = '24px ' + FONT, HEAD = '44px ' + FONT, TITLE = '32px ' + FONT, SERIF = 'italic 28px Georgia, serif';
+
+    // 높이 계산
+    var height = 0;
+    height += 110; // top
+    height += 60 + 44;
+    var bodyLines = [];
+    function measureWrap(text, size){
+      tc.font = size;
+      var words = text.split(' '); var line = ''; var n = 0;
+      for (var i = 0; i < words.length; i++){
+        var t = line ? line + ' ' + words[i] : words[i];
+        if (tc.measureText(t).width > W - padX * 2 && line){ n++; line = words[i]; } else line = t;
+      }
+      if (line) n++;
+      return n;
+    }
+    var lines = summaryText(d).split('\n');
+    lines.forEach(function(l){ bodyLines.push({ text: l, h: l ? measureWrap(l, BODY) * 44 : 16 }); });
+    height += bodyLines.reduce(function(a, b){ return a + b.h; }, 0);
+    height += 40; // signature label
+    height += 300; // signature box
+    height += 100; // footer
+    height = Math.max(height, 1400);
+
+    var c = document.createElement('canvas');
+    c.width = W; c.height = height;
+    var g = c.getContext('2d');
+    g.fillStyle = '#F7F4ED'; g.fillRect(0, 0, W, height);
+    g.fillStyle = '#FCFBF7'; g.fillRect(padX - 24, 40, W - (padX - 24) * 2, height - 80);
+    g.strokeStyle = 'rgba(41,43,40,.16)'; g.lineWidth = 2; g.strokeRect(padX - 24, 40, W - (padX - 24) * 2, height - 80);
+
+    y = 104;
+    g.fillStyle = '#AE6A50';
+    g.font = SERIF;
+    g.fillText('THINK ART LAB · CONSENT', padX, y); y += 54;
+    g.fillStyle = '#292B28';
+    g.font = '600 44px ' + FONT;
+    g.fillText('전자 동의서 작성 요약', padX, y); y += 46;
+    g.font = SMALL;
+    g.fillStyle = '#6E7168';
+    g.fillText('생각미술연구소 · 아동 그림·개인정보 AI 처리 법정대리인 사전 서면 동의서 v3', padX, y); y += 46;
+    g.strokeStyle = 'rgba(41,43,40,.16)'; g.beginPath(); g.moveTo(padX, y); g.lineTo(W - padX, y); g.stroke(); y += 44;
+
+    g.font = BODY;
+    bodyLines.forEach(function(bl){
+      if (!bl.text){ y += bl.h; return; }
+      g.fillStyle = '#292B28';
+      y = wrapLines(g, bl.text, padX, y, W - padX * 2, 44);
+    });
+
+    y += 24;
+    g.font = SMALL; g.fillStyle = '#6E7168';
+    g.fillText('법정대리인 서명', padX, y); y += 18;
+    var sigBoxW = W - padX * 2, sigBoxH = 260;
+    g.fillStyle = '#FFFFFF'; g.fillRect(padX, y, sigBoxW, sigBoxH);
+    g.strokeStyle = 'rgba(41,43,40,.25)'; g.strokeRect(padX, y, sigBoxW, sigBoxH);
+    var img = sigImg;
+    if (img && img.naturalWidth){
+      var ratio = Math.min((sigBoxW - 40) / img.naturalWidth, (sigBoxH - 30) / img.naturalHeight);
+      var dw = img.naturalWidth * ratio, dh = img.naturalHeight * ratio;
+      g.drawImage(img, padX + 20 + (sigBoxW - 40 - dw) / 2, y + 15 + (sigBoxH - 30 - dh) / 2, dw, dh);
+    }
+    y += sigBoxH + 46;
+    g.font = SMALL; g.fillStyle = '#6E7168';
+    g.fillText('이 요약은 보호자 보관용입니다. 입력 내용은 서버로 전송되지 않았습니다.', padX, y);
+    return c;
+  }
+
+  $('csBtnImg').addEventListener('click', function(){
+    if (!submitted) return;
+    var btn = this;
+    btn.disabled = true;
+    var d = submitted;
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var c = buildSummaryCanvas(d, img);
+        c.toBlob(function(blob){
+          btn.disabled = false;
+          if (!blob){ toast('이미지 생성에 실패했습니다. 인쇄·PDF를 이용해 주세요.'); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          var safeName = d.childName.replace(/[\\/:*?"<>|]/g, '').slice(0, 12) || '아동';
+          a.href = url;
+          a.download = '생각미술연구소_동의서요약_' + safeName + '_' + d.date.replace(/-/g, '') + '.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+          toast('요약 이미지를 저장했습니다. 카카오톡으로 함께 보내 주세요.');
+        }, 'image/png');
+      } catch (e){
+        btn.disabled = false;
+        toast('이미지 생성에 실패했습니다. 인쇄·PDF를 이용해 주세요.');
+      }
+    };
+    img.onerror = function(){
+      btn.disabled = false;
+      toast('서명 이미지를 불러오지 못했습니다. 다시 서명해 주세요.');
+    };
+    img.src = d.sigData;
+  });
+
+  /* ---------- 인쇄 ---------- */
+  $('csBtnPrint').addEventListener('click', function(){
+    if (!submitted) return;
+    window.print();
+  });
+
+  /* ---------- 다시 수정 ---------- */
+  $('csBtnEdit').addEventListener('click', function(){
+    result.hidden = true;
+    $('csBtnSubmit').disabled = false;
+    $('csBtnSubmit').textContent = '동의 완료 확인';
+    $('csForm').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ---------- 인쇄용 서명 이미지 보장 ---------- */
+  window.addEventListener('beforeprint', function(){
+    if (submitted && $('csSigPreview')) $('csSigPreview').src = submitted.sigData;
+  });
+
+})();
+</script>
+</body>
+</html>
