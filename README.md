@@ -835,3 +835,30 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
 - **백엔드 v2.0**: `AtelierUTM.gs`에 saveCounsel/addContactLog/updateInquiryDetail/saveRecord/saveConfig/decideApproval/saveUser/resetPin, getAll 확장. 기존 함수·15분 syncLegacy 트리거 유지.
 - **검증**: 로컬 mock E2E 39/39 통과(로그인→14탭→문의 이름클릭·메모→상담 지원금 판정·기한·컨택·저장→수강생 결제 대상·출결·결제→견적 계산(12개월 상한 초과·3개월 이내)·승인요청→공유카드 canvas→환불 계산→12월 정산 ₩292,000/교사 ₩181,500/본사 ₩110,500→11월 ₩160,000→공지 확인) · 콘솔 오류 0 · 데스크톱/모바일(390px) 가로 넘침 0px.
 - **배포 메모**: Apps Script 새 버전 배포는 브라우저 사용량 소진으로 이번 실행에서 미완(코드·전송 문서 준비 완료). `admin.html`은 구 백엔드에서도 오류 없이 동작하며, 새 백엔드 배포 후 새 탭 데이터가 채워집니다.
+
+## 2026-12-24 · 20차 — 소감 3줄 정의 통일('아이가 한 말' 포함) · 연구 근거 2건(NTNU·Brookings) 삭제 (v20)
+
+상담자료 미니앱 v2·교사 수업 노트 v2·광고에서 약속한 **"수업 소감 3줄 = 오늘 한 활동과 아이가 한 말, 사용한 재료, 다음 수업 제안"** 정의를 홈페이지 3개 페이지에 그대로 맞추고, 대외용 연구 근거에서 대상 연령·수업 형식이 다른 **NTNU EEG(대학생 36명 필기 vs 타자)·Brookings(초3~중2, 춤·음악·연극 포함)** 2건을 삭제했습니다(승완님 결정 2026-12-24 09:14, 추천안 a). 위 v1~v19 기록은 지우지 않고 이 항목을 누적합니다. 교습비·체험비 금액은 넣지 않았고(국민신문고 `1AA-2612-0632982` 회신 전 비공개 원칙 유지), 학원법 제12조의2 문구·초상권 3원칙·AI 도움 미표기 원칙도 그대로입니다.
+
+### 1. 수업 소감 3줄 정의 통일 ("오늘 한 활동과 아이가 한 말, 사용한 재료, 다음 수업 제안")
+- **`notes.html` 01 카드**: "그날 아이가 고른 것과 새롭게 시도한 것을 점수 없이 세 줄로 전해 드립니다." → **"오늘 한 활동과 아이가 한 말, 사용한 재료, 다음 수업 제안을 점수 없이 세 줄로 전해 드립니다."** (meta description·og:description도 같은 정의로 갱신)
+- **`counsel.html` 7장(수업 후 남는 아웃풋 3단계)**: L1 「수업 소감 3줄」 설명을 같은 정의로 교체. 소감 미리보기 카드(`.m-note`)에 **`아이 말 — “이 섬엔 바람이 불어요”`** 한 줄 추가(오늘—자연물로 작은 섬 / 아이 말 / 재료—크레파스, 점토 / 다음—바다 꾸미기, 4줄 모두 카드 안에 표시·잘림 없음 확인).
+- **`faq.html` Q9**: "매 수업 후 수업 소감 3줄" 뒤에 괄호로 **"(오늘 한 활동과 아이가 한 말, 사용한 재료, 다음 수업 제안)"** 정의 추가. 체험수업은 그날 활동 내용과 다음 수업 제안만 전한다는 기존 문장 유지.
+
+### 2. 연구 근거 정비 — NTNU(Van der Weel)·Brookings 2건 삭제, 2건 유지
+- **유지 근거(2건)**: ① Harvard Project Zero, *Studio Thinking* (2007/2013) — 미술 수업은 기법을 넘어 여덟 가지 사고 습관을 기릅니다. ② World Economic Forum, *Future of Jobs Report 2025* — 창의적 사고는 2025년 기업이 꼽은 핵심 역량 4위, 중요도가 가장 빠르게 오르는 역량 4위입니다(55개 경제권 1,000개 이상 기업 조사).
+- **`philosophy.html`**: 아코디언 「연구 근거 자세히 보기」 4건 → **2건(01 Harvard Project Zero, 02 WEF)**, 카운트 `4건`→`2건`, meta description의 "연구 근거 4건"→"연구 근거 2건". 한계 고지 `caveat`을 "두 연구는 미술 교육과 미래 역량 전반을 다룬 참고 자료이며, 연구 대상과 수업 형식이 생각미술연구소 수업과 같지 않습니다. 생각미술연구소 수업의 효과를 직접 측정한 결과가 아닙니다…"로 갱신. 데스크톱 2열용 `.research-grid--2` 규칙을 `styles.css`에 추가(기존 4열 규칙 유지).
+- **`counsel.html` 3장(Why now)**: 같은 2건으로 정리·번호 재부여, 하단 한계 고지 갱신. **`counsel.js`** 관심사 문구 "손 작업과 예술 교육에 관한 연구 근거" → "미술 수업과 미래 역량에 관한 연구 근거". **`curriculum.html`** 신뢰 지표 "연구 근거 4건" → **"연구 근거 2건"**.
+- 잔여 검사: 공개 HTML·JS에서 `Van der`·`Brookings`·`4건`·`네 연구` 0건.
+
+### 3. 상담자료 미니앱(`89c3a42f-543f-48b0-9df8-874b00c11cc8`) v2.1 — 10장 연구 근거 2건 삭제
+- 10장 「왜 지금 미술인가」에서 NTNU 필기·타자 EEG, Brookings 휴스턴 학교 실험 2건 삭제 → Harvard Project Zero·WEF 2건만 남기고 출처 보강(학교 미술 수업 관찰 연구 · 55개 경제권 1,000개 이상 기업 조사), WEF 문장을 홈페이지와 동일하게 맞춤. 두 근거를 잇는 한 줄("미술 수업에서 기르는 여덟 가지 사고 습관은, 기업이 꼽은 미래의 핵심 역량과 같은 방향을 가리킵니다.")과 "두 연구는… 참고 자료이며… 직접 측정한 결과가 아닙니다." 고지 추가.
+- `mini-app update` 완료 — 자산 7개(`class-hand.jpg`, `class-mood-poster.jpg`, `class-mood.webp`, `exhibition-sample.jpg`, `palette.jpg`, `report-after.jpg`, `report-before.jpg`) 유지, 저장값 2개(`counsel.q.age`, `counsel.q.exp`) 유지, 보기 전용 링크 유지.
+- 미니앱 10장 실브라우저 검수(라이트/다크 × 390×844·1280×900): 콘솔·페이지 오류 0, 가로 넘침 0px, 행 2개.
+
+### 4. 버전·검증·배포
+- 자산 버전 **`?v=20261224v20`** — 전체 HTML 17개(admin.html은 자체 완결형으로 쿼리 없음) 43곳 일괄 갱신. 수정: `notes.html`·`counsel.html`·`counsel.js`·`faq.html`·`philosophy.html`·`curriculum.html`·`styles.css`·전체 HTML 버전 쿼리. `admin.html`·`app.js`·`counsel.css` 로직 변경 없음.
+- 로컬 Playwright Chromium(390×844·1280×900): `index`·`notes`·`counsel`·`faq`·`philosophy`·`curriculum` 콘솔·페이지 오류 **0**, 깨진 이미지 **0**, 가로 넘침 **0px**. counsel 덱 7장 미리보기 카드 잘림 없음(데스크톱 96px/모바일 112px 안에 81.9px), 3장 연구 카드 2개. philosophy 아코디언 2건·2열 그리드.
+- 라이브: https://jeonseungwan22-web.github.io/atelier-von/index.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/notes.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/counsel.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/faq.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/philosophy.html?v=20261224v20
+- 드라이브 아카이브 `01_생각미술연구소/홈페이지_버전_아카이브/v20_소감3줄통일_연구근거정비` + `00_홈페이지_버전_변경이력`·`00_드라이브_마스터_인덱스` 누적.
+- 커밋: (아래 해시 반영)
