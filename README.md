@@ -859,6 +859,7 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
 ### 4. 버전·검증·배포
 - 자산 버전 **`?v=20261224v20`** — 전체 HTML 17개(admin.html은 자체 완결형으로 쿼리 없음) 43곳 일괄 갱신. 수정: `notes.html`·`counsel.html`·`counsel.js`·`faq.html`·`philosophy.html`·`curriculum.html`·`styles.css`·전체 HTML 버전 쿼리. `admin.html`·`app.js`·`counsel.css` 로직 변경 없음.
 - 로컬 Playwright Chromium(390×844·1280×900): `index`·`notes`·`counsel`·`faq`·`philosophy`·`curriculum` 콘솔·페이지 오류 **0**, 깨진 이미지 **0**, 가로 넘침 **0px**. counsel 덱 7장 미리보기 카드 잘림 없음(데스크톱 96px/모바일 112px 안에 81.9px), 3장 연구 카드 2개. philosophy 아코디언 2건·2열 그리드.
+- 라이브 Playwright Chromium(같은 6개 페이지 × 390×844·1280×900): 콘솔·페이지 오류 **0**, 깨진 이미지 **0**, 가로 넘침 **0px**, 로드된 자산 버전 쿼리 전부 `20261224v20` 확인. 검수 결과 `reports/local/web_v20_local_result.json`·`reports/live/web_v20_live_result.json`.
 - 라이브: https://jeonseungwan22-web.github.io/atelier-von/index.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/notes.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/counsel.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/faq.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/philosophy.html?v=20261224v20
 - 드라이브 아카이브 `01_생각미술연구소/홈페이지_버전_아카이브/v20_소감3줄통일_연구근거정비` + `00_홈페이지_버전_변경이력`·`00_드라이브_마스터_인덱스` 누적.
-- 커밋: (아래 해시 반영)
+- 커밋: `d09e8af`(본 반영 — HTML 17개 자산 버전 v20, notes·counsel·counsel.js·faq·philosophy·curriculum·styles.css·README) → README 후속(커밋 해시·라이브 검수 반영)
