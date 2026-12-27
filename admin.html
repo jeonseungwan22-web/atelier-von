@@ -162,8 +162,8 @@
   /* ads */
   .ads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
   .ad-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .ad-thumb{position:relative;background:var(--cream);aspect-ratio:16/10;overflow:hidden;cursor:pointer}
-  .ad-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;position:relative;z-index:1}
+  .ad-thumb{position:relative;background:var(--cream);aspect-ratio:4/5;overflow:hidden;cursor:pointer}
+  .ad-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;position:relative;z-index:1}
   .ad-thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-50);font-size:12px;z-index:0}
   .ad-thumb .idtag{position:absolute;left:10px;top:10px;background:rgba(24,26,22,.82);color:var(--ivory);font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.02em;z-index:2}
   .ad-thumb .chtag{position:absolute;right:10px;top:10px;background:rgba(247,244,237,.94);color:var(--ink);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;z-index:2}
@@ -183,8 +183,54 @@
   .ad-thumb .ad-mini{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(247,244,237,.94);color:var(--ink);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.22);z-index:3}
   .ad-thumb .ad-mini.prev{left:8px}.ad-thumb .ad-mini.next{right:8px}
   .ad-thumb .ad-mini:hover{background:#fff}
-  .ad-thumb .ad-viewhint{position:absolute;left:10px;bottom:10px;background:rgba(24,26,22,.72);color:var(--ivory);font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:2}
-  .ad-thumb:hover .ad-viewhint{opacity:1}
+
+
+  /* ads v21: 인스타그램형 인라인 슬라이드 피드 */
+  .ads-mode-tabs{display:inline-flex;gap:3px;background:var(--cream);border-radius:999px;padding:3px;flex-wrap:wrap}
+  .ig-wrap{max-width:680px;margin:0 auto}
+  .ig-top{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+  .ig-top-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ig-pos{font-size:12px;font-weight:700;color:var(--ink-50);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ig-pos b{color:var(--ink);font-weight:800}
+  .ig-pos span{color:var(--ink-70);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+  .ig-top-row select{flex:1 1 130px;min-width:110px;max-width:230px;border:1.5px solid var(--line);border-radius:9px;background:var(--white);padding:6px 8px;font-size:12.5px}
+  .ig-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .ig-chips button{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-70);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+  .ig-chips button .n{font-size:10px;color:var(--ink-50);font-weight:800}
+  .ig-chips button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+  .ig-chips button.on .n{color:rgba(247,244,237,.75)}
+  .ig-frame{position:relative;--ig-h:clamp(300px,56vh,560px)}
+  .ig-viewport{overflow:hidden;border-radius:18px;touch-action:pan-y;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px rgba(41,43,40,.08);outline:none}
+  .ig-viewport:focus-visible{border-color:var(--sage-deep)}
+  .ig-track{display:flex;align-items:flex-start;transition:transform .32s cubic-bezier(.22,.61,.36,1);will-change:transform}
+  .ig-post{flex:0 0 100%;min-width:0;display:flex;flex-direction:column}
+  .ig-media{position:relative;background:var(--cream);height:var(--ig-h);border-bottom:1px solid var(--line-soft)}
+  .ig-media-viewport{position:absolute;inset:0;overflow:hidden}
+  .ig-media-track{display:flex;height:100%;transition:transform .32s cubic-bezier(.22,.61,.36,1);will-change:transform}
+  .ig-imgbox{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px}
+  .ig-imgbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;user-select:none;-webkit-user-drag:none}
+  .ig-idpill{position:absolute;left:10px;top:10px;background:rgba(247,244,237,.94);color:var(--ink);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.10)}
+  .ig-pill{position:absolute;right:10px;top:10px;background:rgba(24,26,22,.78);color:var(--ivory);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums;z-index:2}
+  .ig-dots{display:flex;gap:5px;align-items:center;justify-content:center;padding:9px 0 1px;background:var(--paper)}
+  .ig-dots button{width:7px;height:7px;border-radius:50%;background:rgba(41,43,40,.2);padding:0;transition:width .15s,background .15s}
+  .ig-dots button.on{background:var(--terra-deep);width:20px;border-radius:999px}
+  .ig-arrow{position:absolute;top:calc(var(--ig-h) / 2);transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(247,244,237,.95);color:var(--ink);font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:5;border:1px solid var(--line)}
+  .ig-arrow:hover{background:#fff}
+  .ig-arrow.prev{left:10px}.ig-arrow.next{right:10px}
+  .ig-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+  .ig-post-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ig-avatar{width:26px;height:26px;border-radius:50%;background:var(--cream);padding:3px;border:1px solid var(--line)}
+  .ig-who{font-size:12.5px;font-weight:800}
+  .ig-who span{color:var(--ink-50);font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+  .ig-copy{display:flex;flex-direction:column;gap:3px}
+  .ig-main{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+  .ig-sub{font-size:12.5px;color:var(--ink-50);line-height:1.55}
+  .ig-meta{line-height:1.5}
+  .ig-body .ad-stats{gap:10px;font-size:11.5px}
+  .ig-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .ig-foot-dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+  .ig-foot-dots button{width:8px;height:8px;border-radius:50%;background:rgba(41,43,40,.2);padding:0;transition:width .15s,background .15s}
+  .ig-foot-dots button.on{background:var(--terra-deep);width:22px;border-radius:999px}
 
   /* ad slide viewer (lightbox) */
   .adv-back{position:fixed;inset:0;z-index:90;background:rgba(15,17,14,.86);display:flex;align-items:center;justify-content:center;padding:14px}
@@ -329,7 +375,13 @@
     .big-amount{font-size:24px}
   }
   @media (max-width:900px){
-    .ad-thumb .ad-viewhint{opacity:1}
+    .ig-wrap{max-width:none}
+    .ig-frame{--ig-h:clamp(240px,52vh,480px)}
+    .ig-body{padding:11px 12px 13px}
+    .ig-main{font-size:16.5px}
+    .ig-arrow{width:34px;height:34px;font-size:18px}
+    .ig-arrow.prev{left:8px}.ig-arrow.next{right:8px}
+    .ig-top-row select{max-width:100%}
     .adv-back{padding:0}
     .adv{width:100%;height:100vh;max-height:100vh;border-radius:0}
     .adv-head{padding:8px 10px;gap:6px}
@@ -446,7 +498,7 @@
       opsTab: 'approval',
       schedBranch: '', schedDate: '',
       shareCard: null,
-      adView: null
+      adView: null, adMode: 'slide', adSlide: 0, adImgIdx: {}
     }
   };
 
@@ -620,7 +672,7 @@
     library: ['자료·템플릿', '목적별 상담 자료 · 문자 템플릿 · 공지/교육 확인 로그'],
     ops: ['승인·티켓', '할인 상한 초과 승인요청 · 컴플레인 티켓(SLA 2영업일)'],
     manage: ['교사·과정·기준', '교사/권역 · 과정·프로그램 · 견적설정 · 시스템 설정(관리자)'],
-    ads: ['광고 소재 · UTM', '소재별 이미지 · UTM 링크 · 새 소재 추가'],
+    ads: ['광고 소재 · UTM', '인스타형 슬라이드로 바로 넘겨보기 · UTM 링크 · 새 소재 추가'],
     spend: ['광고비 · 클릭 입력', '광고비/노출/클릭 수동 입력 · CSV 업로드 · 광고 API 동기화'],
     settings: ['사용자 · 설정', '내 계정 · PIN 변경 · 사용자/권한 관리 · 감사 로그 · 연결 상태']
   };
@@ -1970,7 +2022,7 @@
     return html;
   }
 
-  /* ================================================================ ADS (v20: 소재 슬라이드 뷰어) */
+  /* ================================================================ ADS (v21: 인스타형 인라인 슬라이드 피드 + 그리드 + 라이트박스) */
   var AD_IMAGES = {
     'AD-IG-01': ['assets/ads-v2/AD-IG-01.jpg'], 'AD-IG-02': ['assets/ads-v2/AD-IG-02.jpg'], 'AD-IG-03': ['assets/ads-v2/AD-IG-03.jpg'],
     'AD-KR-01': ['assets/ads-v2/AD-KR-01.jpg'], 'AD-KR-02': ['assets/ads-v2/AD-KR-02.jpg'], 'AD-MC-01': ['assets/ads-v2/AD-MC-01.jpg'],
@@ -1990,15 +2042,12 @@
     box.dataset.adIdx = next;
     var img = box.querySelector('img'); if (img) { img.src = imgs[next]; img.alt = id + ' ' + (next + 1) + '/' + n + '장'; img.style.display = ''; }
     var cnt = box.querySelector('.ad-count'); if (cnt) cnt.textContent = (next + 1) + '/' + n;
-    var hint = box.querySelector('.ad-viewhint'); if (hint) hint.textContent = '▶ ' + (next + 1) + '/' + n + '장 슬라이드 보기';
   }
-  function renderAds() {
-    var master = A('master') || [];
-    var gallery = adGallery();
-    var totalImgs = gallery.reduce(function (a, x) { return a + x.imgs.length; }, 0);
-    var html = '<div class="panel"><div class="panel-head"><h2>광고 소재 마스터 <span class="badge sage">' + master.length + '종</span></h2><div class="ad-head-acts"><button class="btn sage sm" id="openAdViewer" type="button">🖼️ 전체 소재 슬라이드 보기</button><button class="btn ghost sm" id="toggleAddAd" type="button">＋ 새 소재 추가</button></div></div>';
-    html += '<div class="ad-toolbar"><span class="muted small">슬라이드 ' + gallery.length + '종 · 이미지 ' + totalImgs + '장 — 카드 이미지를 누르면 그 소재부터 슬라이드로 넘겨 봅니다 · 키보드 ←/→ · 모바일 좌우 스와이프</span></div>';
-    html += '<div id="addAdWrap" hidden style="margin-bottom:14px"><div class="form-grid">'
+  function adStats(row) {
+    return [['방문', fmtNum(row[20])], ['문의', fmtNum(row[14])], ['광고비', fmtWon(row[17])], ['CPA', fmtWon(row[23])], ['ROAS', fmtPct(row[27])]];
+  }
+  function adAddFormHtml() {
+    return '<div id="addAdWrap" hidden style="margin-bottom:14px"><div class="form-grid">'
       + '<div class="field"><label>소재ID *</label><input id="naId" placeholder="예: AD-IG-04" maxlength="12"></div>'
       + '<div class="field"><label>채널 *</label><select id="naChannel"><option value="instagram">인스타그램</option><option value="karrot">당근</option><option value="momcafe">맘카페</option><option value="naver_place">네이버 플레이스</option><option value="flyer">전단·QR</option></select></div>'
       + '<div class="field"><label>소재유형</label><input id="naType" placeholder="예: 피드 1080×1080"></div>'
@@ -2012,21 +2061,164 @@
       + '<div class="field span2"><label>이미지 URL (드라이브 공유 링크 등)</label><input id="naImage" placeholder="선택"></div>'
       + '<div class="field span2" style="display:flex;align-items:flex-end"><button class="btn" id="addAdBtn" type="button">소재 추가 · UTM 링크 생성</button></div>'
       + '</div><p class="muted" style="font-size:11.5px;margin-top:8px">소재ID는 AD-영문2자리-숫자2자리 형식이며, 추가 시 UTM 링크가 자동 생성됩니다.</p></div>';
+  }
+  function renderAds() {
+    var master = A('master') || [];
+    var gallery = adGallery();
+    var totalImgs = gallery.reduce(function (a, x) { return a + x.imgs.length; }, 0);
+    var mode = state.ui.adMode === 'grid' ? 'grid' : 'slide';
+    var html = '<div class="panel"><div class="panel-head"><h2>광고 소재 마스터 <span class="badge sage">' + master.length + '종</span></h2><div class="ad-head-acts">'
+      + '<span class="ads-mode-tabs" role="tablist" aria-label="광고 소재 보기 방식">'
+      + '<button class="btn sm ' + (mode === 'slide' ? 'sage' : 'ghost') + '" id="adModeSlide" type="button" role="tab" aria-selected="' + (mode === 'slide' ? 'true' : 'false') + '">📱 인스타 슬라이드 보기</button>'
+      + '<button class="btn sm ' + (mode === 'grid' ? 'sage' : 'ghost') + '" id="adModeGrid" type="button" role="tab" aria-selected="' + (mode === 'grid' ? 'true' : 'false') + '">⊞ 전체 그리드 보기</button>'
+      + '</span>'
+      + '<button class="btn ghost sm" id="toggleAddAd" type="button">＋ 새 소재 추가</button></div></div>';
+    html += adAddFormHtml();
+    html += mode === 'slide' ? renderAdsFeed(gallery, totalImgs) : renderAdsGrid(master, gallery, totalImgs);
+    html += '</div>';
+    return html;
+  }
+  function igImgOf(id) {
+    var n = adImages(id).length, k = Number((state.ui.adImgIdx || {})[id]) || 0;
+    return (k >= 0 && k < n) ? k : 0;
+  }
+  function renderAdsFeed(gallery, totalImgs) {
+    if (!gallery.length) return '<div class="note">슬라이드로 볼 광고 이미지가 없습니다. 새 소재를 추가해 주세요.</div>';
+    state.ui.adSlide = Math.max(0, Math.min(Number(state.ui.adSlide) || 0, gallery.length - 1));
+    if (!state.ui.adImgIdx || typeof state.ui.adImgIdx !== 'object') state.ui.adImgIdx = {};
+    var idx = state.ui.adSlide;
+    var opts = gallery.map(function (x, i) { return '<option value="' + i + '"' + (i === idx ? ' selected' : '') + '>' + esc(x.id) + ' · ' + esc(chName((x.row || [])[1])) + ' · ' + x.imgs.length + '장</option>'; }).join('');
+    var chips = gallery.map(function (x, i) { return '<button type="button" role="tab" data-ig-jump="' + i + '" aria-selected="' + (i === idx ? 'true' : 'false') + '" class="' + (i === idx ? 'on' : '') + '" aria-label="' + esc(x.id) + ' 소재로 이동">' + esc(x.id) + (x.imgs.length > 1 ? '<span class="n">' + x.imgs.length + '</span>' : '') + '</button>'; }).join('');
+    var dots = gallery.map(function (x, i) { return '<button type="button" data-ig-jump="' + i + '" class="' + (i === idx ? 'on' : '') + '" aria-label="' + esc(x.id) + ' 소재로 이동"></button>'; }).join('');
+    var slides = gallery.map(function (x, i) {
+      var r = x.row || [], id = x.id, imgs = x.imgs, n = imgs.length, ii = igImgOf(id);
+      if (!(ii >= 0 && ii < n)) ii = 0;
+      var ch = r[1], type = r[2], target = r[3], main = r[4], sub = r[5], src = r[6], med = r[7], camp = r[8], con = r[9], url = r[10], imgUrl = r[11], status = r[12], cta = r[13];
+      var stats = adStats(r);
+      var imgBoxes = imgs.map(function (u, k) {
+        return '<div class="ig-imgbox"><img src="' + esc(u) + '" alt="' + esc(id) + (n > 1 ? ' ' + (k + 1) + '/' + n + '장' : '') + '" draggable="false" loading="' + (i === idx ? 'eager' : 'lazy') + '" decoding="async"></div>';
+      }).join('');
+      var idots = n > 1 ? '<div class="ig-dots" data-ig-dots="' + esc(id) + '" aria-label="' + esc(id) + ' 장 넘김">' + imgs.map(function (_, k) { return '<button type="button" data-ig-img="' + k + '" class="' + (k === ii ? 'on' : '') + '" aria-label="' + esc(id) + ' ' + (k + 1) + '장으로"></button>'; }).join('') + '</div>' : '';
+      return '<article class="ig-post' + (i === idx ? ' on' : '') + '" data-ig-id="' + esc(id) + '" data-ig-i="' + i + '" aria-hidden="' + (i === idx ? 'false' : 'true') + '">'
+        + '<div class="ig-media">'
+        + '<div class="ig-media-viewport"><div class="ig-media-track" data-ig-media="' + esc(id) + '" style="transform:translateX(' + (-ii * 100) + '%)">' + imgBoxes + '</div></div>'
+        + '<span class="ig-idpill">' + esc(id) + '</span>'
+        + (n > 1 ? '<span class="ig-pill" data-ig-pill="' + esc(id) + '">' + (ii + 1) + '/' + n + '</span>' : '')
+        + '</div>'
+        + idots
+        + '<div class="ig-body">'
+        + '<div class="ig-post-head"><img class="ig-avatar" src="assets/brand/think-art-mark-dark.png" alt=""><span class="ig-who">생각미술연구소 <span>· ' + esc(id) + '</span></span><span class="badge sage">' + esc(chName(ch)) + '</span><span class="badge ' + (String(status).indexOf('대기') >= 0 ? 'warn' : 'ok') + '">' + esc(status || '활성') + '</span>'
+        + (n > 1 ? '<span class="badge terra">카드뉴스 ' + n + '장</span>' : '') + '</div>'
+        + '<div class="ig-copy"><b class="ig-main">' + esc(main || '') + '</b>' + (sub ? '<span class="ig-sub">' + esc(sub || '') + '</span>' : '') + '</div>'
+        + '<div class="ad-stats">' + stats.map(function (s) { return '<span>' + s[0] + ' <b>' + s[1] + '</b></span>'; }).join('') + '</div>'
+        + '<div class="utm-chips"><span>source=' + esc(src) + '</span><span>medium=' + esc(med) + '</span><span>campaign=' + esc(camp) + '</span><span>content=' + esc(con) + '</span></div>'
+        + '<div class="url-box"><input type="text" readonly value="' + esc(url) + '" aria-label="' + esc(id) + ' UTM 링크"><button class="btn sm" type="button" data-copy="' + esc(id) + '">복사</button></div>'
+        + '<div class="ig-meta muted small">' + (type ? esc(type) : '소재 유형 -') + (target ? ' · 타깃 ' + esc(target) : '') + (cta ? ' · CTA ' + esc(cta) : '') + '</div>'
+        + '<div class="ad-actions">'
+        + '<button class="btn ghost sm" type="button" data-copy="' + esc(id) + '">UTM 링크 복사</button>'
+        + '<button class="btn ghost sm" type="button" data-open-ad="' + esc(id) + '" data-ad-dyn="1">🔍 크게 보기</button>'
+        + '<a class="btn ghost sm" data-ig-orig="1" href="' + esc(imgs[ii]) + '" target="_blank" rel="noopener">이 이미지 원본 ↗</a>'
+        + (imgUrl ? '<a class="btn ghost sm" href="' + esc(imgUrl) + '" target="_blank" rel="noopener">드라이브 ↗</a>' : '') + '</div>'
+        + '</div></article>';
+    }).join('');
+    return '<div class="ig-wrap" id="igWrap" role="region" aria-roledescription="carousel" aria-label="광고 소재 인스타형 슬라이드">'
+      + '<div class="ig-top">'
+      + '<div class="ig-top-row"><span class="ig-pos">소재 <b id="igPos">' + (idx + 1) + '</b> / ' + gallery.length + ' <span id="igCurId">' + esc(gallery[idx].id) + '</span></span>'
+      + '<select id="igAdSelect" aria-label="광고 소재 선택">' + opts + '</select>'
+      + '<button class="btn ghost sm" type="button" data-ig-ad="-1" aria-label="이전 소재">‹ 이전 소재</button>'
+      + '<button class="btn ghost sm" type="button" data-ig-ad="1" aria-label="다음 소재">다음 소재 ›</button>'
+      + '<span class="muted small" style="margin-left:auto">이미지 ' + totalImgs + '장 · 좌우로 넘겨 바로 보기</span></div>'
+      + '<div class="ig-chips" id="igChips" role="tablist" aria-label="소재 바로가기">' + chips + '</div>'
+      + '</div>'
+      + '<div class="ig-frame" id="igFrame">'
+      + '<div class="ig-viewport" id="igViewport" tabindex="0" aria-label="광고 소재 슬라이드 — 좌우 화살표·스와이프로 넘김">'
+      + '<div class="ig-track" id="igTrack" style="transform:translateX(' + (-idx * 100) + '%)">' + slides + '</div>'
+      + '</div>'
+      + '<button class="ig-arrow prev" id="igPrev" type="button" aria-label="이전 이미지 또는 소재">‹</button>'
+      + '<button class="ig-arrow next" id="igNext" type="button" aria-label="다음 이미지 또는 소재">›</button>'
+      + '</div>'
+      + '<div class="ig-foot"><div class="ig-foot-dots" id="igFootDots" aria-label="소재 점 인디케이터">' + dots + '</div>'
+      + '<span class="muted small">← → 키보드 · 손가락 좌우 스와이프 · 소재 칩으로 바로 이동</span></div>'
+      + '</div>';
+  }
+  function renderAdsGrid(master, gallery, totalImgs) {
+    var html = '<div class="ad-toolbar"><span class="muted small">그리드 ' + master.length + '종 · 이미지 ' + totalImgs + '장 — 카드를 누르면 그 소재부터 큰 화면으로 넘겨 봅니다 · <b>📱 인스타로 보기</b>를 누르면 인라인 슬라이드에서 바로 열립니다</span></div>';
     html += '<div class="ads-grid">' + master.map(function (r) {
       var id = r[0], ch = r[1], type = r[2], main = r[4], sub = r[5], src = r[6], med = r[7], camp = r[8], con = r[9], url = r[10], imgUrl = r[11], status = r[12], cta = r[13];
       var imgs = adImages(id), n = imgs.length, hasThumb = n > 0;
-      var stats = [['방문', fmtNum(r[20])], ['문의', fmtNum(r[14])], ['광고비', fmtWon(r[17])], ['CPA', fmtWon(r[23])], ['ROAS', fmtPct(r[27])]];
+      var stats = adStats(r);
       return '<article class="ad-card" data-ad="' + esc(id) + '">'
-        + '<div class="ad-thumb" data-open-ad="' + esc(id) + '" data-ad-idx="0"><span class="ph">' + (hasThumb ? '이미지 미리보기' : '썸네일 없음 · 이미지 열기 ↗') + '</span>' + (hasThumb ? '<img src="' + esc(imgs[0]) + '" alt="' + esc(id) + (n > 1 ? ' 1/' + n + '장' : '') + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') + '<span class="idtag">' + esc(id) + '</span><span class="chtag">' + esc(chName(ch)) + '</span>' + (n > 1 ? '<button class="ad-mini prev" type="button" data-ad-mini="-1" aria-label="이전 장">‹</button><button class="ad-mini next" type="button" data-ad-mini="1" aria-label="다음 장">›</button><span class="ad-count">1/' + n + '</span>' : '') + '<span class="ad-viewhint">' + (n > 1 ? '▶ 1/' + n + '장 슬라이드 보기' : '▶ 슬라이드 보기') + '</span></div>'
-        + '<div class="ad-body"><div style="display:flex;gap:6px;align-items:center"><span class="badge sage">' + esc(status || '활성') + '</span><span class="muted" style="font-size:11px">' + esc(type || '') + '</span></div>'
+        + '<div class="ad-thumb" data-open-ad="' + esc(id) + '" data-ad-idx="0"><span class="ph">' + (hasThumb ? '이미지 미리보기' : '썸네일 없음 · 이미지 열기 ↗') + '</span>' + (hasThumb ? '<img src="' + esc(imgs[0]) + '" alt="' + esc(id) + (n > 1 ? ' 1/' + n + '장' : '') + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') + '<span class="idtag">' + esc(id) + '</span><span class="chtag">' + esc(chName(ch)) + '</span>' + (n > 1 ? '<button class="ad-mini prev" type="button" data-ad-mini="-1" aria-label="이전 장">‹</button><button class="ad-mini next" type="button" data-ad-mini="1" aria-label="다음 장">›</button><span class="ad-count">1/' + n + '</span>' : '') + '</div>'
+        + '<div class="ad-body"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="badge sage">' + esc(status || '활성') + '</span><span class="muted" style="font-size:11px">' + esc(type || '') + '</span></div>'
         + '<h3>' + esc(main || '') + '</h3><div class="sub">' + esc(sub || '') + '</div>'
         + '<div class="utm-chips"><span>source=' + esc(src) + '</span><span>medium=' + esc(med) + '</span><span>campaign=' + esc(camp) + '</span><span>content=' + esc(con) + '</span></div>'
         + '<div class="url-box"><input type="text" readonly value="' + esc(url) + '" aria-label="' + esc(id) + ' UTM 링크"><button class="btn sm" type="button" data-copy="' + esc(id) + '">복사</button></div>'
         + '<div class="ad-stats">' + stats.map(function (s) { return '<span>' + s[0] + ' <b>' + s[1] + '</b></span>'; }).join('') + '</div>'
-        + '<div class="ad-actions"><button class="btn ghost sm" type="button" data-copy="' + esc(id) + '">UTM 링크 복사</button>' + (hasThumb ? '<button class="btn ghost sm" type="button" data-open-ad="' + esc(id) + '">🖼️ 슬라이드 보기' + (n > 1 ? ' (' + n + '장)' : '') + '</button>' : '') + (imgUrl ? '<a class="btn ghost sm" href="' + esc(imgUrl) + '" target="_blank" rel="noopener">드라이브 ↗</a>' : (hasThumb ? '<a class="btn ghost sm" href="' + esc(imgs[0]) + '" target="_blank" rel="noopener">이미지 보기 ↗</a>' : '')) + '</div>'
+        + '<div class="ad-actions"><button class="btn ghost sm" type="button" data-copy="' + esc(id) + '">UTM 링크 복사</button>' + (hasThumb ? '<button class="btn ghost sm" type="button" data-open-ad="' + esc(id) + '">⤢ 크게 보기' + (n > 1 ? ' (' + n + '장)' : '') + '</button>' : '') + (hasThumb ? '<button class="btn sage sm" type="button" data-ig-open="' + esc(id) + '">📱 인스타로 보기</button>' : '') + (imgUrl ? '<a class="btn ghost sm" href="' + esc(imgUrl) + '" target="_blank" rel="noopener">드라이브 ↗</a>' : (hasThumb ? '<a class="btn ghost sm" href="' + esc(imgs[0]) + '" target="_blank" rel="noopener">이미지 보기 ↗</a>' : '')) + '</div>'
         + '</div></article>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div>';
     return html;
+  }
+
+  /* ---- v21: 인스타형 인라인 슬라이드 상태/이동 ---- */
+  function igState() {
+    var g = adGallery();
+    if (!state.ui.adImgIdx || typeof state.ui.adImgIdx !== 'object') state.ui.adImgIdx = {};
+    if (!g.length) { state.ui.adSlide = 0; return g; }
+    var i = Number(state.ui.adSlide) || 0;
+    if (!(i >= 0 && i < g.length)) i = 0;
+    state.ui.adSlide = i;
+    g.forEach(function (x) { var n = x.imgs.length, k = Number(state.ui.adImgIdx[x.id]) || 0; if (!(k >= 0 && k < n)) state.ui.adImgIdx[x.id] = 0; });
+    return g;
+  }
+  function igApply() {
+    var g = igState(); if (!g.length) return;
+    var idx = state.ui.adSlide, cur = g[idx];
+    var track = $('#igTrack'); if (!track) return;
+    track.style.transition = ''; track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    g.forEach(function (x, i) {
+      var post = track.querySelector('.ig-post[data-ig-i="' + i + '"]'); if (!post) return;
+      post.classList.toggle('on', i === idx); post.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
+      var ii = igImgOf(x.id), n = x.imgs.length;
+      var mt = post.querySelector('.ig-media-track'); if (mt) { mt.style.transition = ''; mt.style.transform = 'translateX(' + (-ii * 100) + '%)'; }
+      var pill = post.querySelector('.ig-pill'); if (pill) pill.textContent = (ii + 1) + '/' + n;
+      $$('.ig-dots button', post).forEach(function (b) { b.classList.toggle('on', Number(b.dataset.igImg) === ii); });
+      var orig = post.querySelector('a[data-ig-orig]'); if (orig) orig.setAttribute('href', x.imgs[ii]);
+    });
+    var sel = $('#igAdSelect'); if (sel) sel.value = String(idx);
+    $$('#igChips [data-ig-jump]').forEach(function (b) {
+      var on = Number(b.dataset.igJump) === idx; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) { var strip = b.parentNode; try { var r = b.getBoundingClientRect(), sr = strip.getBoundingClientRect(); if (r.left < sr.left || r.right > sr.right) strip.scrollLeft += (r.left + r.width / 2) - (sr.left + sr.width / 2); } catch (e) {} }
+    });
+    $$('#igFootDots [data-ig-jump]').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.igJump) === idx); });
+    var pos = $('#igPos'); if (pos) pos.textContent = String(idx + 1);
+    var cid = $('#igCurId'); if (cid) cid.textContent = cur.id + (cur.imgs.length > 1 ? ' · ' + (igImgOf(cur.id) + 1) + '/' + cur.imgs.length + '장' : '');
+    try {
+      var eager = {}; eager[idx] = 1; eager[(idx + 1) % g.length] = 1;
+      Object.keys(eager).forEach(function (k) { var p = track.querySelector('.ig-post[data-ig-i="' + k + '"]'); if (!p) return; $$('.ig-imgbox img', p).forEach(function (im) { if (im.loading !== 'eager') im.loading = 'eager'; else if (!im.complete) im.src = im.src; }); });
+      var nextImg = g[(idx + 1) % g.length].imgs[0]; var pre = new Image(); pre.src = nextImg;
+    } catch (e) {}
+  }
+  function igStep(delta) {
+    var g = igState(); if (!g.length) return;
+    var idx = state.ui.adSlide, cur = g[idx], n = cur.imgs.length, ii = igImgOf(cur.id);
+    if (n > 1) {
+      var ni = ii + delta;
+      if (ni >= 0 && ni < n) { state.ui.adImgIdx[cur.id] = ni; igApply(); return; }
+    }
+    state.ui.adSlide = (idx + delta + g.length) % g.length;
+    var nxt = g[state.ui.adSlide];
+    state.ui.adImgIdx[nxt.id] = delta > 0 ? 0 : nxt.imgs.length - 1;
+    igApply();
+  }
+  function igJump(adIdx, imgIdx) {
+    var g = igState(); if (!g.length) return;
+    adIdx = ((Number(adIdx) || 0) % g.length + g.length) % g.length;
+    var same = adIdx === state.ui.adSlide;
+    state.ui.adSlide = adIdx;
+    if (imgIdx != null) state.ui.adImgIdx[g[adIdx].id] = Math.max(0, Math.min(Number(imgIdx) || 0, g[adIdx].imgs.length - 1));
+    else if (!same) state.ui.adImgIdx[g[adIdx].id] = 0;
+    igApply();
   }
 
   /* ---- 광고 소재 슬라이드 뷰어 (라이트박스) ---- */
@@ -2357,9 +2549,42 @@
     if (state.tab === 'ads') {
       var tg = $('#toggleAddAd'); if (tg) tg.onclick = function () { var w = $('#addAdWrap'); w.hidden = !w.hidden; };
       $$('[data-copy]', c).forEach(function (b) { b.onclick = function () { var id = b.dataset.copy; var row = (A('master') || []).filter(function (r) { return r[0] === id; })[0]; if (row) copyText(row[10], b); }; });
-      var ov = $('#openAdViewer'); if (ov) ov.onclick = function () { var g = adGallery(); if (g.length) openAdViewer(g[0].id, 0); else toast('슬라이드로 볼 광고 이미지가 없습니다.'); };
       $$('.ad-mini', c).forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); adCardStep(b.closest('.ad-thumb'), Number(b.dataset.adMini)); }; });
-      $$('[data-open-ad]', c).forEach(function (el) { el.onclick = function (ev) { ev.stopPropagation(); var id = el.dataset.openAd, idx = Number(el.dataset.adIdx || 0); if (adImages(id).length) { openAdViewer(id, idx); return; } var row = (A('master') || []).filter(function (r) { return r[0] === id; })[0]; if (row && row[11]) window.open(row[11], '_blank'); else toast('이미지 링크가 없습니다.'); }; });
+      $$('[data-open-ad]', c).forEach(function (el) { el.onclick = function (ev) { ev.stopPropagation(); var id = el.dataset.openAd, idx = el.dataset.adDyn === '1' ? igImgOf(id) : Number(el.dataset.adIdx || 0); if (adImages(id).length) { openAdViewer(id, idx); return; } var row = (A('master') || []).filter(function (r) { return r[0] === id; })[0]; if (row && row[11]) window.open(row[11], '_blank'); else toast('이미지 링크가 없습니다.'); }; });
+      var ms = $('#adModeSlide'); if (ms) ms.onclick = function () { state.ui.adMode = 'slide'; render(); };
+      var mgd = $('#adModeGrid'); if (mgd) mgd.onclick = function () { state.ui.adMode = 'grid'; render(); };
+      $$('[data-ig-open]', c).forEach(function (b) { b.onclick = function () { var g = adGallery(), k = 0; g.forEach(function (x, i) { if (x.id === b.dataset.igOpen) k = i; }); state.ui.adMode = 'slide'; state.ui.adSlide = k; state.ui.adImgIdx[b.dataset.igOpen] = 0; render(); }; });
+      var ipv = $('#igPrev'); if (ipv) ipv.onclick = function () { igStep(-1); };
+      var inx = $('#igNext'); if (inx) inx.onclick = function () { igStep(1); };
+      var isel = $('#igAdSelect'); if (isel) isel.onchange = function () { igJump(Number(isel.value), 0); };
+      $$('#igChips [data-ig-jump]', c).forEach(function (b) { b.onclick = function () { igJump(Number(b.dataset.igJump)); }; });
+      $$('#igFootDots [data-ig-jump]', c).forEach(function (b) { b.onclick = function () { igJump(Number(b.dataset.igJump)); }; });
+      $$('[data-ig-ad]', c).forEach(function (b) { b.onclick = function () { igJump((state.ui.adSlide || 0) + Number(b.dataset.igAd), 0); }; });
+      $$('[data-ig-img]', c).forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); var post = b.closest('.ig-post'); if (!post) return; igJump(Number(post.dataset.igI), Number(b.dataset.igImg)); }; });
+      var igvp = $('#igViewport');
+      if (igvp) {
+        var igx = null, igy = null, iglock = 0;
+        igvp.addEventListener('touchstart', function (ev) { if (!ev.touches || ev.touches.length !== 1) { igx = null; return; } igx = ev.touches[0].clientX; igy = ev.touches[0].clientY; iglock = 0; }, { passive: true });
+        igvp.addEventListener('touchmove', function (ev) {
+          if (igx == null || !ev.touches || !ev.touches.length) return;
+          var dx = ev.touches[0].clientX - igx, dy = ev.touches[0].clientY - igy;
+          if (!iglock) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) iglock = 1; else if (Math.abs(dy) > 10) iglock = -1; }
+          if (iglock === 1) {
+            if (ev.cancelable) ev.preventDefault();
+            var tr = $('#igTrack'); if (tr) { tr.style.transition = 'none'; tr.style.transform = 'translateX(calc(' + (-(state.ui.adSlide || 0) * 100) + '% + ' + dx + 'px))'; }
+          }
+        }, { passive: false });
+        var igEnd = function (ev) {
+          if (igx == null) return;
+          var dx = 0; if (ev && ev.changedTouches && ev.changedTouches.length) dx = ev.changedTouches[0].clientX - igx;
+          var lockWas = iglock; igx = null; igy = null; iglock = 0;
+          var tr = $('#igTrack'); if (tr) tr.style.transition = '';
+          if (lockWas === 1 && Math.abs(dx) >= 44) igStep(dx < 0 ? 1 : -1); else igApply();
+        };
+        igvp.addEventListener('touchend', igEnd, { passive: true });
+        igvp.addEventListener('touchcancel', igEnd, { passive: true });
+      }
+      if ($('#igTrack')) igApply();
       var ab = $('#addAdBtn'); if (ab) ab.onclick = function () {
         var p = { id: $('#naId').value.trim(), channel: $('#naChannel').value, type: $('#naType').value.trim(), target: $('#naTarget').value.trim(), main: $('#naMain').value.trim(), sub: $('#naSub').value.trim(), source: $('#naSource').value.trim(), medium: $('#naMedium').value.trim(), campaign: $('#naCampaign').value.trim(), cta: $('#naCta').value.trim(), imageUrl: $('#naImage').value.trim() };
         if (!/^AD-[A-Za-z]{2}-\d{2}$/.test(p.id) || !p.main || !p.source) { toast('소재ID(AD-XX-00 형식)·메인카피·UTM_Source는 필수입니다.'); return; }
@@ -2439,6 +2664,12 @@
       if (ev.key === 'ArrowLeft') { ev.preventDefault(); adViewStep(-1); return; }
       if (ev.key === 'ArrowRight') { ev.preventDefault(); adViewStep(1); return; }
       return;
+    }
+    if (state.tab === 'ads' && state.ui.adMode !== 'grid' && document.querySelector('#igTrack')) {
+      var tn2 = (ev.target && ev.target.tagName) || '';
+      if (tn2 === 'SELECT' || tn2 === 'INPUT' || tn2 === 'TEXTAREA' || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); igStep(-1); return; }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); igStep(1); return; }
     }
     if (ev.key === 'Escape') { if (state.ui.counselDraft) closeCounselDrawer(); if (state.ui.studentDraft) closeStudentDrawer(); if (state.ui.inqDrawer) closeDrawer(); }
   });
