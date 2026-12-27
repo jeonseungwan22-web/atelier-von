@@ -863,3 +863,18 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
 - 라이브: https://jeonseungwan22-web.github.io/atelier-von/index.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/notes.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/counsel.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/faq.html?v=20261224v20 · https://jeonseungwan22-web.github.io/atelier-von/philosophy.html?v=20261224v20
 - 드라이브 아카이브 `01_생각미술연구소/홈페이지_버전_아카이브/v20_소감3줄통일_연구근거정비` + `00_홈페이지_버전_변경이력`·`00_드라이브_마스터_인덱스` 누적.
 - 커밋: `d09e8af`(본 반영 — HTML 17개 자산 버전 v20, notes·counsel·counsel.js·faq·philosophy·curriculum·styles.css·README) → README 후속(커밋 해시·라이브 검수 반영)
+
+
+## 2026-12-27 · 21차 — 인트라넷 광고 소재 슬라이드 뷰어 (인트라넷 v20, `admin.html?x=20`)
+
+- 승완님 요청: "인트라넷에서 광고 소재별 이미지가 그대로 보일 수 있도록 해줘. 슬라이드 형태로 넘겨서 무슨 광고소재인지 볼 수 있도록."
+- **에셋**: `atelier-von-docs/ads_v4_5versions/V1~V5/*.png` 27장(1080×1350)을 JPEG q85로 변환해 `assets/ads-v4/V1~V5/01.jpg~06.jpg`로 추가(V1 5·V2 6·V3 6·V4 5·V5 5 = 27장, 약 3.9MB). 기존 `assets/ads-v2/*.jpg` 8종은 그대로 둔다.
+- **광고 소재 탭(`renderAds`)**: 시트 `광고소재_마스터` 전 13종(AD-* 8종 + CARD-V1~V5 5종)을 `AD_IMAGES` 맵으로 로컬 에셋에 연결해 카드 썸네일에 실제 이미지를 표시(기존 '이미지 미리보기' 자리표시 문구가 이미지 위에 겹치던 z-index 문제 수정). 카드뉴스 카드는 `1/5` 장수 배지 + 좌우 미니 넘김 버튼(카드 안에서 장 이동), 카드 하단에 `🖼️ 슬라이드 보기 (5장)` 버튼을 추가.
+- **슬라이드 뷰어(라이트박스, `#modalHost`)**:
+  - 상단 `🖼️ 전체 소재 슬라이드 보기` 버튼(AD-IG-01부터) · 카드 썸네일/버튼 클릭 시 해당 소재부터 열림.
+  - 좌우 버튼 · 키보드 ←/→/Esc · 모바일 터치 스와이프 · 하단 썸네일 스트립+점 인디케이터 · 배경 클릭 닫기 · body 스크롤 잠금.
+  - 다중 장(CARD-V1~V5)은 `CARD-V1 · 2/5장`처럼 순서대로 넘김. 마지막 장에서 다음 → 다음 소재 첫 장(마지막 소재는 처음으로 순환), 상단 `‹ 이전 소재 / 소재 선택 / 다음 소재 ›` 소재 전환.
+  - 정보 패널: 소재ID·채널 배지·상태·소재 유형·타깃/소구·메인 카피·서브 카피·CTA·이미지 경로·랜딩 URL·UTM 4종·성과 12칸(방문·문의·체험전환·정규등록·광고비·CPA·ROAS·실제매출·노출·클릭·CTR·CPC)·비고·UTM 링크 복사·원본 링크.
+- **검증**: 로컬·라이브 Playwright(1280×900·390×844) 52항목 통과 — 카드 13장·썸네일 13장 로드, 35장 전체 슬라이드 순회 로드(1080×1350), 키보드/버튼/스와이프/썸네일/점/소재 전환 정상, 콘솔 오류 0, 가로 넘침 0px. 결과·스크린샷 `handoffs/🖼️-인트라넷-광고-소재-슬라이드-뷰어-구현-배포/reports/{local,live}/`.
+- 라이브: https://jeonseungwan22-web.github.io/atelier-von/admin.html?x=20
+- 드라이브 아카이브: `01_생각미술연구소/홈페이지_버전_아카이브/v20_인트라넷_광고소재_슬라이드뷰어.html`
