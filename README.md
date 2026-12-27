@@ -876,5 +876,6 @@ v9 리포트 샘플에 대한 Claude(7.8)·ChatGPT(8.8)·Gemini(8.5) 3사 AI 재
   - 다중 장(CARD-V1~V5)은 `CARD-V1 · 2/5장`처럼 순서대로 넘김. 마지막 장에서 다음 → 다음 소재 첫 장(마지막 소재는 처음으로 순환), 상단 `‹ 이전 소재 / 소재 선택 / 다음 소재 ›` 소재 전환.
   - 정보 패널: 소재ID·채널 배지·상태·소재 유형·타깃/소구·메인 카피·서브 카피·CTA·이미지 경로·랜딩 URL·UTM 4종·성과 12칸(방문·문의·체험전환·정규등록·광고비·CPA·ROAS·실제매출·노출·클릭·CTR·CPC)·비고·UTM 링크 복사·원본 링크.
 - **검증**: 로컬·라이브 Playwright(1280×900·390×844) 52항목 통과 — 카드 13장·썸네일 13장 로드, 35장 전체 슬라이드 순회 로드(1080×1350), 키보드/버튼/스와이프/썸네일/점/소재 전환 정상, 콘솔 오류 0, 가로 넘침 0px. 결과·스크린샷 `handoffs/🖼️-인트라넷-광고-소재-슬라이드-뷰어-구현-배포/reports/{local,live}/`.
-- 라이브: https://jeonseungwan22-web.github.io/atelier-von/admin.html?x=20
-- 드라이브 아카이브: `01_생각미술연구소/홈페이지_버전_아카이브/v20_인트라넷_광고소재_슬라이드뷰어.html`
+- 라이브: https://jeonseungwan22-web.github.io/atelier-von/admin.html?x=20 — 라이브 Playwright 재검증 52/52 통과(콘솔 오류 0, 가로 넘침 0px).
+- 드라이브 아카이브: `01_생각미술연구소/홈페이지_버전_아카이브/v20_인트라넷_광고소재_슬라이드뷰어.html`(`1Ob-6lul9HC5SRAUxrlL3wsXnuMQD7swW`, 271,713 bytes, sha256 로컬·라이브·아카이브 동일).
+- 커밋: `a82b4ef`(admin.html·assets/ads-v4 27장·README) → README 후속(커밋 해시·라이브 검수 결과 반영).
